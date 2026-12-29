@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>주식회사 제이엔티에스 | SK브로드밴드·LG U+ 기업용 인터넷·전화·보안 비교 상담</title>
-<meta name="description" content="SK브로드밴드·LG U+ 기업용 인터넷, 기업용 전화(IP폰·키폰·내선), Endpoint 백신·UTM 방화벽, 와이파이·네트워크 장비 상담과 제안을 명세서 무료 비교 진단으로 한눈에 비교해 제안합니다. 인천·부천·서울 중심 전국 상담·설치. 대표번호 1833-9732">
-<meta name="keywords" content="기업용 인터넷, 기업 인터넷 비교, SK브로드밴드 기업 인터넷, LG U+ 기업 인터넷, 기업용 전화, IP폰, 키폰, 내선, UTM 방화벽, Endpoint 백신, 기업 와이파이 장비 상담, 네트워크 장비 상담, 통신 명세서 무료 진단, 통신비 절감, 위약금 상담, 인천 기업 인터넷, 부천 기업 인터넷, 서울 사무실 인터넷, 병원 인터넷, 한의원 인터넷, 법률사무소 인터넷, 복지관 통신">
+<meta name="description" content="SK브로드밴드·LG U+ 기업용 인터넷, 기업용 전화(IP폰·키폰·내선), 문자서비스(스쿨톡 메시징·비즈메시징), 통화 녹취·T·LINK 통합 녹취, 웹팩스·050 안심번호, Endpoint 보안 7종·Neobox UTM 방화벽, 와이파이·네트워크 장비 상담과 제안을 명세서 무료 비교 진단으로 한눈에 비교해 제안합니다. 인천·부천·서울 중심 전국 상담·설치. 대표번호 1833-9732">
+<meta name="keywords" content="기업용 인터넷, 기업 인터넷 비교, SK브로드밴드 기업 인터넷, LG U+ 기업 인터넷, 기업용 전화, IP폰, 키폰, 내선, UTM 방화벽, Neobox UTM, Endpoint 백신, Endpoint 보안, 문자서비스, 스쿨톡 메시징, 비즈메시징, 기업 문자, 단체문자, 통화 녹취, 기업전화 녹음, T·LINK, 통합 녹취, 웹팩스, 050 안심번호, 전국대표번호, Webex, 문서유출방지, DLP, 개인정보보호, 랜섬웨어 차단, 안심 백업, 기업 와이파이 장비 상담, 네트워크 장비 상담, 통신 명세서 무료 진단, 통신비 절감, 위약금 상담, 인천 기업 인터넷, 부천 기업 인터넷, 서울 사무실 인터넷, 병원 인터넷, 한의원 인터넷, 법률사무소 인터넷, 복지관 통신">
 <meta name="author" content="주식회사 제이엔티에스">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b1f3a">
@@ -321,6 +321,61 @@ section{scroll-margin-top:82px}
 .diag-actions{display:flex;flex-wrap:wrap;gap:12px}
 .diag-foot{margin:0;font-size:14px;color:var(--muted);font-weight:600}
 
+/* ---------- Solutions ---------- */
+.sol-grid{gap:20px}
+.sol-body{margin-top:16px}
+.sol-item + .sol-item{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+.sol-item h4{margin:0 0 5px;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.4}
+.sol-item h4 .card-tag{margin-left:6px}
+.sol-item p{margin:0;color:var(--muted);font-size:15px}
+.sol-ep{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:ep}
+.sol-ep li{position:relative;padding-left:34px;counter-increment:ep}
+.sol-ep li::before{
+  content:counter(ep);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;
+  background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1;
+}
+.sol-ep strong{display:block;font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.45}
+.sol-ep span{display:block;margin-top:2px;font-size:14px;color:var(--muted);line-height:1.55}
+
+/* ---------- Neobox UTM ---------- */
+.utm{
+  margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;
+  box-shadow:var(--shadow);
+}
+.utm-top{display:grid;grid-template-columns:1fr 1.02fr;gap:38px;align-items:start}
+.utm-info h3{margin:0 0 10px;font-size:23px;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+.utm-maker{
+  display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);
+  border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0;
+}
+.utm-info > p{margin:0;color:var(--muted);font-size:15.5px}
+.utm-label{margin:20px 0 9px!important;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--navy)}
+.utm-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.utm-pills li{
+  font-size:13.5px;font-weight:600;color:#243b5c;background:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;line-height:1.45;
+}
+.utm-pills li.utm-key{background:var(--navy);color:#fff;border-color:var(--navy)}
+.utm-table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.utm-table{width:100%;border-collapse:collapse;font-size:15px}
+.utm-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.utm-table thead th{
+  background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.02em;
+  padding:12px 18px;text-align:left;
+}
+.utm-table thead th:last-child{text-align:right}
+.utm-table tbody th{
+  font-weight:600;color:var(--muted);padding:11px 18px;text-align:left;
+  border-top:1px solid var(--line);font-size:14.5px;white-space:nowrap;
+}
+.utm-table tbody td{
+  font-weight:800;color:var(--navy);padding:11px 18px;text-align:right;
+  border-top:1px solid var(--line);letter-spacing:-.01em;white-space:nowrap;
+}
+.utm-table tbody tr:nth-child(even){background:var(--soft)}
+.utm-sub{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.utm-foot{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);text-align:center}
+
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
   .promo-text{font-size:13.5px}
@@ -344,6 +399,7 @@ section{scroll-margin-top:82px}
   .steps{grid-template-columns:repeat(2,1fr)}
   .step:nth-child(2)::after{display:none}
   .contact-in{grid-template-columns:1fr;gap:32px;padding:64px 0}
+  .utm-top{grid-template-columns:1fr;gap:26px}
 }
 @media (max-width:860px){
   .nav{display:none}
@@ -370,6 +426,12 @@ section{scroll-margin-top:82px}
   .contact-line{flex-direction:column;align-items:flex-start;gap:2px}
   .faq summary{padding:17px 48px 17px 18px;font-size:15.5px}
   .faq .answer{padding:0 18px 18px}
+  .utm{padding:22px 20px}
+  .utm-info h3{font-size:20px}
+  .utm-label{margin:16px 0 8px!important}
+  .utm-table{font-size:14px}
+  .utm-table thead th,.utm-table tbody th,.utm-table tbody td{padding:10px 12px}
+  .utm-foot{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -460,7 +522,23 @@ section{scroll-margin-top:82px}
         "UTM 방화벽",
         "네트워크 보안",
         "기업 와이파이 장비 상담",
-        "통신 명세서 비교 진단"
+        "통신 명세서 비교 진단",
+        "문자서비스",
+        "스쿨톡 메시징",
+        "비즈메시징",
+        "통화 녹취",
+        "T·LINK 통합 녹취",
+        "웹팩스",
+        "050 안심번호",
+        "전국대표번호",
+        "Webex",
+        "Endpoint 보안",
+        "문서유출방지(DLP)",
+        "개인정보보호",
+        "랜섬웨어 차단",
+        "안심 백업",
+        "Neobox UTM",
+        "네트워크 통합보안"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -471,7 +549,12 @@ section{scroll-margin-top:82px}
           {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-phone"}},
           {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-security"}},
           {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-wifi-network"}},
-          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-bill-diagnosis"}}
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-bill-diagnosis"}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-messaging"}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-recording"}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-addon-telecom"}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-endpoint-security"}},
+          {"@type": "Offer", "itemOffered": {"@id": "https://jnts.kr/#service-neobox-utm"}}
         ]
       }
     },
@@ -551,6 +634,76 @@ section{scroll-margin-top:82px}
       "name": "통신 명세서 무료 비교 진단",
       "serviceType": "통신비 진단·비교 상담",
       "description": "최근 통신 명세서를 바탕으로 회선별 요금 항목과 약정 조건을 정리하고, SK브로드밴드·LG U+ 비교 금액을 월 예상 청구금액 기준으로 제안서에 정리해 주는 무료 진단 서비스.",
+      "provider": {"@id": "https://jnts.kr/#business"},
+      "areaServed": [
+        {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
+        {"@type": "City", "name": "부천시", "alternateName": "Bucheon"},
+        {"@type": "City", "name": "서울특별시", "alternateName": "Seoul"},
+        {"@type": "Country", "name": "대한민국", "alternateName": "Republic of Korea"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jnts.kr/#service-messaging",
+      "name": "기업 문자·메시징 (스쿨톡 메시징·비즈메시징)",
+      "serviceType": "문자서비스",
+      "description": "안내·공지·단체문자 발송을 위한 스쿨톡 메시징과 사업장 발송 목적에 맞춘 기업용 문자(SMS 등) 발송을 지원하는 비즈메시징을 제공한다. 학교뿐 아니라 일반 기업·병원·학원·복지관 등 다양한 사업장에서 활용할 수 있다.",
+      "provider": {"@id": "https://jnts.kr/#business"},
+      "areaServed": [
+        {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
+        {"@type": "City", "name": "부천시", "alternateName": "Bucheon"},
+        {"@type": "City", "name": "서울특별시", "alternateName": "Seoul"},
+        {"@type": "Country", "name": "대한민국", "alternateName": "Republic of Korea"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jnts.kr/#service-recording",
+      "name": "통화 녹음·통합 녹취 (심플레코딩·클라우드보안녹음·T·LINK)",
+      "serviceType": "통화 녹취",
+      "description": "민원 응대·고객 확인·업무 기록을 위한 기업전화 통화 녹음(심플레코딩·클라우드보안녹음, 저장 기간 1~3년 선택 구성)과 제휴사 장비인 T·LINK 통합 녹취 관리 시스템(통화녹음·대면녹취·문자기록 통합 조회, Call 현황 대시보드, 일·주·월별 통계, 권한별 제어, 사용 이력 관리)을 제공한다.",
+      "provider": {"@id": "https://jnts.kr/#business"},
+      "areaServed": [
+        {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
+        {"@type": "City", "name": "부천시", "alternateName": "Bucheon"},
+        {"@type": "City", "name": "서울특별시", "alternateName": "Seoul"},
+        {"@type": "Country", "name": "대한민국", "alternateName": "Republic of Korea"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jnts.kr/#service-addon-telecom",
+      "name": "부가 통신·협업 (웹팩스·050 안심번호·전국대표번호·Webex)",
+      "serviceType": "부가 통신 서비스",
+      "description": "별도 팩스기 없이 PC·모바일로 팩스 송수신을 지원하는 웹팩스, 개인번호 노출 방지와 지점·부서 통화 연결을 위한 050 안심번호·전국대표번호, 업무용 협업·통화 연동을 위한 Webex(모비콜)를 제공한다.",
+      "provider": {"@id": "https://jnts.kr/#business"},
+      "areaServed": [
+        {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
+        {"@type": "City", "name": "부천시", "alternateName": "Bucheon"},
+        {"@type": "City", "name": "서울특별시", "alternateName": "Seoul"},
+        {"@type": "Country", "name": "대한민국", "alternateName": "Republic of Korea"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jnts.kr/#service-endpoint-security",
+      "name": "Endpoint 보안 7종 (PC·서버·문서·백업)",
+      "serviceType": "Endpoint 보안",
+      "description": "프리미엄 백신, 일반 백신, 유해사이트 차단, 문서유출방지(DLP), 개인정보보호, 랜섬웨어 차단, 안심 백업까지 7종의 Endpoint 보안 솔루션을 사업장 단말 환경에 맞춰 제안한다.",
+      "provider": {"@id": "https://jnts.kr/#business"},
+      "areaServed": [
+        {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
+        {"@type": "City", "name": "부천시", "alternateName": "Bucheon"},
+        {"@type": "City", "name": "서울특별시", "alternateName": "Seoul"},
+        {"@type": "Country", "name": "대한민국", "alternateName": "Republic of Korea"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jnts.kr/#service-neobox-utm",
+      "name": "Neobox UTM (㈜XN시스템즈) 네트워크 통합보안",
+      "serviceType": "네트워크 통합보안",
+      "description": "CC인증 EAL4, 국정원 검증필 암호화모듈, PQC(양자내성암호) 알고리즘을 지원하는 ㈜XN시스템즈 Neobox UTM 라인업을 권장 사용자 수에 맞춰 제안한다. 방화벽·VPN·IPS·URL·HTTPS 차단·Web-Filtering·IoT 보안·사용자(User-ID) 기반 정책 제어 기능을 제공한다.",
       "provider": {"@id": "https://jnts.kr/#business"},
       "areaServed": [
         {"@type": "City", "name": "인천광역시", "alternateName": "Incheon"},
@@ -681,6 +834,7 @@ section{scroll-margin-top:82px}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#services">서비스</a>
+      <a href="#solutions">솔루션</a>
       <a href="#why">강점</a>
       <a href="#industries">업종별 솔루션</a>
       <a href="#process">진행 절차</a>
@@ -896,8 +1050,143 @@ section{scroll-margin-top:82px}
   </div>
 </section>
 
+<!-- ================= SOLUTIONS ================= -->
+<section class="section section-soft" id="solutions" aria-labelledby="solutions-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">SOLUTIONS</span>
+      <h2 id="solutions-title">업무에 바로 쓰는 기업 솔루션</h2>
+      <p>기업 문자·통화 녹취·부가 통신부터 Endpoint 보안과 Neobox UTM 네트워크 통합보안까지, 사업장에 필요한 솔루션을 한 상담에서 함께 제안해 드립니다.</p>
+    </div>
+
+    <div class="grid grid-2 sol-grid">
+      <article class="card sol-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 3z"/><path d="M8 9h8M8 12.5h5"/></svg>
+        </div>
+        <h3>기업 문자·메시징 <span class="card-tag">문자서비스</span></h3>
+        <p>안내·공지·단체문자부터 사업장 발송 목적에 맞춘 기업용 문자까지 한 곳에서 상담합니다.</p>
+        <div class="sol-body">
+          <div class="sol-item">
+            <h4>스쿨톡 메시징</h4>
+            <p>안내·공지·단체문자 발송 솔루션. 학교뿐 아니라 일반 기업·병원·학원·복지관 등 다양한 사업장에서도 활용할 수 있습니다.</p>
+          </div>
+          <div class="sol-item">
+            <h4>비즈메시징</h4>
+            <p>사업장 발송 목적에 맞춘 기업용 문자(SMS 등) 발송을 지원합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sol-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.2 1.4a12 12 0 0 0 5.8 5.8L15 14l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"/><circle cx="17.5" cy="7.5" r="2.5"/><path d="M17.5 5.4v4.2"/></svg>
+        </div>
+        <h3>통화 녹음 · 통합 녹취</h3>
+        <p>민원 응대·고객 확인·업무 기록을 위한 기업전화 통화 녹음과 통합 녹취 관리입니다.</p>
+        <div class="sol-body">
+          <div class="sol-item">
+            <h4>심플레코딩 · 클라우드보안녹음</h4>
+            <p>민원 응대·고객 확인·업무 기록을 위한 기업전화 통화 녹음과 기간별 저장을 선택할 수 있습니다. 저장 기간은 1~3년 범위에서 구성합니다.</p>
+          </div>
+          <div class="sol-item">
+            <h4>T·LINK 통합 녹취 관리 시스템 <span class="card-tag">제휴사 장비</span></h4>
+            <p>통화녹음·대면녹취·문자기록 통합 조회, Call 현황 대시보드, 일/주/월별 통계, 관리자·운영자·상담원 권한별 제어 및 시스템 사용 이력(로그) 관리를 제공합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sol-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M7 10h6M7 14h4"/><path d="M16 3v6M13 6l3 3 3-3"/></svg>
+        </div>
+        <h3>부가 통신 · 협업</h3>
+        <p>업무에 자주 쓰는 부가 통신 서비스와 화상·통화 협업 도구를 함께 구성합니다.</p>
+        <div class="sol-body">
+          <div class="sol-item">
+            <h4>웹팩스</h4>
+            <p>별도 팩스기 없이 PC·모바일로 팩스를 송수신합니다.</p>
+          </div>
+          <div class="sol-item">
+            <h4>050 안심번호 · 전국대표번호</h4>
+            <p>개인번호 노출을 방지하고 지점·부서로의 통화를 연결합니다.</p>
+          </div>
+          <div class="sol-item">
+            <h4>Webex(모비콜)</h4>
+            <p>업무용 협업과 통화 연동을 지원합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sol-card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/></svg>
+        </div>
+        <h3>Endpoint 보안 7종 <span class="card-tag">PC·서버·문서·백업</span></h3>
+        <p>사무실 단말과 문서, 백업까지 7가지 Endpoint 보안 솔루션을 한 상담에서 점검합니다.</p>
+        <ol class="sol-ep">
+          <li><strong>프리미엄 백신</strong><span>AI 기반 랜섬웨어·해킹 차단, PC·Mac·리눅스 서버 통합 관리</span></li>
+          <li><strong>일반 백신</strong><span>바이러스·악성코드 실시간 감시·치료, 피싱 사이트 차단</span></li>
+          <li><strong>유해사이트 차단</strong><span>DNS 기반 랜섬웨어·피싱·C&amp;C 사이트 실시간 차단</span></li>
+          <li><strong>문서유출방지(DLP)</strong><span>메일·메신저·USB 매체 제어, CC인증 차세대 DLP</span></li>
+          <li><strong>개인정보보호</strong><span>개인정보 실시간 검출·암호화, 의료기관 자율점검·법규 대응</span></li>
+          <li><strong>랜섬웨어 차단</strong><span>커널 기반 비인가 프로세스 차단, 화이트·블랙리스트 기술</span></li>
+          <li><strong>안심 백업</strong><span>클라우드·로컬 멀티 자동 백업, 256bit AES 암호화, 시점 복원</span></li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="utm" aria-labelledby="utm-title">
+      <div class="utm-top">
+        <div class="utm-info">
+          <span class="kicker">NETWORK SECURITY</span>
+          <h3 id="utm-title">Neobox UTM <span class="utm-maker">㈜XN시스템즈</span></h3>
+          <p>방화벽·VPN·IPS·웹 필터링을 하나의 장비로 통합한 네트워크 통합보안 라인업입니다. 권장 사용자 수에 맞춰 모델을 안내합니다.</p>
+          <p class="utm-label">핵심 인증</p>
+          <ul class="utm-pills">
+            <li class="utm-key">CC인증 EAL4</li>
+            <li class="utm-key">IT보안인증사무국</li>
+            <li>국정원 검증필 암호화모듈</li>
+            <li>PQC(양자내성암호) 알고리즘 지원</li>
+          </ul>
+          <p class="utm-label">제공 기능</p>
+          <ul class="utm-pills">
+            <li>방화벽</li>
+            <li>VPN</li>
+            <li>IPS</li>
+            <li>URL·HTTPS 차단</li>
+            <li>Web-Filtering</li>
+            <li>IoT 보안</li>
+            <li>사용자(User-ID) 기반 정책 제어</li>
+          </ul>
+        </div>
+
+        <div class="utm-table-wrap">
+          <table class="utm-table">
+            <caption>Neobox UTM 권장 사용자 수 기준 라인업</caption>
+            <thead>
+              <tr><th scope="col">권장 사용자 수</th><th scope="col">모델</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">20인 이하</th><td>Neobox M106w</td></tr>
+              <tr><th scope="row">30인 이하</th><td>Neobox M110Q</td></tr>
+              <tr><th scope="row">100인 이하</th><td>Neobox XF300</td></tr>
+              <tr><th scope="row">150인 이하</th><td>Neobox NXF600<span class="utm-sub">출시 일정 등은 상담 시 확인</span></td></tr>
+              <tr><th scope="row">200인 이하</th><td>Neobox XF800</td></tr>
+              <tr><th scope="row">1,000인 이하</th><td>Neobox NXF1500</td></tr>
+              <tr><th scope="row">2,000인 이하</th><td>Neobox NXF2500</td></tr>
+              <tr><th scope="row">3,000인 이하</th><td>Neobox XF6000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="utm-foot">구성·장비 사양·요금 조건은 사업장 인원 및 환경에 맞춰 무료 상담·비교 제안서로 안내해 드립니다.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= WHY ================= -->
-<section class="section section-soft" id="why" aria-labelledby="why-title">
+<section class="section" id="why" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <div>
       <div class="section-head" style="margin-bottom:26px">
@@ -1221,6 +1510,7 @@ section{scroll-margin-top:82px}
     </div>
     <nav class="footer-links" aria-label="바로가기">
       <a href="#services">서비스</a>
+      <a href="#solutions">솔루션</a>
       <a href="#why">강점</a>
       <a href="#industries">업종별 솔루션</a>
       <a href="#process">진행 절차</a>
