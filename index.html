@@ -20,7 +20,7 @@
 <meta property="og:title" content="회사 통신비 무료 점검 | 제이엔티에스">
 <meta property="og:description" content="SK브로드밴드 공식 파트너 주식회사 제이엔티에스(영업점코드 E03843, 협력사 수상 5년 연속 2022~2026). 지금 쓰는 통신비 청구서를 무료로 점검하고, 바꾸면 한 달에 얼마를 내게 되는지 한 장으로 정리해 드립니다. 전국 상담·설치. 대표번호 1833-9732">
 <meta property="og:url" content="https://jnts.kr/">
-<meta property="og:image" content="https://jnts.kr/og/og_main.png">
+<meta property="og:image" content="https://jnts.kr/og/og_main_v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SK브로드밴드 공식 파트너 · 회사 통신비 무료 점검 · 주식회사 제이엔티에스 1833-9732">
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="주식회사 제이엔티에스 | SK브로드밴드 공식 파트너 · 기업 인터넷·전화·보안 청구서 무료 점검">
 <meta name="twitter:description" content="SK브로드밴드 공식 파트너(영업점코드 E03843, 협력사 수상 5년 연속 2022~2026)가 기업용 인터넷·전화·보안을 상담하고 통신비 청구서를 무료로 점검해 한 장으로 정리해 드립니다. 전국 상담·설치. 1833-9732">
-<meta name="twitter:image" content="https://jnts.kr/og/og_main.png">
+<meta name="twitter:image" content="https://jnts.kr/og/og_main_v2.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
 
@@ -629,25 +629,24 @@ section{scroll-margin-top:82px}
 .hero-points-link a:hover{text-decoration:underline;text-underline-offset:3px}
 .hero-points-link a:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
 
-/* 별도 혜택 띠 — 진한 남색(#1B2A4A) 바탕 + 흰 글씨 */
-.extra-benefit{position:relative;overflow:hidden;background:#1B2A4A;color:#fff;padding:72px 0}
-.extra-benefit::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 88% -20%,rgba(234,0,44,.34),transparent 66%),radial-gradient(520px 280px at -4% 120%,rgba(255,122,0,.16),transparent 62%)}
+/* 별도 혜택 띠 — 빨강→주황 그라데이션(#EA002C→#C83200, 흰 글씨 대비 ≥4.5:1) 바탕 + 흰 글씨 (#028) */
+.extra-benefit{position:relative;overflow:hidden;background:linear-gradient(120deg,#EA002C,#C83200);color:#fff;padding:72px 0}
 .eb-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:0 46px;align-items:center;
   grid-template-areas:"title list" "desc list" "actions list" "note list"}
 .extra-benefit h2{grid-area:title;margin:0;font-size:clamp(22px,3.35vw,36px);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:#fff}
 .extra-benefit h2 .eb-t1,.extra-benefit h2 .eb-t2{display:inline-block;white-space:nowrap}
-.eb-desc{grid-area:desc;margin:16px 0 0;font-size:clamp(16.5px,1.55vw,19px);line-height:1.6;color:#d7e0f2;font-weight:600}
+.eb-desc{grid-area:desc;margin:16px 0 0;font-size:clamp(16.5px,1.55vw,19px);line-height:1.6;color:#FFFFFF;font-weight:600}
 .eb-list{list-style:none;grid-area:list;align-self:center;margin:0;padding:0;display:grid;gap:12px;min-width:0}
-.eb-list li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px 20px;font-size:clamp(17px,1.6vw,20px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#fff}
-.eb-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
+.eb-list li{display:flex;align-items:center;gap:14px;background:#FFFFFF;border:1px solid #FFFFFF;border-radius:16px;padding:18px 20px;font-size:clamp(17px,1.6vw,20px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#14203A}
+.eb-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
 .eb-actions{grid-area:actions;margin-top:26px}
-.eb-actions .btn-eb-primary{background:#fff;color:#1B2A4A;box-shadow:0 12px 28px rgba(0,0,0,.28)}
-.eb-actions .btn-eb-primary:hover{background:#eef3ff}
+.eb-actions .btn-eb-primary{background:#fff;color:#EA002C;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.eb-actions .btn-eb-primary:hover{background:#FDECEF;color:#C40024}
 .eb-actions .btn-eb-primary:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
-.eb-actions .btn-eb-tel{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:calc(16px - 1px) calc(26px - 1px)}
-.eb-actions .btn-eb-tel:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.eb-actions .btn-eb-tel{background:transparent;color:#fff;border:1.5px solid #FFFFFF;padding:calc(16px - 1px) calc(26px - 1px)}
+.eb-actions .btn-eb-tel:hover{background:rgba(255,255,255,.08);border-color:#FFFFFF}
 .eb-actions .btn-eb-tel:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
-.eb-note{grid-area:note;margin:16px 0 0;font-size:13px;line-height:1.65;color:#b9c6dd}
+.eb-note{grid-area:note;margin:16px 0 0;font-size:13px;line-height:1.65;color:#FFFFFF}
 
 /* 절감 사례 — 월 절감액 큰 글씨 · 비율 막대 (#023) */
 .case{background:linear-gradient(180deg,#fff7f8 0%,#ffffff 78%);padding-top:60px}
