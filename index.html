@@ -327,6 +327,8 @@ section{scroll-margin-top:82px}
   transition:background .15s ease,transform .15s ease;
 }
 .promo-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.promo-short{display:none}
+.promo-btn-m{display:none}
 
 /* ---------- Diagnosis ---------- */
 .diag .section-head{margin-bottom:34px}
@@ -735,7 +737,15 @@ section{scroll-margin-top:82px}
   .hero .hero-actions .btn-hero-tel{padding:calc(14px - 1px) calc(8px - 1px)}
   .contact-sub{font-size:16.5px}
   .case .case-head{margin-bottom:20px}
-}
+  /* #033 휴대폰 알림 줄: 한 줄 압축 + 오른쪽 작은 '보기 ↓' (PC는 그대로) */
+  .promo-in{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px}
+  .promo-text{font-size:12.5px;align-items:center;gap:7px;line-height:1.35;min-width:0;white-space:nowrap}
+  .promo-long{display:none}
+  .promo-short{display:inline}
+  .promo-dot{width:6px;height:6px;margin-top:0;box-shadow:0 0 0 3px rgba(90,59,240,.16)}
+  .promo-btn{width:auto;flex:none;font-size:12px;padding:5px 10px;border-radius:8px;gap:3px}
+  .promo-btn-pc{display:none}
+  .promo-btn-m{display:inline}</n}
 </style>
 
 <!-- ===== 구조화 데이터 (JSON-LD) : ProfessionalService + Service + FAQPage ===== -->
@@ -1265,9 +1275,10 @@ section{scroll-margin-top:82px}
   <div class="wrap promo-in">
     <p class="promo-text">
       <span class="promo-dot" aria-hidden="true"></span>
-      <span><strong>2027년 상반기</strong> 사무실 이전 · 신규 개업 기업 고객 — 최근 통신 청구서 1장 무료 점검 및 비교표 제공</span>
+      <span class="promo-long"><strong>2027년 상반기</strong> 사무실 이전 · 신규 개업 기업 고객 — 최근 통신 청구서 1장 무료 점검 및 비교표 제공</span>
+      <span class="promo-short">통신비 청구서 1장 무료 점검</span>
     </p>
-    <a class="promo-btn" href="#diagnosis">무료 점검 안내 <span aria-hidden="true">↓</span></a>
+    <a class="promo-btn" href="#diagnosis"><span class="promo-btn-pc">무료 점검 안내 <span aria-hidden="true">↓</span></span><span class="promo-btn-m">보기 <span aria-hidden="true">↓</span></span></a>
   </div>
 </div>
 
@@ -1386,7 +1397,7 @@ section{scroll-margin-top:82px}
       </li>
       <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">2</span>
-        <h3>설치 뒤에도 담당자에게 문의</h3>
+        <h3>설치 뒤에도 담당자가 답합니다</h3>
         <p>3년 약정 기간 동안 요금·인터넷·전화 문의를 담당자가 받습니다.</p>
       </li>
       <li class="benefit-card">
@@ -1830,8 +1841,8 @@ section{scroll-margin-top:82px}
 <section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="process-title">계약 뒤에도 함께합니다</h2>
-      <p>청구서 한 장이면 시작됩니다. 상담부터 설치까지 담당자가 끝까지 챙깁니다.</p>
+      <h2 id="process-title">상담부터 계약 뒤까지 함께합니다</h2>
+      <p>청구서 한 장이면 시작할 수 있습니다.</p>
     </div>
 
     <div class="steps">
