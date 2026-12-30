@@ -385,3 +385,25 @@
   }
   .article-cta .naver-mail-link{margin:0;text-align:left}
 }
+
+/* =========================================================
+   #020 (2026-12-30) 상담 버튼 정리 — 글자 링크 · 헤더 메일 링크
+   - 메인 규칙(버튼은 '전화 상담'·'문의하기' 두 가지만, 이메일 등은 글자 링크)을
+     업종별 3개 · /phones/ · 가이드 3개 페이지에도 적용.
+   - 메인(index.html)의 .text-link · .header-mail-link와 같은 모양.
+   ========================================================= */
+.text-link{color:var(--red-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.text-link:hover{color:var(--red)}
+.text-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px;border-radius:4px}
+.header-mail-link{font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.header-mail-link:hover{color:var(--red)}
+.header-mail-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:4px;border-radius:4px}
+.hero-actions .text-link,.diag-actions .text-link,.cta-actions .text-link,.article-cta .text-link,.compare-actions .text-link,.benefit-actions .text-link,.faq-actions .text-link{font-size:14.5px;line-height:1.4}
+@media (min-width:641px){
+  .article-cta .text-link{margin-left:auto}
+}
+@media (max-width:640px){
+  .header-mail-link{display:none}
+  .hero-actions .text-link,.diag-actions .text-link,.cta-actions .text-link,.article-cta .text-link,.compare-actions .text-link,.benefit-actions .text-link,.faq-actions .text-link{grid-column:1/-1;order:5;justify-self:start;font-size:13.5px}
+  .article-cta .text-link{order:3;margin:0;text-align:left}
+}
