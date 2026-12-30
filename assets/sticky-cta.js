@@ -5,6 +5,8 @@
    - 보여야 할 때: 본문 상담 버튼(.hero-actions·.diag-actions·.cta-actions·
      .article-cta·.res-actions)·연락처 섹션(.contact)·회사 정보(footer)가 화면에
      없을 때. /plan/은 질문(#questions)·결과(#result) 화면에서는 숨긴다.
+   - #018(2026-12-30): 메인의 혜택 코너(.benefit-actions)·비교표 예시(.compare-actions)·
+     자주 묻는 질문(.faq-actions) 버튼이 보일 때도 숨긴다(버튼 위에 겹쳐 보이지 않게).
    - PC 이메일 안내 창(.jnts-em-overlay)이 열려 있으면 숨긴다.
    - 숨김 중에는 aria-hidden="true" + inert + tabindex="-1" 로 키보드 선택 불가.
    - JS가 꺼져 있으면 이 스크립트가 돌지 않아 띠 자체가 없다.
@@ -20,6 +22,7 @@
   /* 본문에서 이것들이 화면에 걸쳐 있으면 따라다니는 버튼을 숨긴다 */
   var HIDE_SELECTOR = [
     '.hero-actions', '.diag-actions', '.cta-actions', '.article-cta', '.res-actions',
+    '.benefit-actions', '.compare-actions', '.faq-actions',
     '.contact-actions', '.submit-actions', '.contact',
     '#questions', '#quiz', '#result'
   ].join(',');

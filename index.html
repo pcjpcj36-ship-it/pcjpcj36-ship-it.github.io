@@ -516,6 +516,77 @@ section{scroll-margin-top:82px}
   .benefit-actions,.faq-actions{flex-direction:column}
   .benefit-actions .btn,.faq-actions .btn,.contact-actions .btn{width:100%}
 }
+/* ---------- #018 고민 버튼 · 비교표 예시 · 자세히 보기 접기 ---------- */
+.anchor-alias{display:block;width:0;height:0;overflow:hidden;scroll-margin-top:82px}
+.text-link{color:var(--red-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.text-link:hover{color:var(--red)}
+.text-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px;border-radius:4px}
+.header-mail-link{font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.header-mail-link:hover{color:var(--red)}
+.header-mail-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:4px;border-radius:4px}
+.hero-actions .text-link,.diag-actions .text-link{font-size:14.5px;line-height:1.4}
+@media (max-width:640px){
+  .header-mail-link{display:none}
+  .hero-actions .text-link,.diag-actions .text-link{grid-column:1/-1;order:5;justify-self:start;font-size:13.5px}
+}
+/* 고민으로 찾는 버튼 */
+.concerns{background:linear-gradient(180deg,#ffffff 0%,#fff7f8 100%);border-bottom:1px solid var(--line);padding-top:76px}
+.concerns .section-head{margin-bottom:28px}
+.concern-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.concern-grid li{display:flex;min-width:0}
+.concern-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:68px;padding:18px 18px 18px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 0 rgba(11,31,58,.02);font-size:16.5px;font-weight:800;line-height:1.4;letter-spacing:-.025em;color:var(--navy);text-decoration:none;word-break:keep-all;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.concern-btn:hover{border-color:#f2b9c3;box-shadow:var(--shadow);transform:translateY(-2px)}
+.concern-btn:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.concern-arrow{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;transition:background .15s ease,color .15s ease}
+.concern-btn:hover .concern-arrow{background:var(--red);color:#fff}
+@media (max-width:860px){
+  .concern-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .concern-btn{min-height:64px;padding:13px 12px 13px 14px;font-size:15px;gap:8px}
+  .concern-arrow{width:26px;height:26px;font-size:13px}
+}
+@media (max-width:400px){.concern-btn{font-size:14px}}
+/* 비교표 예시 */
+.compare .section-head{max-width:760px}
+.sample-badge{display:inline-block;margin-left:10px;font-size:13px;font-weight:800;color:var(--navy);background:var(--orange-soft);border:1px solid #ffd1a3;border-radius:999px;padding:3px 12px;vertical-align:middle;letter-spacing:0;line-height:1.4;white-space:nowrap}
+.compare-table-wrap{margin-top:6px;border:1px solid var(--line);border-radius:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;box-shadow:var(--shadow);max-width:100%}
+.compare-table-wrap:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.compare-table{width:100%;min-width:680px;border-collapse:collapse;font-size:15px;text-align:left}
+.compare-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.compare-table thead th{background:var(--navy);color:#fff;font-size:14px;font-weight:700;padding:14px 18px;white-space:nowrap;letter-spacing:.02em}
+.compare-table tbody th{font-weight:800;color:var(--navy);padding:14px 18px;border-top:1px solid var(--line);white-space:nowrap;font-size:15px}
+.compare-table tbody td{padding:14px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.5;vertical-align:middle}
+.compare-table td.cmp-amount{color:var(--muted);font-weight:600;white-space:nowrap;font-size:14px}
+.compare-table tbody tr:nth-child(even) th,.compare-table tbody tr:nth-child(even) td{background:var(--soft)}
+.compare-table tbody tr.cmp-total th,.compare-table tbody tr.cmp-total td{background:var(--red-soft);color:var(--navy);font-weight:800;border-top:1px solid #f2b9c3}
+.compare-table tbody tr.cmp-total td.cmp-amount{color:var(--navy)}
+.compare-hint{display:none;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:724px){.compare-hint{display:block}}
+.compare-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.compare-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:640px){
+  .compare-table-wrap{border-radius:14px}
+  .compare-actions{flex-direction:column}
+  .compare-actions .btn{width:100%}
+  .concerns{padding-top:56px}
+}
+/* 자세히 보기 접기 */
+.fold{margin-top:16px}
+.fold > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid #f2b9c3;background:#fff;color:var(--red-dark);font-size:14.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary::after{content:"▾";font-size:11px;line-height:1;transition:transform .2s ease}
+.fold[open] > summary::after{transform:rotate(180deg)}
+.fold > summary:hover{background:var(--red-soft)}
+.fold > summary:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.sol-card--fold{display:flex;flex-direction:column}
+.sol-card--fold > .fold{margin-top:auto;padding-top:18px}
+.utm-top{display:block}
+.utm-info > .fold{margin-top:14px}
+.utm-more-body{padding-top:2px}
+.utm-more-body .utm-tech{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.utm-more-body .utm-label{margin:18px 0 9px!important}
+.utm-more-body .utm-table-wrap{margin-top:18px;max-width:680px}
+/* 마지막 한마디 */
+.contact .contact-last{margin:18px 0 0;font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.5;letter-spacing:-.03em;color:var(--navy)}
 </style>
 
 <!-- ===== 구조화 데이터 (JSON-LD) : ProfessionalService + Service + FAQPage ===== -->
@@ -1058,15 +1129,15 @@ section{scroll-margin-top:82px}
       <span>주식회사 제이엔티에스<small>JNTS CO., LTD.</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="#benefits">혜택</a>
+      <a href="#industries">업종별 솔루션</a>
       <a href="#services">서비스</a>
       <a href="#solutions">솔루션</a>
-      <a href="#why">강점</a>
-      <a href="#industries">업종별 솔루션</a>
       <a href="#process">진행 절차</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-ghost" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 문의</a>
+      <a class="header-mail-link" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 문의</a>
       <a class="btn btn-primary" href="tel:18339732">전화 상담 1833-9732</a>
     </div>
   </div>
@@ -1084,11 +1155,10 @@ section{scroll-margin-top:82px}
         지금 내는 통신비가 적당한지 무료로 봐 드립니다. 바꾸면 한 달에 얼마인지 한 장으로 비교해 드리고, 꼭 바꾸지 않으셔도 됩니다. 전국 상담·설치 가능.
       </p>
       <div class="hero-actions hero-actions--naver">
-        <a class="btn btn-primary btn-lg naver-tel" href="tel:18339732"><span class="lbl-pc">📞 대표번호 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+        <a class="btn btn-primary btn-lg naver-tel" href="tel:18339732"><span class="lbl-pc">📞 전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
         <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
-        <a class="btn btn-outline-light btn-lg naver-email" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">✉️ 이메일 상담</a>
+        <a class="text-link hero-email-link" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 문의 j-nets@naver.com</a>
       </div>
-      <a class="naver-mail-link" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 j-nets@naver.com</a>
       <p class="naver-note">로그인 없이 작성하실 수 있습니다. 네이버폼으로 연결되며, 평일 09:00~18:00에 순서대로 연락드립니다.</p>
       <ul class="hero-points">
         <li>통신비 청구서 무료 점검</li>
@@ -1128,10 +1198,13 @@ section{scroll-margin-top:82px}
 </div>
 
 <!-- ================= BENEFITS ================= -->
+<!-- #018: 예전 '강점'(#why) 섹션은 이 혜택 코너와 내용이 겹쳐 하나로 합쳤습니다. 예전 주소(#why)는 이 자리로 이동합니다. -->
+<span id="why" class="anchor-alias" aria-hidden="true"></span>
 <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="benefits-title">제이엔티에스 상담 혜택 5가지</h2>
+      <p>어려운 통신 용어 대신, 한 달 예상 요금과 꼭 필요한 장비를 보기 쉬운 제안서로 정리해 드립니다.</p>
     </div>
     <ol class="benefit-grid">
       <li class="benefit-card">
@@ -1165,6 +1238,25 @@ section{scroll-margin-top:82px}
       <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
     </div>
     <p class="benefit-note">상담·문의는 평일 09:00–18:00에 가능합니다.</p>
+  </div>
+</section>
+
+<!-- ================= CONCERNS (#018 고민으로 찾는 버튼) ================= -->
+<section class="section concerns" id="concerns" aria-labelledby="concerns-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">고민으로 찾기</span>
+      <h2 id="concerns-title">어떤 일로 오셨나요?</h2>
+      <p>지금 상황과 가까운 것을 눌러 보세요. 관련 안내로 바로 이어 드립니다.</p>
+    </div>
+    <ul class="concern-grid">
+      <li><a class="concern-btn" href="#diagnosis"><span>통신비가 많이 나오는 것 같아요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="concern-btn" href="guide/contract-change/"><span>약정이 끝나가요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="concern-btn" href="guide/office-move/"><span>사무실을 이사해요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="concern-btn" href="guide/office-open-checklist/"><span>새로 문을 열어요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="concern-btn" href="phones/"><span>전화기를 바꾸고 싶어요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+      <li><a class="concern-btn" href="#services"><span>와이파이·보안이 걱정돼요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -1217,15 +1309,111 @@ section{scroll-margin-top:82px}
 
     <div class="diag-cta">
       <div class="diag-actions">
-        <a class="btn btn-primary btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담: 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+        <a class="btn btn-primary btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
         <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
-        <a class="btn btn-ghost btn-lg naver-email" href="mailto:j-nets@naver.com">이메일 문의: j-nets@naver.com</a>
-        <a class="btn btn-ghost btn-lg naver-other" href="plan/">1분 맞춤 추천 해 보기</a>
+        <a class="text-link diag-email-link" href="mailto:j-nets@naver.com">이메일 문의 j-nets@naver.com</a>
+        <a class="text-link diag-plan-link" href="plan/">1분 맞춤 추천 해 보기 →</a>
       </div>
-      <a class="naver-mail-link" href="mailto:j-nets@naver.com">이메일 j-nets@naver.com</a>
       <p class="naver-note">로그인 없이 작성하실 수 있습니다. 네이버폼으로 연결되며, 평일 09:00~18:00에 순서대로 연락드립니다.</p>
       <p class="diag-foot">평일 09:00 ~ 18:00 · 3년 약정 기간 동안 유지보수 지원 · 담당자 문의 응대</p>
     </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE (#018 비교표 예시) ================= -->
+<section class="section compare" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">받게 될 자료</span>
+      <h2 id="compare-title">비교표 예시 <span class="sample-badge">예시 양식</span></h2>
+      <p>상담을 신청하시면 최근 통신비 청구서를 확인한 뒤 이 양식 그대로 비교표 한 장을 정리해 드립니다. 아래는 양식을 보여 드리기 위한 예시이며, 금액은 청구서 확인 후 기재합니다.</p>
+    </div>
+    <div class="compare-table-wrap" role="region" aria-label="비교표 예시 양식, 좌우로 넘겨서 볼 수 있습니다" tabindex="0">
+      <table class="compare-table">
+        <caption>비교표 예시 양식 — 항목, 지금, 바꾸면, 확인할 점</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">지금</th><th scope="col">바꾸면</th><th scope="col">확인할 점</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">인터넷</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>속도·회선 수·설치 가능 여부</td></tr>
+          <tr><th scope="row">전화</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>대표번호·내선 수·통화 요금</td></tr>
+          <tr><th scope="row">장비</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>공유기·와이파이 장비·전화기 임대료</td></tr>
+          <tr><th scope="row">부가 서비스</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>안 쓰는 회선·겹치는 부가 서비스</td></tr>
+          <tr><th scope="row">약정·위약금</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>남은 약정 기간·위약금</td></tr>
+          <tr class="cmp-total"><th scope="row">한 달 예상 요금</th><td class="cmp-amount">청구서 확인 후 기재</td><td class="cmp-amount">청구서 확인 후 기재</td><td>지금 요금과 바꿀 요금의 차이</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-hint">표를 좌우로 넘기면 모든 칸을 볼 수 있습니다.</p>
+    <p class="compare-note">※ 예시 양식입니다. 실제 비교표에는 청구서에서 확인한 항목별 요금과 SK브로드밴드 제안 금액을 기재해 드립니다.</p>
+    <div class="compare-actions">
+      <a class="btn btn-primary btn-lg naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+      <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="section section-soft" id="industries" aria-labelledby="industries-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="industries-title">업종별 맞춤 솔루션</h2>
+      <p>업종마다 꼭 챙겨야 하는 통신·보안 항목이 다릅니다. 현장에서 자주 겪는 상황을 기준으로 구성합니다.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <article class="card ind-card">
+        <div class="ind-head"><span class="ind-chip" aria-hidden="true">병원</span><h3>병원·한의원·한방병원</h3></div>
+        <p>진료 예약·접수·수납의 중단을 줄이도록 끊길 때를 대비한 예비 인터넷과 전화 응대를 함께 설계합니다.</p>
+        <ul>
+          <li>예약·접수·수납용 인터넷 안정화</li>
+          <li>대표번호·내선·자동 안내 멘트 구성</li>
+          <li>환자 정보 보호용 백신·방화벽</li>
+          <li>대기실·진료실 와이파이</li>
+        </ul>
+        <p class="ind-needs">자주 확인하는 것 · 이전 작업 시간, 내선 유지, 보안 장비</p>
+        <a class="ind-more" href="hospital/" aria-label="병원·한의원·한방병원 전용 페이지 보기">자세히 보기 →</a>
+      </article>
+
+      <article class="card ind-card">
+        <div class="ind-head"><span class="ind-chip" aria-hidden="true">법률</span><h3>법률사무소·로펌</h3></div>
+        <p>의뢰인 응대 전화와 문서 보안이 중요한 사무실에 맞춘 소호 통신 구성을 제안합니다.</p>
+        <ul>
+          <li>대표번호·직통번호·내선</li>
+          <li>문서·이메일 보호를 위한 보안</li>
+          <li>화상·전자소송 업무용 회선 품질</li>
+          <li>사무실 와이파이·네트워크 정리</li>
+        </ul>
+        <p class="ind-needs">자주 확인하는 것 · 통화 품질, 보안, 비용 절감</p>
+        <a class="ind-more" href="law-firm/" aria-label="법률사무소·로펌·세무회계 전용 페이지 보기">자세히 보기 →</a>
+      </article>
+
+      <article class="card ind-card">
+        <div class="ind-head"><span class="ind-chip" aria-hidden="true">기관</span><h3>복지관·공공기관</h3></div>
+        <p>여러 부서와 프로그램실을 쓰는 기관에 맞춰 회선·내선·와이파이를 체계적으로 정리합니다.</p>
+        <ul>
+          <li>부서별 내선·대표번호 구성</li>
+          <li>강의실·프로그램실 와이파이</li>
+          <li>행정·개인정보 보호를 위한 보안</li>
+          <li>계약·정산 서류를 보기 쉬운 제안서로</li>
+        </ul>
+        <p class="ind-needs">자주 확인하는 것 · 부서별 내선, 행사·강의실 무선, 예산</p>
+        <a class="ind-more" href="welfare/" aria-label="복지관·공공·비영리기관 전용 페이지 보기">자세히 보기 →</a>
+      </article>
+
+      <article class="card ind-card">
+        <div class="ind-head"><span class="ind-chip" aria-hidden="true">기업</span><h3>일반 중소기업·소호 사무실</h3></div>
+        <p>처음 사무실을 여는 경우부터 통신비가 부담되는 경우까지, 꼭 필요한 것만 구성합니다.</p>
+        <ul>
+          <li>사무실 규모별 인터넷 속도 제안</li>
+          <li>IP폰·버튼 전화기 도입</li>
+          <li>공유기·방화벽·백신 최소 구성</li>
+          <li>이전·확장 시 일정 조율</li>
+        </ul>
+        <p class="ind-needs">자주 확인하는 것 · 초기 비용, 월 요금, 설치 일정</p>
+      </article>
+    </div>
+    <p style="margin:18px 2px 0;font-size:13.5px;color:var(--muted)">※ 업종별로 자주 확인하는 내용을 정리한 것이며, 실제 구성과 조건은 현장 확인 후 확정됩니다.</p>
   </div>
 </section>
 
@@ -1383,21 +1571,24 @@ section{scroll-margin-top:82px}
         </div>
       </article>
 
-      <article class="card sol-card">
+      <article class="card sol-card sol-card--fold">
         <div class="card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/></svg>
         </div>
         <h3>Endpoint 보안 7종 <span class="card-tag">PC·서버·문서·백업</span></h3>
         <p>사무실 단말과 문서, 백업까지 7가지 PC 보안 솔루션을 한 상담에서 점검합니다.</p>
-        <ol class="sol-ep">
-          <li><strong>프리미엄 백신</strong><span class="ep-easy">파일을 잠그고 돈을 요구하는 공격까지 막는 백신</span><span class="ep-tech">AI 기반 랜섬웨어·해킹 차단, PC·Mac·리눅스 서버 통합 관리 (랜섬웨어 방어 포함)</span></li>
-          <li><strong>일반 백신</strong><span class="ep-easy">바이러스를 찾아 치료하는 기본 백신</span><span class="ep-tech">바이러스·악성코드 실시간 감시·치료, 피싱 사이트 차단</span></li>
-          <li><strong>유해사이트 차단</strong><span class="ep-easy">위험한 사이트에 접속하지 못하게 막기</span><span class="ep-tech">DNS 기반 랜섬웨어·피싱·C&amp;C 사이트 실시간 차단</span></li>
-          <li><strong>문서유출방지(DLP)</strong><span class="ep-easy">회사 문서가 메일·메신저·USB로 나가는 것을 관리</span><span class="ep-tech">메일·메신저·USB 매체 제어, CC인증 차세대 DLP</span></li>
-          <li><strong>개인정보보호</strong><span class="ep-easy">PC에 남은 고객 정보를 찾아 잠그기</span><span class="ep-tech">개인정보 실시간 검출·암호화, 의료기관 자율점검·법규 대응</span></li>
-          <li><strong>랜섬웨어 차단</strong><span class="ep-easy">허락하지 않은 프로그램이 파일을 건드리지 못하게 막기</span><span class="ep-tech">커널 기반 비인가 프로세스 차단, 화이트·블랙리스트 기술 (프리미엄 백신 이용 시 별도 가입 불필요)</span></li>
-          <li><strong>안심 백업</strong><span class="ep-easy">중요한 파일을 자동으로 따로 보관</span><span class="ep-tech">클라우드·로컬 멀티 자동 백업, 256bit AES 암호화, 시점 복원</span></li>
-        </ol>
+        <details class="fold fold-ep">
+          <summary>자세히 보기</summary>
+          <ol class="sol-ep">
+            <li><strong>프리미엄 백신</strong><span class="ep-easy">파일을 잠그고 돈을 요구하는 공격까지 막는 백신</span><span class="ep-tech">AI 기반 랜섬웨어·해킹 차단, PC·Mac·리눅스 서버 통합 관리 (랜섬웨어 방어 포함)</span></li>
+            <li><strong>일반 백신</strong><span class="ep-easy">바이러스를 찾아 치료하는 기본 백신</span><span class="ep-tech">바이러스·악성코드 실시간 감시·치료, 피싱 사이트 차단</span></li>
+            <li><strong>유해사이트 차단</strong><span class="ep-easy">위험한 사이트에 접속하지 못하게 막기</span><span class="ep-tech">DNS 기반 랜섬웨어·피싱·C&amp;C 사이트 실시간 차단</span></li>
+            <li><strong>문서유출방지(DLP)</strong><span class="ep-easy">회사 문서가 메일·메신저·USB로 나가는 것을 관리</span><span class="ep-tech">메일·메신저·USB 매체 제어, CC인증 차세대 DLP</span></li>
+            <li><strong>개인정보보호</strong><span class="ep-easy">PC에 남은 고객 정보를 찾아 잠그기</span><span class="ep-tech">개인정보 실시간 검출·암호화, 의료기관 자율점검·법규 대응</span></li>
+            <li><strong>랜섬웨어 차단</strong><span class="ep-easy">허락하지 않은 프로그램이 파일을 건드리지 못하게 막기</span><span class="ep-tech">커널 기반 비인가 프로세스 차단, 화이트·블랙리스트 기술 (프리미엄 백신 이용 시 별도 가입 불필요)</span></li>
+            <li><strong>안심 백업</strong><span class="ep-easy">중요한 파일을 자동으로 따로 보관</span><span class="ep-tech">클라우드·로컬 멀티 자동 백업, 256bit AES 암호화, 시점 복원</span></li>
+          </ol>
+        </details>
       </article>
     </div>
 
@@ -1407,42 +1598,48 @@ section{scroll-margin-top:82px}
           <span class="kicker">네트워크 보안</span>
           <h3 id="utm-title">Neobox UTM <span class="utm-maker">㈜XN시스템즈</span></h3>
           <p>외부 공격과 위험한 사이트를 사무실 입구에서 막아 주는 장비입니다. 인원수에 맞는 모델을 골라 드립니다.</p>
-          <p class="utm-tech">방화벽·VPN·IPS·웹 필터링을 하나의 장비로 통합한 네트워크 통합보안 라인업입니다. 권장 사용자 수에 맞춰 모델을 안내합니다.</p>
-          <p class="utm-label">핵심 인증</p>
-          <ul class="utm-pills">
-            <li class="utm-key">CC인증 EAL4 (IT보안인증사무국)</li>
-            <li>국정원 검증필 암호화모듈</li>
-            <li>PQC(양자내성암호) 알고리즘 지원</li>
-          </ul>
-          <p class="utm-label">제공 기능</p>
-          <ul class="utm-pills">
-            <li>방화벽</li>
-            <li>VPN</li>
-            <li>IPS</li>
-            <li>URL·HTTPS 차단</li>
-            <li>Web-Filtering</li>
-            <li>IoT 보안</li>
-            <li>사용자(User-ID) 기반 정책 제어</li>
-          </ul>
-        </div>
 
-        <div class="utm-table-wrap">
-          <table class="utm-table">
-            <caption>Neobox UTM 권장 사용자 수 기준 라인업</caption>
-            <thead>
-              <tr><th scope="col">권장 사용자 수</th><th scope="col">모델</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">20인 이하</th><td>Neobox M106w</td></tr>
-              <tr><th scope="row">30인 이하</th><td>Neobox M110Q</td></tr>
-              <tr><th scope="row">100인 이하</th><td>Neobox XF300</td></tr>
-              <tr><th scope="row">150인 이하</th><td>Neobox NXF600<span class="utm-sub">출시 일정 등은 상담 시 확인</span></td></tr>
-              <tr><th scope="row">200인 이하</th><td>Neobox XF800</td></tr>
-              <tr><th scope="row">1,000인 이하</th><td>Neobox NXF1500</td></tr>
-              <tr><th scope="row">2,000인 이하</th><td>Neobox NXF2500</td></tr>
-              <tr><th scope="row">3,000인 이하</th><td>Neobox XF6000</td></tr>
-            </tbody>
-          </table>
+          <details class="fold fold-utm">
+            <summary>자세히 보기</summary>
+            <div class="utm-more-body">
+              <p class="utm-tech">방화벽·VPN·IPS·웹 필터링을 하나의 장비로 통합한 네트워크 통합보안 라인업입니다. 권장 사용자 수에 맞춰 모델을 안내합니다.</p>
+              <p class="utm-label">핵심 인증</p>
+              <ul class="utm-pills">
+                <li class="utm-key">CC인증 EAL4 (IT보안인증사무국)</li>
+                <li>국정원 검증필 암호화모듈</li>
+                <li>PQC(양자내성암호) 알고리즘 지원</li>
+              </ul>
+              <p class="utm-label">제공 기능</p>
+              <ul class="utm-pills">
+                <li>방화벽</li>
+                <li>VPN</li>
+                <li>IPS</li>
+                <li>URL·HTTPS 차단</li>
+                <li>Web-Filtering</li>
+                <li>IoT 보안</li>
+                <li>사용자(User-ID) 기반 정책 제어</li>
+              </ul>
+
+              <div class="utm-table-wrap">
+                <table class="utm-table">
+                  <caption>Neobox UTM 권장 사용자 수 기준 라인업</caption>
+                  <thead>
+                    <tr><th scope="col">권장 사용자 수</th><th scope="col">모델</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">20인 이하</th><td>Neobox M106w</td></tr>
+                    <tr><th scope="row">30인 이하</th><td>Neobox M110Q</td></tr>
+                    <tr><th scope="row">100인 이하</th><td>Neobox XF300</td></tr>
+                    <tr><th scope="row">150인 이하</th><td>Neobox NXF600<span class="utm-sub">출시 일정 등은 상담 시 확인</span></td></tr>
+                    <tr><th scope="row">200인 이하</th><td>Neobox XF800</td></tr>
+                    <tr><th scope="row">1,000인 이하</th><td>Neobox NXF1500</td></tr>
+                    <tr><th scope="row">2,000인 이하</th><td>Neobox NXF2500</td></tr>
+                    <tr><th scope="row">3,000인 이하</th><td>Neobox XF6000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
       <p class="utm-foot">구성·장비 사양·요금 조건은 사업장 인원 및 환경에 맞춰 무료 상담·비교 제안서로 안내해 드립니다.</p>
@@ -1450,73 +1647,36 @@ section{scroll-margin-top:82px}
   </div>
 </section>
 
-<!-- ================= WHY ================= -->
-<section class="section" id="why" aria-labelledby="why-title">
-  <div class="wrap why-grid">
-    <div>
-      <div class="section-head" style="margin-bottom:26px">
-        <span class="kicker">상담 혜택</span>
-        <h2 id="why-title">왜 제이엔티에스와 상담해야 할까요?</h2>
-        <p>어려운 통신 용어 대신, 한 달 예상 요금과 꼭 필요한 장비를 보기 쉬운 제안서로 정리해 드립니다.</p>
-      </div>
-      <div class="why-list">
-        <div class="why-item">
-          <span class="why-num" aria-hidden="true">01</span>
-          <div>
-            <h3>기존 통신비 청구서 무료 점검</h3>
-            <p>최근 청구서만 주시면 회선·요금제·장비 임대·부가 서비스를 항목별로 확인해 불필요한 지출이 없는지 점검합니다.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <span class="why-num" aria-hidden="true">02</span>
-          <div>
-            <h3>SK브로드밴드 제안 금액을 한눈에</h3>
-            <p>지금 내는 요금과 SK브로드밴드로 바꿨을 때의 조건을 같은 기준으로 놓고, 실제 월 납부하게 될 예상 금액이 바로 보이는 제안서를 드립니다.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <span class="why-num" aria-hidden="true">03</span>
-          <div>
-            <h3>계약 조건에 따른 설치·장비 지원</h3>
-            <p>계약 조건에 따라 받을 수 있는 설치·장비 지원, 네트워크 장비·와이파이 지원, 위약금 상담까지 함께 안내합니다.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <span class="why-num" aria-hidden="true">04</span>
-          <div>
-            <h3>도입부터 3년 약정 기간 동안 유지보수 지원까지</h3>
-            <p>회선 변경, 전화기 설치, 방화벽·백신 설정, 와이파이 장비 상담과 제안까지 진행을 맡고, 3년 약정 기간 동안 유지보수 지원으로 궁금한 점을 챙겨 드립니다.</p>
-          </div>
-        </div>
-      </div>
+<!-- ================= PROCESS ================= -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="process-title">진행 절차 — 어렵지 않습니다</h2>
+      <p>청구서 한 장이면 시작됩니다. 상담부터 설치까지 담당자가 끝까지 챙깁니다.</p>
     </div>
 
-    <aside class="panel" aria-label="제안서 구성 예시">
-      <h3>제안서 한 장에 담기는 것</h3>
-      <p>지금 요금과 SK브로드밴드 제안 금액을 나란히 놓고, 결정에 필요한 것만 보여 드립니다.</p>
-
-      <div class="compare-row">
-        <div class="compare-label"><span>현재 이용 중인 통신비</span><span>기준</span></div>
-        <div class="compare-bar compare-now"><i></i></div>
-      </div>
-      <div class="compare-row">
-        <div class="compare-label"><span>제안 후 한 달 예상 요금</span><span>비교</span></div>
-        <div class="compare-bar compare-next"><i></i></div>
-      </div>
-      <p class="panel-note">※ 막대는 구성 예시이며, 실제 금액은 청구서 확인 후 제안서에 정확히 표기됩니다.</p>
-
-      <div class="panel-divider"></div>
-      <ul class="panel-chips">
-        <li>회선 속도·구성</li>
-        <li>한 달 예상 요금</li>
-        <li>전화·내선</li>
-        <li>백신·방화벽</li>
-        <li>와이파이·장비</li>
-        <li>약정·위약금</li>
-        <li>설치 일정</li>
-        <li>3년 약정 기간 동안 유지보수 지원</li>
-      </ul>
-    </aside>
+    <div class="steps">
+      <article class="step">
+        <span class="step-num"><b>1</b> 단계</span>
+        <h3>청구서 무료 점검</h3>
+        <p>전화나 문의하기로 연락 주시면, 최근 통신비 청구서를 받아 회선·요금·약정·부가 서비스를 항목별로 확인합니다.</p>
+      </article>
+      <article class="step">
+        <span class="step-num"><b>2</b> 단계</span>
+        <h3>월 요금 한눈에 비교 제안</h3>
+        <p>SK브로드밴드 기업용 상품 기준으로 정리한 제안서로 한 달 예상 요금과 장비 구성을 보여 드립니다.</p>
+      </article>
+      <article class="step">
+        <span class="step-num"><b>3</b> 단계</span>
+        <h3>계약·설치 일정</h3>
+        <p>선택하신 조건으로 계약과 설치 일정을 조율하고, 인터넷·전화·보안 설치와 와이파이 장비 상담과 제안을 한 번에 진행합니다.</p>
+      </article>
+      <article class="step">
+        <span class="step-num"><b>4</b> 단계</span>
+        <h3>3년 약정 기간 동안 유지보수 지원</h3>
+        <p>설치 후 3년 약정 기간 동안 요금·회선·장비 문의를 담당자가 계속 응대합니다. 사업 확장 시 재점검도 진행합니다.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -1545,103 +1705,6 @@ section{scroll-margin-top:82px}
         <div class="company-fact"><small>상담 지역</small><b>전국 (방문 미팅·상담·설치 가능)</b></div>
         <div class="company-fact"><small>상담 시간</small><b>평일 09:00–18:00</b></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INDUSTRIES ================= -->
-<section class="section" id="industries" aria-labelledby="industries-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="industries-title">업종별 맞춤 솔루션</h2>
-      <p>업종마다 꼭 챙겨야 하는 통신·보안 항목이 다릅니다. 현장에서 자주 겪는 상황을 기준으로 구성합니다.</p>
-    </div>
-
-    <div class="grid grid-4">
-      <article class="card ind-card">
-        <div class="ind-head"><span class="ind-chip" aria-hidden="true">병원</span><h3>병원·한의원·한방병원</h3></div>
-        <p>진료 예약·접수·수납의 중단을 줄이도록 끊길 때를 대비한 예비 인터넷과 전화 응대를 함께 설계합니다.</p>
-        <ul>
-          <li>예약·접수·수납용 인터넷 안정화</li>
-          <li>대표번호·내선·자동 안내 멘트 구성</li>
-          <li>환자 정보 보호용 백신·방화벽</li>
-          <li>대기실·진료실 와이파이</li>
-        </ul>
-        <p class="ind-needs">자주 확인하는 것 · 이전 작업 시간, 내선 유지, 보안 장비</p>
-        <a class="ind-more" href="hospital/" aria-label="병원·한의원·한방병원 전용 페이지 보기">자세히 보기 →</a>
-      </article>
-
-      <article class="card ind-card">
-        <div class="ind-head"><span class="ind-chip" aria-hidden="true">법률</span><h3>법률사무소·로펌</h3></div>
-        <p>의뢰인 응대 전화와 문서 보안이 중요한 사무실에 맞춘 소호 통신 구성을 제안합니다.</p>
-        <ul>
-          <li>대표번호·직통번호·내선</li>
-          <li>문서·이메일 보호를 위한 보안</li>
-          <li>화상·전자소송 업무용 회선 품질</li>
-          <li>사무실 와이파이·네트워크 정리</li>
-        </ul>
-        <p class="ind-needs">자주 확인하는 것 · 통화 품질, 보안, 비용 절감</p>
-        <a class="ind-more" href="law-firm/" aria-label="법률사무소·로펌·세무회계 전용 페이지 보기">자세히 보기 →</a>
-      </article>
-
-      <article class="card ind-card">
-        <div class="ind-head"><span class="ind-chip" aria-hidden="true">기관</span><h3>복지관·공공기관</h3></div>
-        <p>여러 부서와 프로그램실을 쓰는 기관에 맞춰 회선·내선·와이파이를 체계적으로 정리합니다.</p>
-        <ul>
-          <li>부서별 내선·대표번호 구성</li>
-          <li>강의실·프로그램실 와이파이</li>
-          <li>행정·개인정보 보호를 위한 보안</li>
-          <li>계약·정산 서류를 보기 쉬운 제안서로</li>
-        </ul>
-        <p class="ind-needs">자주 확인하는 것 · 부서별 내선, 행사·강의실 무선, 예산</p>
-        <a class="ind-more" href="welfare/" aria-label="복지관·공공·비영리기관 전용 페이지 보기">자세히 보기 →</a>
-      </article>
-
-      <article class="card ind-card">
-        <div class="ind-head"><span class="ind-chip" aria-hidden="true">기업</span><h3>일반 중소기업·소호 사무실</h3></div>
-        <p>처음 사무실을 여는 경우부터 통신비가 부담되는 경우까지, 꼭 필요한 것만 구성합니다.</p>
-        <ul>
-          <li>사무실 규모별 인터넷 속도 제안</li>
-          <li>IP폰·버튼 전화기 도입</li>
-          <li>공유기·방화벽·백신 최소 구성</li>
-          <li>이전·확장 시 일정 조율</li>
-        </ul>
-        <p class="ind-needs">자주 확인하는 것 · 초기 비용, 월 요금, 설치 일정</p>
-      </article>
-    </div>
-    <p style="margin:18px 2px 0;font-size:13.5px;color:var(--muted)">※ 업종별로 자주 확인하는 내용을 정리한 것이며, 실제 구성과 조건은 현장 확인 후 확정됩니다.</p>
-  </div>
-</section>
-
-<!-- ================= PROCESS ================= -->
-<section class="section section-soft" id="process" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="process-title">진행 절차 — 어렵지 않습니다</h2>
-      <p>청구서 한 장이면 시작됩니다. 상담부터 설치까지 담당자가 끝까지 챙깁니다.</p>
-    </div>
-
-    <div class="steps">
-      <article class="step">
-        <span class="step-num"><b>1</b> 단계</span>
-        <h3>청구서 무료 점검</h3>
-        <p>전화나 문의하기로 연락 주시면, 최근 통신비 청구서를 받아 회선·요금·약정·부가 서비스를 항목별로 확인합니다.</p>
-      </article>
-      <article class="step">
-        <span class="step-num"><b>2</b> 단계</span>
-        <h3>월 요금 한눈에 비교 제안</h3>
-        <p>SK브로드밴드 기업용 상품 기준으로 정리한 제안서로 한 달 예상 요금과 장비 구성을 보여 드립니다.</p>
-      </article>
-      <article class="step">
-        <span class="step-num"><b>3</b> 단계</span>
-        <h3>계약·설치 일정</h3>
-        <p>선택하신 조건으로 계약과 설치 일정을 조율하고, 인터넷·전화·보안 설치와 와이파이 장비 상담과 제안을 한 번에 진행합니다.</p>
-      </article>
-      <article class="step">
-        <span class="step-num"><b>4</b> 단계</span>
-        <h3>3년 약정 기간 동안 유지보수 지원</h3>
-        <p>설치 후 3년 약정 기간 동안 요금·회선·장비 문의를 담당자가 계속 응대합니다. 사업 확장 시 재점검도 진행합니다.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -1750,6 +1813,7 @@ section{scroll-margin-top:82px}
   <div class="wrap contact-in">
     <div>
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> 무료 상담 · 청구서 점검</span>
+      <p class="contact-last">바꿀지 아직 정하지 않으셔도 괜찮습니다. 지금 요금이 적당한지만 물어보셔도 됩니다.</p>
       <h2 id="contact-title">통신비 청구서 한 장이면 됩니다.<br>청구서가 없어도 상담하실 수 있습니다.</h2>
       <p>전국 어디서든 방문 미팅, 상담, 설치가 가능합니다. 상담·문의는 평일 09:00–18:00에 가능하며, 시간 외 문의는 남겨 주시면 순서대로 연락드립니다.</p>
     </div>
@@ -1781,6 +1845,7 @@ section{scroll-margin-top:82px}
         </div>
       </div>
       <div class="contact-actions">
+        <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
         <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
       </div>
       <p class="contact-note">※ 사업자번호·계좌번호 등 민감한 정보는 가리고, 금액·회선 항목만 보이게 보내 주셔도 점검이 가능합니다.</p>
@@ -1817,10 +1882,10 @@ section{scroll-margin-top:82px}
       <p class="footer-copy">© 2026 주식회사 제이엔티에스. All rights reserved.</p>
     </div>
     <nav class="footer-links" aria-label="바로가기">
+      <a href="#benefits">혜택</a>
+      <a href="#industries">업종별 솔루션</a>
       <a href="#services">서비스</a>
       <a href="#solutions">솔루션</a>
-      <a href="#why">강점</a>
-      <a href="#industries">업종별 솔루션</a>
       <a href="#process">진행 절차</a>
       <a href="#faq">FAQ</a>
       <a href="hospital/">병원·한의원</a>
@@ -1838,6 +1903,6 @@ section{scroll-margin-top:82px}
 </footer>
 
 <script src="assets/email-modal.js?v=20261230-3" defer></script>
-<script src="assets/sticky-cta.js?v=20261230-1" defer></script>
+<script src="assets/sticky-cta.js?v=20261230-2" defer></script>
 </body>
 </html>
