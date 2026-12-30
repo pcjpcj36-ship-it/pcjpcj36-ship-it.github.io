@@ -485,6 +485,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
   ]
 }
 </script>
+<link rel="stylesheet" href="../assets/email-modal.css">
 </head>
 <body>
 
@@ -557,7 +558,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
       <ul>
         <li><span class="ck" aria-hidden="true">1</span> 질문 6개에 버튼으로 답합니다. (필수 5개, 선택 1개)</li>
         <li><span class="ck" aria-hidden="true">2</span> 브라우저 안에서 추천 구성을 바로 계산합니다.</li>
-        <li><span class="ck" aria-hidden="true">3</span> ‘이 구성으로 견적 받기’로 메일 본문에 고른 내용을 채웁니다.</li>
+        <li><span class="ck" aria-hidden="true">3</span> ‘이 구성으로 견적 받기’로 고른 내용을 복사하거나(PC) 메일 본문에 채웁니다(휴대폰).</li>
         <li><span class="ck" aria-hidden="true">4</span> 보내기는 직접 눌러 주셔야 회사에 전달됩니다.</li>
       </ul>
       <div class="hero-card-foot">
@@ -675,7 +676,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
         <a class="btn btn-primary btn-lg" id="mail-btn" href="mailto:j-nets@naver.com">이 구성으로 견적 받기</a>
         <a class="btn btn-ghost btn-lg" href="tel:1833-9732">전화 상담 1833-9732</a>
       </div>
-      <p class="res-help">‘이 구성으로 견적 받기’를 누르면 메일 앱이 열리고, 고른 내용이 메일 본문에 채워집니다. 보내기는 직접 눌러 주세요.</p>
+      <p class="res-help">‘이 구성으로 견적 받기’를 누르면 PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 메일 앱이 열리고 고른 내용이 메일 본문에 채워집니다. 보내기는 직접 눌러 주세요.</p>
     </div>
     <p class="res-disclaimer">참고용 추천이며, 건물 회선 상태와 현장에 따라 달라집니다.</p>
     <div class="res-foot">
@@ -693,7 +694,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
       <ul>
         <li>고르신 내용은 브라우저 안에서만 계산하며, 서버로 보내거나 어디에도 저장하지 않습니다.</li>
         <li>이름·연락처·회사명 같은 입력칸이 없습니다.</li>
-        <li>‘이 구성으로 견적 받기’를 누르면 이용자의 메일 앱에 내용이 채워지고, 이용자가 직접 보내야 회사에 전달됩니다.</li>
+        <li>‘이 구성으로 견적 받기’를 누르면 PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 이용자의 메일 앱에 내용이 채워지고, 이용자가 직접 보내야 회사에 전달됩니다.</li>
         <li>설치는 통신사와 설치 협력업체를 통해 진행합니다.</li>
         <li>추천 결과는 참고용이며, 건물 회선 상태와 현장에 따라 달라집니다.</li>
       </ul>
@@ -992,5 +993,6 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
   sync();
 })();
 </script>
+<script src="../assets/email-modal.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,228 @@
+/* =========================================================
+   JNTS 이메일 복사 안내 창 (PC 전용 모달)
+   - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
+   - jnts.kr 색상 변수(--navy, --red, --orange, --white 등) 사용
+   - 주황(#FF7A00) 위 흰 글씨 금지 → 버튼은 빨강(--red) 또는 흰 바탕
+   ========================================================= */
+
+.jnts-em-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(11,31,58,.58);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.jnts-em-overlay[hidden]{display:none}
+
+.jnts-em-dialog{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - 40px);
+  overflow:auto;
+  background:var(--white,#ffffff);
+  color:var(--ink,#14203a);
+  border:1px solid var(--line,#dce4ef);
+  border-top:4px solid var(--red,#EA002C);
+  border-radius:20px;
+  padding:30px 28px 22px;
+  box-shadow:0 24px 60px rgba(11,31,58,.30);
+  text-align:center;
+  font-family:inherit;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+
+.jnts-em-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:40px;
+  height:40px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--muted,#566277);
+  font:inherit;
+  font-size:26px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.jnts-em-close:hover{background:var(--soft,#f7f8fb);color:var(--navy,#0b1f3a)}
+
+.jnts-em-title{
+  margin:0 24px 10px;
+  padding:0;
+  font-size:22px;
+  line-height:1.3;
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--navy,#0b1f3a);
+}
+
+.jnts-em-desc{
+  margin:0 auto 18px;
+  max-width:400px;
+  font-size:15.5px;
+  line-height:1.6;
+  color:var(--muted,#566277);
+}
+
+.jnts-em-addr{
+  margin:0 0 18px;
+  padding:15px 12px;
+  background:var(--soft,#f7f8fb);
+  border:1px solid var(--line,#dce4ef);
+  border-radius:14px;
+  font-size:clamp(22px,4.2vw,28px);
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--navy,#0b1f3a);
+  white-space:nowrap;
+  -webkit-user-select:all;
+  user-select:all;
+}
+
+.jnts-em-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.jnts-em-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  padding:13px 14px;
+  border-radius:12px;
+  border:1px solid transparent;
+  font:inherit;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.jnts-em-btn:hover{transform:translateY(-1px)}
+.jnts-em-btn--primary{
+  background:var(--red,#EA002C);
+  border-color:var(--red,#EA002C);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(234,0,44,.22);
+}
+.jnts-em-btn--primary:hover{
+  background:var(--red-dark,#C40024);
+  border-color:var(--red-dark,#C40024);
+}
+.jnts-em-btn--ghost{
+  background:#fff;
+  border-color:var(--line,#dce4ef);
+  color:var(--navy,#0b1f3a);
+}
+.jnts-em-btn--ghost:hover{
+  border-color:#f2b9c3;
+  background:var(--soft,#f7f8fb);
+}
+.jnts-em-btn.is-done{
+  background:var(--navy,#0b1f3a);
+  border-color:var(--navy,#0b1f3a);
+  color:#fff;
+  box-shadow:none;
+}
+
+/* 복사가 막힌 브라우저에서 글자를 보여 주고 선택해 두는 영역 */
+.jnts-em-fallback{
+  margin:14px 0 0;
+  text-align:left;
+}
+.jnts-em-fallback[hidden]{display:none}
+.jnts-em-fallback textarea{
+  display:block;
+  width:100%;
+  min-height:118px;
+  padding:10px 12px;
+  border:1px solid var(--line,#dce4ef);
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink,#14203a);
+  font:inherit;
+  font-size:14px;
+  line-height:1.55;
+  resize:vertical;
+}
+.jnts-em-fallback-hint{
+  margin:6px 0 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted,#566277);
+}
+
+.jnts-em-status{
+  margin:10px 0 0;
+  min-height:1.3em;
+  font-size:13px;
+  line-height:1.4;
+  font-weight:600;
+  color:var(--navy,#0b1f3a);
+}
+.jnts-em-status:empty{min-height:0;margin-top:0}
+
+.jnts-em-tel{
+  margin:16px 0 0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--muted,#566277);
+}
+.jnts-em-tel a{
+  color:var(--navy,#0b1f3a);
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.jnts-em-tel a:hover{color:var(--red,#EA002C);text-decoration:underline}
+
+.jnts-em-open{
+  margin:6px 0 0;
+}
+.jnts-em-open a{
+  display:inline-block;
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--navy,#0b1f3a);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.jnts-em-open a:hover{color:var(--red,#EA002C)}
+
+.jnts-em-dialog :focus-visible{
+  outline:3px solid rgba(234,0,44,.45);
+  outline-offset:2px;
+}
+
+@media (max-width:420px){
+  .jnts-em-dialog{padding:26px 20px 18px}
+  .jnts-em-actions{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .jnts-em-btn,.jnts-em-close{transition:none}
+  .jnts-em-btn:hover{transform:none}
+}
