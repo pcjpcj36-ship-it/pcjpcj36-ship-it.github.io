@@ -1,0 +1,369 @@
+/* =========================================================
+   JNTS 버튼식 상담 도우미 (#019, 2026-12-30)
+   - 여는 버튼 "무엇이 궁금하세요?" (스크립트가 만든다. JS 꺼짐 → 없음)
+     · 휴대폰(≤640px): #016 아래쪽 띠 바로 위 오른쪽 작은 버튼 1개
+     · PC(>640px): #016 오른쪽 아래 88px 버튼 묶음 맨 위, 같은 폭·같은 오른쪽 선
+   - 창: 휴대폰은 아래에서 올라오는 바텀시트(화면 높이 80% 이하, max-height:80dvh),
+         PC는 오른쪽 아래 작은 창
+   - 따라다니는 버튼(#016)과 같은 때에 나타나고 숨는다(.is-shown 클래스 연동)
+   - 창이 열려 있으면(body.jnts-faq-open) 따라다니는 버튼과 여는 버튼을 숨긴다
+   - 외부 스크립트·쿠키·브라우저 저장소·방문 기록 수집 없음. 사이트 로컬 정적 파일.
+   ========================================================= */
+
+/* ---------- 여는 버튼 (기본: 휴대폰) ---------- */
+.jnts-faq-launch{
+  position:fixed;
+  z-index:901;
+  right:12px;
+  bottom:calc(73px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:40px;
+  padding:0 14px;
+  margin:0;
+  border:1.5px solid #0b1f3a;
+  border-radius:999px;
+  background:#FFFFFF;
+  color:#0b1f3a;
+  font-family:inherit;
+  font-weight:800;
+  font-size:13.5px;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(11,31,58,.18);
+  -webkit-tap-highlight-color:transparent;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s,background-color .15s ease;
+}
+.jnts-faq-launch.is-shown{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:none;
+  transition:opacity .2s ease,transform .2s ease,visibility 0s,background-color .15s ease;
+}
+.jnts-faq-launch:hover,
+.jnts-faq-launch:active{background:#F2F5FA}
+.jnts-faq-launch:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+
+/* 창이 열려 있으면 여는 버튼·따라다니는 버튼을 숨김 (CSS 연동 안전장치) */
+body.jnts-faq-open .jnts-faq-launch,
+body.jnts-faq-open .jnts-sticky{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* ---------- 창 바깥(어두운 배경) ---------- */
+.jnts-faq-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2100;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  background:rgba(11,31,58,.45);
+}
+.jnts-faq-overlay[hidden]{display:none !important}
+
+/* ---------- 창 ---------- */
+.jnts-faq-dialog{
+  box-sizing:border-box;
+  width:100%;
+  max-width:640px;
+  max-height:80vh;
+  max-height:80dvh;
+  display:flex;
+  flex-direction:column;
+  background:#FFFFFF;
+  border-radius:18px 18px 0 0;
+  box-shadow:0 -10px 30px rgba(11,31,58,.25);
+  color:#14203a;
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-align:left;
+  outline:none;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  animation:jnts-faq-up .22s ease-out;
+}
+.jnts-faq-dialog *{box-sizing:border-box}
+@keyframes jnts-faq-up{
+  from{transform:translateY(24px);opacity:.5}
+  to{transform:none;opacity:1}
+}
+
+.jnts-faq-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:14px 16px 12px;
+  border-bottom:1px solid #dce4ef;
+  background:#FFFFFF;
+  border-radius:18px 18px 0 0;
+}
+.jnts-faq-title{
+  margin:0;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.3;
+  color:#0b1f3a;
+  letter-spacing:-.03em;
+}
+.jnts-faq-close{
+  flex:0 0 auto;
+  width:36px;
+  height:36px;
+  margin:0;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #dce4ef;
+  border-radius:10px;
+  background:#FFFFFF;
+  color:#0b1f3a;
+  font-family:inherit;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.jnts-faq-close:hover,
+.jnts-faq-close:active{background:#f7f8fb}
+.jnts-faq-close:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+
+.jnts-faq-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:14px 16px 8px;
+}
+
+.jnts-faq-view[hidden]{display:none !important}
+
+.jnts-faq-intro{
+  margin:0 0 12px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.55;
+  color:#566277;
+}
+
+.jnts-faq-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:8px;
+}
+.jnts-faq-q{
+  width:100%;
+  min-height:46px;
+  margin:0;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border:1px solid #dce4ef;
+  border-radius:12px;
+  background:#f7f8fb;
+  color:#14203a;
+  font-family:inherit;
+  font-weight:700;
+  font-size:15px;
+  line-height:1.35;
+  letter-spacing:-.02em;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.jnts-faq-q:hover,
+.jnts-faq-q:active{background:#FFFFFF;border-color:#0b1f3a}
+.jnts-faq-q:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-q .jnts-faq-qtext{flex:1 1 auto;min-width:0}
+.jnts-faq-arrow{
+  flex:0 0 auto;
+  font-weight:800;
+  color:#0b1f3a;
+  line-height:1;
+}
+
+/* ---------- 답 화면 ---------- */
+.jnts-faq-aq{
+  margin:0 0 10px;
+  font-size:17px;
+  font-weight:800;
+  line-height:1.4;
+  color:#0b1f3a;
+  letter-spacing:-.03em;
+  outline:none;
+}
+.jnts-faq-answer{
+  margin:0 0 4px;
+  padding:14px 14px 12px;
+  border:1px solid #dce4ef;
+  border-radius:14px;
+  background:#f7f8fb;
+}
+.jnts-faq-atext{
+  margin:0 0 10px;
+  font-size:15.5px;
+  line-height:1.7;
+  color:#14203a;
+}
+.jnts-faq-link{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:14.5px;
+  font-weight:800;
+  color:#0b1f3a;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.jnts-faq-link:hover{color:#C40024}
+.jnts-faq-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px;border-radius:6px}
+
+.jnts-faq-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:14px 0 10px;
+}
+.jnts-faq-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:46px;
+  padding:0 10px;
+  border-radius:12px;
+  font-weight:800;
+  font-size:15px;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  text-align:center;
+  text-decoration:none;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.jnts-faq-btn--call{
+  background:#EA002C;
+  border:1.5px solid #EA002C;
+  color:#FFFFFF;
+}
+.jnts-faq-btn--call:hover,
+.jnts-faq-btn--call:active{background:#C40024;border-color:#C40024;color:#FFFFFF}
+.jnts-faq-btn--naver{
+  background:#FFFFFF;
+  border:1.5px solid #EA002C;
+  color:#C40024;
+}
+.jnts-faq-btn--naver:hover,
+.jnts-faq-btn--naver:active{background:#FDE6EA;border-color:#EA002C;color:#C40024}
+.jnts-faq-btn:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+
+.jnts-faq-back{
+  width:100%;
+  height:42px;
+  margin:0;
+  padding:0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #dce4ef;
+  border-radius:12px;
+  background:#FFFFFF;
+  color:#0b1f3a;
+  font-family:inherit;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:-.02em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.jnts-faq-back:hover,
+.jnts-faq-back:active{background:#f7f8fb}
+.jnts-faq-back:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+
+/* ---------- 마지막 줄 ---------- */
+.jnts-faq-foot{
+  flex:0 0 auto;
+  margin:0;
+  padding:10px 16px 12px;
+  border-top:1px solid #dce4ef;
+  background:#FFFFFF;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.5;
+  color:#566277;
+}
+
+/* ---------- PC(>640px): 오른쪽 아래 작은 창 + 88px 묶음 맨 위 여는 버튼 ---------- */
+@media (min-width:641px){
+  .jnts-faq-launch{
+    right:4px;
+    bottom:calc(16px + 88px + 8px);
+    width:88px;
+    height:40px;
+    padding:0 4px;
+    border-radius:10px;
+    border-color:#0b1f3a;
+    background:#0b1f3a;
+    color:#FFFFFF;
+    font-size:12px;
+    line-height:1.25;
+    letter-spacing:-.01em;
+    white-space:normal;
+    box-shadow:0 6px 16px rgba(11,31,58,.22);
+  }
+  .jnts-faq-launch:hover,
+  .jnts-faq-launch:active{background:#12305a}
+
+  .jnts-faq-overlay{
+    align-items:flex-end;
+    justify-content:flex-end;
+    padding:16px;
+  }
+  .jnts-faq-dialog{
+    width:380px;
+    max-width:380px;
+    max-height:min(620px,calc(100dvh - 32px));
+    border-radius:16px;
+    padding-bottom:0;
+    box-shadow:0 16px 40px rgba(11,31,58,.30);
+    animation:jnts-faq-in .18s ease-out;
+  }
+  .jnts-faq-head{border-radius:16px 16px 0 0}
+  @keyframes jnts-faq-in{
+    from{transform:translateY(14px);opacity:.5}
+    to{transform:none;opacity:1}
+  }
+}
+
+/* 움직임 줄이기: 움직임 없이 표시 */
+@media (prefers-reduced-motion:reduce){
+  .jnts-faq-launch,
+  .jnts-faq-launch.is-shown,
+  .jnts-faq-dialog{
+    transition:none;
+    animation:none;
+    transform:none;
+  }
+}

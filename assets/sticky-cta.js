@@ -8,6 +8,9 @@
    - #018(2026-12-30): 메인의 혜택 코너(.benefit-actions)·비교표 예시(.compare-actions)·
      자주 묻는 질문(.faq-actions) 버튼이 보일 때도 숨긴다(버튼 위에 겹쳐 보이지 않게).
    - PC 이메일 안내 창(.jnts-em-overlay)이 열려 있으면 숨긴다.
+   - #019(2026-12-30): 버튼식 상담 도우미 창이 열려 있으면(body.jnts-faq-open 또는
+     .jnts-faq-overlay 표시 중) 숨긴다. 상담 도우미는 'jnts:sticky-refresh' 이벤트로
+     이 스크립트의 update()를 바로 다시 돌린다.
    - 숨김 중에는 aria-hidden="true" + inert + tabindex="-1" 로 키보드 선택 불가.
    - JS가 꺼져 있으면 이 스크립트가 돌지 않아 띠 자체가 없다.
    - 외부 스크립트·쿠키·브라우저 저장소·방문 기록 수집 없음.
@@ -103,6 +106,13 @@
     return false;
   }
 
+  /* #019: 버튼식 상담 도우미 창이 열려 있는지 */
+  function isFaqOpen() {
+    if (document.body && document.body.classList && document.body.classList.contains('jnts-faq-open')) return true;
+    var ov = document.querySelector('.jnts-faq-overlay');
+    return !!(ov && !ov.hidden && ov.getAttribute('aria-hidden') !== 'true');
+  }
+
   function anyHideVisible() {
     for (var i = 0; i < hideEls.length; i++) {
       if (hideEls[i]._jntsStickyVisible) return true;
@@ -112,7 +122,7 @@
 
   function update() {
     if (!bar || !observedReady) return;
-    var show = !anyHideVisible() && !footerVisible && !isModalOpen();
+    var show = !anyHideVisible() && !footerVisible && !isModalOpen() && !isFaqOpen();
     setShown(show);
   }
 
@@ -180,8 +190,10 @@
   /* ---------- PC 이메일 안내 창 열림·닫힘, /plan/ 결과 표시 변화 감지 ---------- */
   function isRelevant(node) {
     if (!node || node.nodeType !== 1) return false;
+    if (node === document.body) return true;
     if (node.classList &&
-        (node.classList.contains('jnts-em-overlay') || node.classList.contains('jnts-em-backdrop'))) {
+        (node.classList.contains('jnts-em-overlay') || node.classList.contains('jnts-em-backdrop') ||
+         node.classList.contains('jnts-faq-overlay') || node.classList.contains('jnts-faq-open'))) {
       return true;
     }
     if (node.id === 'result' || node.id === 'quiz' || node.id === 'questions') return true;
@@ -190,7 +202,7 @@
 
   function hasRelevantInside(node) {
     if (!node || node.nodeType !== 1 || !node.querySelector) return false;
-    return !!node.querySelector('.jnts-em-overlay, .jnts-em-backdrop, #result, #quiz, #questions');
+    return !!node.querySelector('.jnts-em-overlay, .jnts-em-backdrop, .jnts-faq-overlay, #result, #quiz, #questions');
   }
 
   function setupMutation() {
@@ -223,6 +235,7 @@
 
   function init() {
     if (document.getElementById(BAR_ID)) return;
+    document.addEventListener('jnts:sticky-refresh', update);
     build();
     collect();
     setupObserver();
