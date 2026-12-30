@@ -3,7 +3,7 @@
    - #013(2026-12-30): 안내 창의 메일 프로그램 열기 링크와 그 링크용 스타일을 제거함.
    - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
    - jnts.kr 색상 변수(--navy, --red, --orange, --white 등) 사용
-   - 주황(#FF7A00) 위 흰 글씨 금지 → 버튼은 빨강(--red) 또는 흰 바탕
+   - 밝은 주색(#5A3BF0) 위 흰 글씨 금지 → 버튼은 주색(--red) 또는 흰 바탕 (#032 팔레트)
    ========================================================= */
 
 .jnts-em-overlay{
@@ -14,7 +14,7 @@
   align-items:center;
   justify-content:center;
   padding:20px;
-  background:rgba(11,31,58,.58);
+  background:rgba(17,17,17,.58);
   -webkit-backdrop-filter:blur(3px);
   backdrop-filter:blur(3px);
 }
@@ -28,12 +28,12 @@
   max-height:calc(100dvh - 40px);
   overflow:auto;
   background:var(--white,#ffffff);
-  color:var(--ink,#14203a);
+  color:var(--ink,#111111);
   border:1px solid var(--line,#dce4ef);
-  border-top:4px solid var(--red,#EA002C);
+  border-top:4px solid var(--red,#3617CD);
   border-radius:20px;
   padding:30px 28px 22px;
-  box-shadow:0 24px 60px rgba(11,31,58,.30);
+  box-shadow:0 24px 60px rgba(17,17,17,.30);
   text-align:center;
   font-family:inherit;
   word-break:keep-all;
@@ -59,7 +59,7 @@
   cursor:pointer;
   transition:background .15s ease,color .15s ease;
 }
-.jnts-em-close:hover{background:var(--soft,#f7f8fb);color:var(--navy,#0b1f3a)}
+.jnts-em-close:hover{background:var(--soft,#F7F9FF);color:var(--navy,#111111)}
 
 .jnts-em-title{
   margin:0 24px 10px;
@@ -68,7 +68,7 @@
   line-height:1.3;
   font-weight:800;
   letter-spacing:-.03em;
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
 }
 
 .jnts-em-desc{
@@ -82,14 +82,14 @@
 .jnts-em-addr{
   margin:0 0 18px;
   padding:15px 12px;
-  background:var(--soft,#f7f8fb);
+  background:var(--soft,#F7F9FF);
   border:1px solid var(--line,#dce4ef);
   border-radius:14px;
   font-size:clamp(22px,4.2vw,28px);
   line-height:1.25;
   font-weight:800;
   letter-spacing:-.01em;
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
   white-space:nowrap;
   -webkit-user-select:all;
   user-select:all;
@@ -122,27 +122,27 @@
 }
 .jnts-em-btn:hover{transform:translateY(-1px)}
 .jnts-em-btn--primary{
-  background:var(--red,#EA002C);
-  border-color:var(--red,#EA002C);
+  background:var(--red,#3617CD);
+  border-color:var(--red,#3617CD);
   color:#fff;
-  box-shadow:0 8px 20px rgba(234,0,44,.22);
+  box-shadow:0 8px 20px rgba(54,23,205,.22);
 }
 .jnts-em-btn--primary:hover{
-  background:var(--red-dark,#C40024);
-  border-color:var(--red-dark,#C40024);
+  background:var(--red-dark,#2A10A6);
+  border-color:var(--red-dark,#2A10A6);
 }
 .jnts-em-btn--ghost{
   background:#fff;
   border-color:var(--line,#dce4ef);
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
 }
 .jnts-em-btn--ghost:hover{
-  border-color:#f2b9c3;
-  background:var(--soft,#f7f8fb);
+  border-color:#CDD3FA;
+  background:var(--soft,#F7F9FF);
 }
 .jnts-em-btn.is-done{
-  background:var(--navy,#0b1f3a);
-  border-color:var(--navy,#0b1f3a);
+  background:var(--red,#3617CD);
+  border-color:var(--red,#3617CD);
   color:#fff;
   box-shadow:none;
 }
@@ -161,7 +161,7 @@
   border:1px solid var(--line,#dce4ef);
   border-radius:10px;
   background:#fff;
-  color:var(--ink,#14203a);
+  color:var(--ink,#111111);
   font:inherit;
   font-size:14px;
   line-height:1.55;
@@ -180,7 +180,7 @@
   font-size:13px;
   line-height:1.4;
   font-weight:600;
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
 }
 .jnts-em-status:empty{min-height:0;margin-top:0}
 
@@ -191,15 +191,15 @@
   color:var(--muted,#566277);
 }
 .jnts-em-tel a{
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
   font-weight:700;
   text-decoration:none;
   white-space:nowrap;
 }
-.jnts-em-tel a:hover{color:var(--red,#EA002C);text-decoration:underline}
+.jnts-em-tel a:hover{color:var(--red,#3617CD);text-decoration:underline}
 
 .jnts-em-dialog :focus-visible{
-  outline:3px solid rgba(234,0,44,.45);
+  outline:3px solid rgba(54,23,205,.45);
   outline-offset:2px;
 }
 
@@ -216,15 +216,15 @@
 /* =========================================================
    #012 "문의하기" (네이버폼) 버튼 — 2026-12-30
    - #015(2026-12-30): 버튼 문구를 "문의하기"로 줄이고, 남색 바탕 → 흰 바탕·빨간 테두리로 변경
-     (바탕 #FFFFFF · 테두리 1.5px solid #EA002C · 글씨 #C40024 · hover/active #FDE6EA).
+     (바탕 #FFFFFF · 테두리 1.5px solid #3617CD · 글씨 #2A10A6 · hover/active #E3ECFF).
    - 페이지 본문 상담 버튼 자리와 PC 이메일 안내 창 맨 위에서 함께 쓴다.
    - 새 창(target="_blank" rel="noopener")으로 네이버폼을 연다. iframe 아님.
    - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
    ========================================================= */
 .btn.btn-naver{
   background:#FFFFFF;
-  border:1.5px solid #EA002C;
-  color:#C40024;
+  border:1.5px solid #3617CD;
+  color:#2A10A6;
   box-shadow:none;
   /* 테두리가 생긴 만큼 안쪽 여백을 줄여 바깥 크기·높이를 그대로 유지한다.
      Chromium은 1.5px 테두리를 사용값 1px로 내림 처리하므로 1px만 뺀다(box-sizing:border-box 기준). */
@@ -238,12 +238,12 @@
 }
 .btn.btn-naver:hover,
 .btn.btn-naver:active{
-  background:#FDE6EA;
-  border-color:#EA002C;
-  color:#C40024;
+  background:#E3ECFF;
+  border-color:#3617CD;
+  color:#2A10A6;
 }
 .btn.btn-naver:focus-visible{
-  outline:3px solid rgba(234,0,44,.55);
+  outline:3px solid rgba(54,23,205,.55);
   outline-offset:2px;
 }
 .naver-note{
@@ -260,7 +260,7 @@
   font-size:13.5px;
   font-weight:700;
   line-height:1.55;
-  color:var(--navy,#0b1f3a);
+  color:var(--navy,#111111);
 }
 .naver-copied:empty{display:none}
 /* /guide/* .article-cta: 버튼 둘을 오른쪽에 나란히, 안내 문구는 아래 줄 전체 */
@@ -280,18 +280,18 @@
 }
 .jnts-em-btn--naver{
   background:#FFFFFF;
-  border:1.5px solid #EA002C;
-  color:#C40024;
+  border:1.5px solid #3617CD;
+  color:#2A10A6;
   box-shadow:none;
 }
 .jnts-em-btn--naver:hover,
 .jnts-em-btn--naver:active{
-  background:#FDE6EA;
-  border-color:#EA002C;
-  color:#C40024;
+  background:#E3ECFF;
+  border-color:#3617CD;
+  color:#2A10A6;
 }
 .jnts-em-btn--naver:focus-visible{
-  outline:3px solid rgba(234,0,44,.55);
+  outline:3px solid rgba(54,23,205,.55);
   outline-offset:2px;
 }
 .jnts-em-naver-note{
@@ -394,10 +394,10 @@
    ========================================================= */
 .text-link{color:var(--red-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .text-link:hover{color:var(--red)}
-.text-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px;border-radius:4px}
+.text-link:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px;border-radius:4px}
 .header-mail-link{font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .header-mail-link:hover{color:var(--red)}
-.header-mail-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:4px;border-radius:4px}
+.header-mail-link:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:4px;border-radius:4px}
 .hero-actions .text-link,.diag-actions .text-link,.cta-actions .text-link,.article-cta .text-link,.compare-actions .text-link,.benefit-actions .text-link,.faq-actions .text-link{font-size:14.5px;line-height:1.4}
 @media (min-width:641px){
   .article-cta .text-link{margin-left:auto}

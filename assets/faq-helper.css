@@ -22,10 +22,10 @@
   height:40px;
   padding:0 14px;
   margin:0;
-  border:1.5px solid #0b1f3a;
+  border:1.5px solid #3617CD;
   border-radius:999px;
   background:#FFFFFF;
-  color:#0b1f3a;
+  color:#3617CD;
   font-family:inherit;
   font-weight:800;
   font-size:13.5px;
@@ -34,7 +34,7 @@
   white-space:nowrap;
   text-align:center;
   cursor:pointer;
-  box-shadow:0 6px 16px rgba(11,31,58,.18);
+  box-shadow:0 6px 16px rgba(17,17,17,.18);
   -webkit-tap-highlight-color:transparent;
   opacity:0;
   visibility:hidden;
@@ -50,8 +50,8 @@
   transition:opacity .2s ease,transform .2s ease,visibility 0s,background-color .15s ease;
 }
 .jnts-faq-launch:hover,
-.jnts-faq-launch:active{background:#F2F5FA}
-.jnts-faq-launch:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-launch:active{background:#F7F9FF}
+.jnts-faq-launch:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 
 /* 창이 열려 있으면 여는 버튼·따라다니는 버튼을 숨김 (CSS 연동 안전장치) */
 body.jnts-faq-open .jnts-faq-launch,
@@ -69,7 +69,7 @@ body.jnts-faq-open .jnts-sticky{
   display:flex;
   align-items:flex-end;
   justify-content:center;
-  background:rgba(11,31,58,.45);
+  background:rgba(17,17,17,.45);
 }
 .jnts-faq-overlay[hidden]{display:none !important}
 
@@ -84,8 +84,8 @@ body.jnts-faq-open .jnts-sticky{
   flex-direction:column;
   background:#FFFFFF;
   border-radius:18px 18px 0 0;
-  box-shadow:0 -10px 30px rgba(11,31,58,.25);
-  color:#14203a;
+  box-shadow:0 -10px 30px rgba(17,17,17,.25);
+  color:#111111;
   font-family:inherit;
   font-size:15px;
   line-height:1.55;
@@ -119,7 +119,7 @@ body.jnts-faq-open .jnts-sticky{
   font-size:19px;
   font-weight:800;
   line-height:1.3;
-  color:#0b1f3a;
+  color:#3617CD;
   letter-spacing:-.03em;
 }
 .jnts-faq-close{
@@ -134,7 +134,7 @@ body.jnts-faq-open .jnts-sticky{
   border:1px solid #dce4ef;
   border-radius:10px;
   background:#FFFFFF;
-  color:#0b1f3a;
+  color:#3617CD;
   font-family:inherit;
   font-size:22px;
   line-height:1;
@@ -142,8 +142,8 @@ body.jnts-faq-open .jnts-sticky{
   -webkit-tap-highlight-color:transparent;
 }
 .jnts-faq-close:hover,
-.jnts-faq-close:active{background:#f7f8fb}
-.jnts-faq-close:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-close:active{background:#F7F9FF}
+.jnts-faq-close:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 
 .jnts-faq-body{
   flex:1 1 auto;
@@ -181,8 +181,8 @@ body.jnts-faq-open .jnts-sticky{
   gap:10px;
   border:1px solid #dce4ef;
   border-radius:12px;
-  background:#f7f8fb;
-  color:#14203a;
+  background:#F7F9FF;
+  color:#111111;
   font-family:inherit;
   font-weight:700;
   font-size:15px;
@@ -194,13 +194,13 @@ body.jnts-faq-open .jnts-sticky{
   transition:background-color .15s ease,border-color .15s ease;
 }
 .jnts-faq-q:hover,
-.jnts-faq-q:active{background:#FFFFFF;border-color:#0b1f3a}
-.jnts-faq-q:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-q:active{background:#FFFFFF;border-color:#3617CD}
+.jnts-faq-q:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 .jnts-faq-q .jnts-faq-qtext{flex:1 1 auto;min-width:0}
 .jnts-faq-arrow{
   flex:0 0 auto;
   font-weight:800;
-  color:#0b1f3a;
+  color:#3617CD;
   line-height:1;
 }
 
@@ -210,7 +210,7 @@ body.jnts-faq-open .jnts-sticky{
   font-size:17px;
   font-weight:800;
   line-height:1.4;
-  color:#0b1f3a;
+  color:#3617CD;
   letter-spacing:-.03em;
   outline:none;
 }
@@ -219,13 +219,13 @@ body.jnts-faq-open .jnts-sticky{
   padding:14px 14px 12px;
   border:1px solid #dce4ef;
   border-radius:14px;
-  background:#f7f8fb;
+  background:#F7F9FF;
 }
 .jnts-faq-atext{
   margin:0 0 10px;
   font-size:15.5px;
   line-height:1.7;
-  color:#14203a;
+  color:#111111;
 }
 .jnts-faq-link{
   display:inline-flex;
@@ -233,12 +233,12 @@ body.jnts-faq-open .jnts-sticky{
   gap:4px;
   font-size:14.5px;
   font-weight:800;
-  color:#0b1f3a;
+  color:#3617CD;
   text-decoration:underline;
   text-underline-offset:3px;
 }
-.jnts-faq-link:hover{color:#C40024}
-.jnts-faq-link:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px;border-radius:6px}
+.jnts-faq-link:hover{color:#2A10A6}
+.jnts-faq-link:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px;border-radius:6px}
 
 .jnts-faq-actions{
   display:grid;
@@ -264,20 +264,20 @@ body.jnts-faq-open .jnts-sticky{
   transition:background-color .15s ease,border-color .15s ease,color .15s ease;
 }
 .jnts-faq-btn--call{
-  background:#EA002C;
-  border:1.5px solid #EA002C;
+  background:#3617CD;
+  border:1.5px solid #3617CD;
   color:#FFFFFF;
 }
 .jnts-faq-btn--call:hover,
-.jnts-faq-btn--call:active{background:#C40024;border-color:#C40024;color:#FFFFFF}
+.jnts-faq-btn--call:active{background:#2A10A6;border-color:#2A10A6;color:#FFFFFF}
 .jnts-faq-btn--naver{
   background:#FFFFFF;
-  border:1.5px solid #EA002C;
-  color:#C40024;
+  border:1.5px solid #3617CD;
+  color:#2A10A6;
 }
 .jnts-faq-btn--naver:hover,
-.jnts-faq-btn--naver:active{background:#FDE6EA;border-color:#EA002C;color:#C40024}
-.jnts-faq-btn:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-btn--naver:active{background:#E3ECFF;border-color:#3617CD;color:#2A10A6}
+.jnts-faq-btn:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 
 .jnts-faq-back{
   width:100%;
@@ -290,7 +290,7 @@ body.jnts-faq-open .jnts-sticky{
   border:1px solid #dce4ef;
   border-radius:12px;
   background:#FFFFFF;
-  color:#0b1f3a;
+  color:#3617CD;
   font-family:inherit;
   font-weight:700;
   font-size:14px;
@@ -299,8 +299,8 @@ body.jnts-faq-open .jnts-sticky{
   -webkit-tap-highlight-color:transparent;
 }
 .jnts-faq-back:hover,
-.jnts-faq-back:active{background:#f7f8fb}
-.jnts-faq-back:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+.jnts-faq-back:active{background:#F7F9FF}
+.jnts-faq-back:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 
 /* ---------- 마지막 줄 ---------- */
 .jnts-faq-foot{
@@ -324,17 +324,17 @@ body.jnts-faq-open .jnts-sticky{
     height:40px;
     padding:0 4px;
     border-radius:10px;
-    border-color:#0b1f3a;
-    background:#0b1f3a;
+    border-color:#3617CD;
+    background:#3617CD;
     color:#FFFFFF;
     font-size:12px;
     line-height:1.25;
     letter-spacing:-.01em;
     white-space:normal;
-    box-shadow:0 6px 16px rgba(11,31,58,.22);
+    box-shadow:0 6px 16px rgba(17,17,17,.22);
   }
   .jnts-faq-launch:hover,
-  .jnts-faq-launch:active{background:#12305a}
+  .jnts-faq-launch:active{background:#2A10A6}
 
   .jnts-faq-overlay{
     align-items:flex-end;
@@ -347,7 +347,7 @@ body.jnts-faq-open .jnts-sticky{
     max-height:min(620px,calc(100dvh - 32px));
     border-radius:16px;
     padding-bottom:0;
-    box-shadow:0 16px 40px rgba(11,31,58,.30);
+    box-shadow:0 16px 40px rgba(17,17,17,.30);
     animation:jnts-faq-in .18s ease-out;
   }
   .jnts-faq-head{border-radius:16px 16px 0 0}
