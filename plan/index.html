@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1분 통신 구성 설계 | SK브로드밴드 공식 파트너 제이엔티에스</title>
+<meta name="description" content="몇 가지만 고르면 사무실에 맞는 인터넷·전화기·통화 요금제·방화벽·백신 구성을 보여 드립니다. 고른 내용은 저장하지 않으며, 브라우저 안에서만 계산합니다. SK브로드밴드 공식 파트너 제이엔티에스 1833-9732.">
+<meta name="keywords" content="기업 인터넷 구성, 사무실 인터넷 견적, 기업용 전화기, 통화 요금제, UTM 방화벽, Endpoint 백신, 통신 구성 설계, SK브로드밴드, SK브로드밴드 공식 파트너, 제이엔티에스">
+<meta name="author" content="주식회사 제이엔티에스">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://jnts.kr/plan/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="주식회사 제이엔티에스 (JNTS)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1분 통신 구성 설계 | SK브로드밴드 공식 파트너 제이엔티에스">
+<meta property="og:description" content="몇 가지만 고르면 사무실에 맞는 구성을 보여 드립니다. 고른 내용은 저장하지 않습니다. 인터넷·전화기·통화 요금제·방화벽·백신을 1분 안에 정리해 보세요. 1833-9732">
+<meta property="og:url" content="https://jnts.kr/plan/">
+<meta property="og:image" content="https://jnts.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="주식회사 제이엔티에스 — 1분 통신 구성 설계">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1분 통신 구성 설계 | SK브로드밴드 공식 파트너 제이엔티에스">
+<meta name="twitter:description" content="몇 가지만 고르면 사무실에 맞는 구성을 보여 드립니다. 고른 내용은 저장하지 않습니다. 1833-9732">
+<meta name="twitter:image" content="https://jnts.kr/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
+
+<!-- Pretendard 웹폰트 (실패 시 system-ui 한글 폰트로 자동 대체) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+:root{
+  --navy:#0b1f3a;
+  --navy-2:#12305a;
+  --red:#EA002C;
+  --red-dark:#C40024;
+  --orange:#FF7A00;
+  --orange-soft:#FFF1E3;
+  --red-soft:#FDECEF;
+  --blue:#EA002C;
+  --blue-2:#C40024;
+  --blue-soft:#FDECEF;
+  --ink:#14203a;
+  --muted:#566277;
+  --line:#dce4ef;
+  --soft:#f7f8fb;
+  --white:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(11,31,58,.08);
+  --max:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.65;
+  font-size:16.5px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(150%) blur(10px);
+  -webkit-backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;color:var(--navy);letter-spacing:-.02em;font-size:18px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav a:hover{color:var(--blue)}
+.header-cta{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;
+  font-size:15px;line-height:1.2;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(234,0,44,.22)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#f2b9c3}
+.btn-outline-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-outline-light:hover{border-color:#f2b9c3;background:var(--soft)}
+.btn-lg{padding:16px 26px;font-size:17px;border-radius:14px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#ffffff 0%,#fff6f7 72%,#ffffff 100%);
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(620px 300px at 96% -10%, rgba(234,0,44,.09), transparent 65%),
+    radial-gradient(520px 260px at -5% 115%, rgba(255,122,0,.10), transparent 65%);
+}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .9fr;gap:48px;align-items:center;padding:72px 22px 74px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:#fff;border:1px solid #f3c7d0;
+  padding:7px 15px 7px 11px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--navy);
+  box-shadow:0 2px 10px rgba(234,0,44,.06);
+}
+.eyebrow .sk-logo{height:22px;width:auto;display:block;flex:none}
+.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(234,0,44,.14)}
+.eyebrow--partner .eb-text{min-width:0}
+.hero h1{
+  margin:20px 0 18px;font-size:clamp(30px,4.4vw,50px);line-height:1.22;letter-spacing:-.035em;font-weight:800;color:var(--navy);
+}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-lead{font-size:clamp(16px,1.6vw,19px);color:#33415a;max-width:640px;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-phone{display:flex;flex-direction:column;line-height:1.25;margin-left:4px}
+.hero-phone small{font-size:12.5px;color:var(--muted);font-weight:500}
+.hero-phone strong{font-size:20px;letter-spacing:-.01em;color:var(--navy)}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px;padding:0;list-style:none}
+.hero-points li{
+  font-size:14px;font-weight:600;color:var(--navy);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+}
+.hero-points li::before{content:"✓";margin-right:7px;color:var(--red);font-weight:800}
+
+.hero-card{
+  background:#fff;color:var(--ink);border-radius:22px;padding:26px 26px 22px;
+  border:1px solid var(--line);border-top:4px solid var(--red);
+  box-shadow:0 22px 48px rgba(11,31,58,.12);
+}
+.hero-card-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hero-card-head .dot{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);flex:none}
+.hero-card ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:11px}
+.hero-card li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;color:#2b3952}
+.hero-card li .ck{flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}
+.hero-card-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:13.5px;color:var(--muted);font-weight:600;
+}
+.hero-card-foot b{color:var(--navy)}
+
+/* ---------- Trust strip ---------- */
+.trust{border-bottom:1px solid var(--line);background:#fff}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust-item{padding:28px 20px 22px;border-right:1px solid var(--line);text-align:left}
+.trust-item:last-child{border-right:0}
+.trust-item strong{display:block;font-size:17px;color:var(--navy);letter-spacing:-.02em}
+.trust-item span{font-size:13.5px;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:82px}
+.section{padding:88px 0}
+.section-soft{background:var(--soft)}
+.section-head{max-width:720px;margin-bottom:44px}
+.kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.section-head h2{margin:0 0 12px;font-size:clamp(25px,3vw,36px);line-height:1.28;letter-spacing:-.035em;color:var(--navy);font-weight:800}
+.section-head p{margin:0;color:var(--muted);font-size:16.5px}
+
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  box-shadow:0 2px 0 rgba(11,31,58,.02);
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.card:hover{border-color:#c3d2e6;box-shadow:var(--shadow);transform:translateY(-2px)}
+.card-icon{width:46px;height:46px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+.card-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 10px;font-size:19px;letter-spacing:-.025em;color:var(--navy);line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.card ul li{position:relative;padding-left:16px;font-size:14.5px;color:#39465c}
+.card ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.card-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+
+/* ---------- Why ---------- */
+.why-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.why-list{display:grid;gap:14px;margin-top:6px}
+.why-item{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px}
+.why-num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;letter-spacing:.02em}
+.why-item h3{margin:0 0 6px;font-size:17.5px;color:var(--navy);letter-spacing:-.025em}
+.why-item p{margin:0;color:var(--muted);font-size:15px}
+.panel{
+  background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:22px;padding:34px;
+  box-shadow:0 20px 44px rgba(11,31,58,.10);
+}
+.panel h3{margin:0 0 6px;font-size:20px;letter-spacing:-.03em;color:var(--navy)}
+.panel > p{margin:0 0 22px;color:var(--muted);font-size:14.5px}
+.compare-row{margin-bottom:16px}
+.compare-label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--navy);font-weight:600;margin-bottom:7px}
+.compare-bar{height:10px;border-radius:999px;background:#e9eef6;overflow:hidden}
+.compare-bar i{display:block;height:100%;border-radius:999px}
+.compare-now i{background:#b9c5d8;width:86%}
+.compare-next i{background:linear-gradient(90deg,var(--red),var(--orange));width:58%}
+.panel-note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.panel-divider{height:1px;background:var(--line);margin:22px 0}
+.panel-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.panel-chips li{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--navy)}
+
+/* ---------- Industry ---------- */
+.ind-card{position:relative;overflow:hidden}
+.ind-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ind-chip{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.ind-card h3{margin:0;font-size:18.5px}
+.ind-card p{margin-bottom:12px}
+.ind-needs{font-size:13px;font-weight:700;color:var(--blue);margin:16px 0 0!important}
+.ind-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14.5px;font-weight:700;color:var(--blue);text-decoration:none}
+.ind-more:hover{text-decoration:underline}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px 24px}
+.step-num{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.08em;margin-bottom:14px}
+.step-num b{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:0}
+.step h3{margin:0 0 8px;font-size:18px;color:var(--navy);letter-spacing:-.025em}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.step::after{content:"→";position:absolute;right:-15px;top:40px;color:#b3c3d8;font-weight:800;font-size:18px;z-index:1}
+.step:last-child::after{display:none}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:12px;max-width:900px;margin:0 auto}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.faq details[open]{border-color:#f0b6c2;box-shadow:var(--shadow)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:20px 56px 20px 22px;position:relative;
+  font-weight:700;font-size:16.5px;color:var(--navy);letter-spacing:-.02em;line-height:1.45;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";display:inline-block;color:var(--blue);font-weight:800;margin-right:10px}
+.faq summary::after{
+  content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
+  display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;transition:transform .2s ease;
+}
+.faq details[open] summary::after{content:"−";transform:translateY(-50%) rotate(0deg)}
+.faq .answer{padding:0 22px 22px 22px;color:#3a465b;font-size:15.5px;line-height:1.75}
+.faq .answer p{margin:0}
+.faq .answer p + p{margin-top:10px}
+
+/* ---------- Contact ---------- */
+.contact{background:linear-gradient(180deg,#fff6f7 0%,#ffffff 100%);color:var(--ink);border-top:1px solid var(--line)}
+.contact-in{padding:84px 22px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.contact h2{margin:14px 0 12px;font-size:clamp(26px,3.2vw,38px);line-height:1.28;letter-spacing:-.035em;color:var(--navy)}
+.contact p{margin:0;color:var(--muted);font-size:16.5px}
+.contact-card{background:#fff;color:var(--ink);border-radius:22px;padding:30px;border:1px solid var(--line);box-shadow:0 22px 48px rgba(11,31,58,.12)}
+.contact-person{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.contact-avatar{width:50px;height:50px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.contact-person strong{display:block;font-size:17px;color:var(--navy)}
+.contact-person span{font-size:13.5px;color:var(--muted)}
+.contact-lines{display:grid;gap:12px}
+.contact-line{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none}
+.contact-line:hover{border-color:#f2b9c3}
+.contact-line small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.contact-line b{font-size:17px;color:var(--navy);letter-spacing:-.01em}
+.contact-line .go{font-size:12.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+.contact-note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--soft);border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.footer-in{padding:34px 22px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+.footer-brand{color:var(--navy);font-weight:800;font-size:16px;margin-bottom:6px;display:block}
+.footer-info p{margin:2px 0}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+.footer-links a{color:var(--navy);text-decoration:none}
+.footer-links a:hover{color:var(--red)}
+.footer-links a.privacy-link strong{font-weight:800}
+.footer-copy{margin-top:10px;font-size:12.5px;color:#8a94a6}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .hero-in{grid-template-columns:1fr;gap:36px;padding:64px 22px 68px}
+  .hero-card{max-width:560px}
+  .why-grid{grid-template-columns:1fr;gap:32px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2)::after{display:none}
+  .contact-in{grid-template-columns:1fr;gap:32px;padding:64px 22px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:0}
+  .trust-item:nth-child(1),.trust-item:nth-child(2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .header-in{height:62px}
+  .brand{font-size:15px;gap:8px}
+  .brand-mark{width:32px;height:32px;font-size:15px}
+  .brand small{display:none}
+  .header-cta{gap:8px}
+  .header-cta .btn-ghost{display:none}
+  .header-cta .btn-primary{padding:10px 12px;font-size:13px}
+  .eyebrow{font-size:12.5px;border-radius:16px;padding:7px 12px 7px 10px;gap:8px}
+  .eyebrow .sk-logo{height:18px}
+  .eyebrow--partner{flex-wrap:nowrap;align-items:flex-start}
+  .eyebrow--partner .pulse{flex:none;margin-top:5px}
+  .section{padding:62px 0}
+  .section-head{margin-bottom:30px}
+  .grid-3,.grid-2,.grid-4,.steps{grid-template-columns:1fr}
+  .step::after{display:none}
+  .why-item{padding:18px}
+  .card{padding:22px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-phone{margin:4px 0 0}
+  .contact-line{flex-direction:column;align-items:flex-start;gap:2px}
+  .faq summary{padding:17px 48px 17px 18px;font-size:15.5px}
+  .faq .answer{padding:0 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- Subpage additions ---------- */
+.nav{gap:22px}
+.nav a[aria-current="page"]{color:var(--blue)}
+.mobile-nav{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.mobile-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.mobile-nav a{flex:none;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--soft);white-space:nowrap}
+.mobile-nav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.breadcrumb{background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.breadcrumb .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.breadcrumb a{color:var(--blue);text-decoration:none;font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:#9fb0c6}
+.breadcrumb [aria-current]{color:var(--ink);font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 0 rgba(11,31,58,.02)}
+table.compare{width:100%;border-collapse:collapse;min-width:660px;font-size:15px}
+table.compare th,table.compare td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.55}
+table.compare thead th{background:var(--blue-soft);color:var(--navy);font-size:13.5px;letter-spacing:-.01em;font-weight:800;white-space:nowrap}
+table.compare tbody tr:last-child td{border-bottom:0}
+table.compare td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+table.compare tbody tr:nth-child(even) td{background:#fafcff}
+.table-note{margin:14px 2px 0;font-size:13px;color:var(--muted)}
+.related-card{display:flex;flex-direction:column}
+.related-card .card-chip{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:3px 8px;margin-bottom:12px;align-self:flex-start}
+.related-card .go-link{margin-top:auto;padding-top:16px;font-size:14.5px;font-weight:700;color:var(--blue);text-decoration:none}
+.related-card .go-link:hover{text-decoration:underline}
+.related-card.current{border-color:#f0b6c2;background:var(--soft)}
+.faq-ask{margin-top:26px;text-align:center;font-size:14.5px;color:var(--muted)}
+.faq-ask a{color:var(--blue);font-weight:700;text-decoration:none}
+@media (max-width:1020px){ .nav{gap:15px;font-size:14px} }
+@media (max-width:960px){ .nav{display:none} .mobile-nav{display:block} }
+
+/* ---------- SK redesign additions (2026-12-30 preview) ---------- */
+.award{background:var(--orange-soft);border-bottom:1px solid #ffd6ad}
+.award-in{display:flex;align-items:center;gap:11px;padding:13px 22px;margin:0 auto}
+.award-mark{flex:none;width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--navy);display:grid;place-items:center;font-size:13px;line-height:1}
+.award p{margin:0;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.trust-item{position:relative}
+.trust-item::before{content:"";position:absolute;left:20px;top:10px;width:26px;height:4px;border-radius:999px;background:var(--orange)}
+.cmp-sub{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:var(--navy);background:var(--orange-soft);border:1px solid #ffd1a3;border-radius:999px;padding:2px 10px;vertical-align:middle;letter-spacing:0}
+.footer-sk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 6px}
+.footer-sk img{height:28px;width:auto;display:block}
+.footer-sk .sk-code{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--orange-soft);border:1px solid #ffd1a3;border-radius:8px;padding:3px 10px;line-height:1.5}
+.footer-notice{margin:8px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.6}
+.nowrap{white-space:nowrap}
+@media (max-width:640px){
+  .award-in{padding:11px 18px;gap:9px}
+  .award p{font-size:13.5px;letter-spacing:-.02em}
+  .award-mark{width:22px;height:22px;font-size:11px}
+}
+
+
+/* ---------- Plan page (preview, /plan/) ---------- */
+.q-list{display:grid;gap:18px}
+.q-card{margin:0;border:1px solid var(--line);border-radius:20px;padding:22px 26px 24px;background:#fff;min-width:0;box-shadow:0 2px 0 rgba(11,31,58,.02)}
+.q-card.q-optional{border-style:dashed}
+.q-legend{display:flex;align-items:flex-start;gap:12px;padding:0;margin:0;font-weight:800;color:var(--navy);font-size:18px;letter-spacing:-.02em;line-height:1.4}
+.q-num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:0;margin-top:1px}
+.q-leg-text{display:block;min-width:0}
+.q-sub{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.5}
+.q-opt-tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--navy);background:var(--orange-soft);border:1px solid #ffd1a3;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+.opt-grid{display:grid;gap:10px;margin-top:16px}
+.opt-grid.g3{grid-template-columns:repeat(3,1fr)}
+.opt-grid.g4{grid-template-columns:repeat(4,1fr)}
+.opt-grid.g5{grid-template-columns:repeat(5,1fr)}
+.opt-grid.g6{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt-label{display:flex;align-items:center;gap:8px;min-height:54px;padding:11px 13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;line-height:1.35;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.opt-label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #b9c7dc;background:#fff}
+.opt.opt-check .opt-label::before{border-radius:5px}
+.opt:hover .opt-label{border-color:#f0b6c2}
+.opt input:focus-visible + .opt-label{outline:3px solid #ffc2ce;outline-offset:2px}
+.opt input:checked + .opt-label{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 16px rgba(234,0,44,.18)}
+.opt input:checked + .opt-label::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 4px var(--red)}
+
+.submit-panel{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:var(--shadow);display:grid;gap:14px}
+.submit-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.progress-text{margin:0;font-weight:800;color:var(--navy);font-size:15.5px}
+.picked-summary{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.picked-summary b{color:var(--navy);font-weight:700}
+.submit-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.submit-help{margin:0;font-size:13px;color:var(--muted)}
+
+.result{background:linear-gradient(180deg,#fff6f7 0%,#ffffff 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0;scroll-margin-top:82px}
+.result[hidden]{display:none}
+.result-head{max-width:860px;margin-bottom:22px}
+.result-head h2{margin:0 0 16px;font-size:clamp(25px,3vw,36px);line-height:1.28;letter-spacing:-.035em;color:var(--navy);font-weight:800}
+.result-head h2:focus{outline:none}
+.sum-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sum-chips li{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--muted)}
+.sum-chips li span{font-size:12px;font-weight:700;color:var(--muted)}
+.sum-chips li b{color:var(--navy);font-weight:800}
+.situation-note{margin:0 0 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;color:var(--navy)}
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.res-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:18px;padding:20px 22px 22px;box-shadow:0 6px 20px rgba(11,31,58,.05)}
+.res-cat{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--red);background:var(--red-soft);border-radius:999px;padding:3px 10px;line-height:1.5}
+.res-title{margin:10px 0 0;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.4}
+.res-notes{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.res-notes li{position:relative;padding-left:15px;font-size:14px;color:#39465c;line-height:1.6}
+.res-notes li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.res-callout{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);text-align:center}
+.amount-line{margin:0 0 18px;font-size:clamp(17px,2vw,21px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.45}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.res-help{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+.res-disclaimer{margin:18px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--navy)}
+.res-foot{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px}
+.link-strong{font-size:14.5px;font-weight:800;color:var(--blue);text-decoration:none}
+.link-strong:hover{text-decoration:underline}
+.about-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 30px}
+.about-box h2{margin:0 0 12px;font-size:21px;color:var(--navy);letter-spacing:-.025em}
+.about-box ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.about-box li{position:relative;padding-left:18px;font-size:14.5px;color:#39465c;line-height:1.65}
+.about-box li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+@media (max-width:860px){
+  .res-grid{grid-template-columns:1fr}
+  .opt-grid.g4{grid-template-columns:repeat(2,1fr)}
+  .opt-grid.g5{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .q-card{padding:18px 16px 20px}
+  .q-legend{font-size:16.5px;gap:10px}
+  .q-num{width:28px;height:28px;font-size:13px;border-radius:9px}
+  .opt-grid{gap:8px;margin-top:14px}
+  .opt-grid.g3,.opt-grid.g4,.opt-grid.g5,.opt-grid.g6{grid-template-columns:repeat(2,1fr)}
+  .opt-label{min-height:50px;padding:10px 9px;font-size:14px;gap:7px}
+  .opt-label::before{width:16px;height:16px}
+  .submit-panel{padding:20px 16px}
+  .submit-actions{flex-direction:column;align-items:stretch}
+  .submit-actions .btn{width:100%;white-space:normal;text-align:center}
+  .result{padding:52px 0}
+  .res-callout{padding:22px 16px}
+  .res-actions{flex-direction:column}
+  .res-actions .btn{width:100%;white-space:normal;text-align:center}
+  .about-box{padding:22px 18px}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jnts.kr/"},
+    {"@type": "ListItem", "position": 2, "name": "1분 통신 구성 설계", "item": "https://jnts.kr/plan/"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../" aria-label="주식회사 제이엔티에스 홈">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span>주식회사 제이엔티에스<small>JNTS CO., LTD.</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a>
+      <a href="../hospital/">병원·한의원</a>
+      <a href="../law-firm/">법률·세무</a>
+      <a href="../welfare/">복지관·공공</a>
+      <a href="../phones/">전화기 안내</a>
+      <a href="../plan/" aria-current="page">구성 설계</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 문의</a>
+      <a class="btn btn-primary" href="tel:18339732">전화 상담 1833-9732</a>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" aria-label="페이지 바로가기">
+  <div class="wrap">
+    <a href="../">홈</a>
+    <a href="../hospital/">병원·한의원</a>
+    <a href="../law-firm/">법률·세무</a>
+    <a href="../welfare/">복지관·공공</a>
+    <a href="../phones/">전화기 안내</a>
+    <a href="../plan/" aria-current="page">구성 설계</a>
+  </div>
+</div>
+
+<nav class="breadcrumb" aria-label="현재 위치">
+  <div class="wrap">
+    <a href="../">홈</a><span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">1분 통신 구성 설계</span>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow eyebrow--partner"><img class="sk-logo" src="../assets/sk-broadband-logo.svg" alt="SK브로드밴드 로고" width="67" height="22"> <span class="eb-text">SK브로드밴드 공식 파트너 · 1분 통신 구성 설계</span></span>
+      <h1 id="hero-title"><em>1분</em> 통신 구성 설계</h1>
+      <p class="hero-lead">몇 가지만 고르면 사무실에 맞는 구성을 보여 드립니다. 고른 내용은 저장하지 않습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#questions">질문 시작하기 <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-outline-light btn-lg" href="tel:1833-9732">전화 1833-9732</a>
+      </div>
+      <ul class="hero-points">
+        <li>모두 누르는 방식</li>
+        <li>이름·연락처 입력 없음</li>
+        <li>고른 내용 저장 안 함</li>
+        <li>키보드로도 선택 가능</li>
+      </ul>
+    </div>
+
+    <aside class="hero-card" aria-label="구성 설계 진행 순서">
+      <div class="hero-card-head">
+        <span class="dot" aria-hidden="true">✓</span>
+        이렇게 진행됩니다
+      </div>
+      <ul>
+        <li><span class="ck" aria-hidden="true">1</span> 질문 6개에 버튼으로 답합니다. (필수 5개, 선택 1개)</li>
+        <li><span class="ck" aria-hidden="true">2</span> 브라우저 안에서 추천 구성을 바로 계산합니다.</li>
+        <li><span class="ck" aria-hidden="true">3</span> ‘이 구성으로 견적 받기’로 메일 본문에 고른 내용을 채웁니다.</li>
+        <li><span class="ck" aria-hidden="true">4</span> 보내기는 직접 눌러 주셔야 회사에 전달됩니다.</li>
+      </ul>
+      <div class="hero-card-foot">
+        <span>고른 내용 저장 없음 → <b>결과 확인</b></span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= QUESTIONS ================= -->
+<section class="section section-soft" id="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">6 QUESTIONS</span>
+      <h2 id="questions-title">여섯 가지만 골라 주세요</h2>
+      <p>모두 버튼을 눌러 고르는 방식입니다. 이름·연락처를 적는 칸은 없습니다. 5번(필요한 것)만 고르지 않아도 됩니다.</p>
+    </div>
+
+    <form id="plan-form" novalidate>
+      <div class="q-list">
+
+        <fieldset class="q-card" id="q1">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">1</span><span class="q-leg-text">업종<small class="q-sub">사무실의 업종을 골라 주세요</small></span></legend>
+          <div class="opt-grid g4">
+            <label class="opt"><input type="radio" name="q1" value="hospital"><span class="opt-label">병원·한의원</span></label>
+            <label class="opt"><input type="radio" name="q1" value="legal"><span class="opt-label">법률·세무</span></label>
+            <label class="opt"><input type="radio" name="q1" value="welfare"><span class="opt-label">복지관·공공</span></label>
+            <label class="opt"><input type="radio" name="q1" value="office"><span class="opt-label">일반 사무실</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-card" id="q2">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">2</span><span class="q-leg-text">인원<small class="q-sub">함께 일하는 사람 수를 골라 주세요</small></span></legend>
+          <div class="opt-grid g5">
+            <label class="opt"><input type="radio" name="q2" value="s1"><span class="opt-label">1~10명</span></label>
+            <label class="opt"><input type="radio" name="q2" value="s2"><span class="opt-label">11~20명</span></label>
+            <label class="opt"><input type="radio" name="q2" value="s3"><span class="opt-label">21~30명</span></label>
+            <label class="opt"><input type="radio" name="q2" value="s4"><span class="opt-label">31~100명</span></label>
+            <label class="opt"><input type="radio" name="q2" value="s5"><span class="opt-label">100명 넘음</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-card" id="q3">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">3</span><span class="q-leg-text">전화기 대수<small class="q-sub">지금 쓰거나 새로 둘 전화기 수를 골라 주세요</small></span></legend>
+          <div class="opt-grid g4">
+            <label class="opt"><input type="radio" name="q3" value="none"><span class="opt-label">없음</span></label>
+            <label class="opt"><input type="radio" name="q3" value="p1"><span class="opt-label">1~5대</span></label>
+            <label class="opt"><input type="radio" name="q3" value="p2"><span class="opt-label">6~20대</span></label>
+            <label class="opt"><input type="radio" name="q3" value="p3"><span class="opt-label">21대 이상</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-card" id="q4">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">4</span><span class="q-leg-text">통화량<small class="q-sub">전화를 받는 편인지 거는 편인지 골라 주세요</small></span></legend>
+          <div class="opt-grid g3">
+            <label class="opt"><input type="radio" name="q4" value="in"><span class="opt-label">주로 받는 편</span></label>
+            <label class="opt"><input type="radio" name="q4" value="mid"><span class="opt-label">보통</span></label>
+            <label class="opt"><input type="radio" name="q4" value="out"><span class="opt-label">거는 전화가 많음</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-card q-optional" id="q5">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">5</span><span class="q-leg-text">필요한 것 <span class="q-opt-tag">선택 · 여러 개 가능</span><small class="q-sub">필요한 것이 없으면 고르지 않아도 됩니다</small></span></legend>
+          <div class="opt-grid g6" role="group" aria-label="필요한 것 (여러 개 선택 가능)">
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="fax"><span class="opt-label">팩스</span></label>
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="ars"><span class="opt-label">ARS 안내</span></label>
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="rec"><span class="opt-label">통화 녹취</span></label>
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="wifi"><span class="opt-label">와이파이</span></label>
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="vaccine"><span class="opt-label">백신</span></label>
+            <label class="opt opt-check"><input type="checkbox" name="q5" value="firewall"><span class="opt-label">방화벽</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-card" id="q6">
+          <legend class="q-legend"><span class="q-num" aria-hidden="true">6</span><span class="q-leg-text">지금 상황<small class="q-sub">지금 처한 상황과 가장 가까운 것을 골라 주세요</small></span></legend>
+          <div class="opt-grid g4">
+            <label class="opt"><input type="radio" name="q6" value="open"><span class="opt-label">신규 개업</span></label>
+            <label class="opt"><input type="radio" name="q6" value="move"><span class="opt-label">이사</span></label>
+            <label class="opt"><input type="radio" name="q6" value="expire"><span class="opt-label">약정 만료</span></label>
+            <label class="opt"><input type="radio" name="q6" value="check"><span class="opt-label">요금 점검</span></label>
+          </div>
+        </fieldset>
+
+      </div>
+
+      <div class="submit-panel">
+        <div class="submit-top">
+          <p class="progress-text" id="progress-text" aria-live="polite">필수 5개 중 0개 선택</p>
+          <p class="picked-summary" id="picked-summary">아직 고른 내용이 없습니다.</p>
+        </div>
+        <div class="submit-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="view-btn" disabled>구성 보기 <span aria-hidden="true">→</span></button>
+          <p class="submit-help">필수 질문 5개에 답하면 ‘구성 보기’를 누를 수 있습니다.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section class="result" id="result" hidden aria-labelledby="result-title">
+  <div class="wrap" role="region" aria-label="추천 구성 결과">
+    <div class="result-head">
+      <span class="kicker">YOUR PLAN</span>
+      <h2 id="result-title" tabindex="-1">고르신 내용으로 정리한 추천 구성</h2>
+      <ul class="sum-chips" id="sum-chips" aria-label="고르신 내용"></ul>
+    </div>
+    <p class="situation-note" id="situation-note"></p>
+    <div class="res-grid" id="res-grid"></div>
+
+    <div class="res-callout">
+      <p class="amount-line">정확한 금액은 통신 명세서를 확인한 뒤 비교 제안서로 드립니다.</p>
+      <div class="res-actions">
+        <a class="btn btn-primary btn-lg" id="mail-btn" href="mailto:j-nets@naver.com">이 구성으로 견적 받기</a>
+        <a class="btn btn-ghost btn-lg" href="tel:1833-9732">전화 상담 1833-9732</a>
+      </div>
+      <p class="res-help">‘이 구성으로 견적 받기’를 누르면 메일 앱이 열리고, 고른 내용이 메일 본문에 채워집니다. 보내기는 직접 눌러 주세요.</p>
+    </div>
+    <p class="res-disclaimer">참고용 추천이며, 건물 회선 상태와 현장에 따라 달라집니다.</p>
+    <div class="res-foot">
+      <button type="button" class="btn btn-ghost" id="reset-btn">처음부터 다시 고르기</button>
+      <a class="link-strong" href="../phones/">전화기 안내 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-box">
+      <h2 id="about-title">이 페이지에 대해</h2>
+      <ul>
+        <li>고르신 내용은 브라우저 안에서만 계산하며, 서버로 보내거나 어디에도 저장하지 않습니다.</li>
+        <li>이름·연락처·회사명 같은 입력칸이 없습니다.</li>
+        <li>‘이 구성으로 견적 받기’를 누르면 이용자의 메일 앱에 내용이 채워지고, 이용자가 직접 보내야 회사에 전달됩니다.</li>
+        <li>설치는 통신사와 설치 협력업체를 통해 진행합니다.</li>
+        <li>추천 결과는 참고용이며, 건물 회선 상태와 현장에 따라 달라집니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-info">
+      <span class="footer-brand">주식회사 제이엔티에스 (JNTS Co., Ltd.)</span>
+      <div class="footer-sk">
+        <img src="../assets/sk-broadband-logo.svg" alt="SK브로드밴드 로고" width="85" height="28" loading="lazy" decoding="async">
+        <span class="sk-code">SK브로드밴드 영업점코드 E03843</span>
+      </div>
+      <p>주식회사 제이엔티에스(JNTS Co.,LTD) | 대표 박찬준·류지은 | 사업자등록번호 118-87-03143</p>
+      <p>본점: 경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원) · 우편번호 14488 | 대표번호 1833-9732</p>
+      <p>SK브로드밴드 공식 파트너 · 기업용 인터넷·전화·보안·네트워크 장비 상담</p>
+      <p>대표번호 1833-9732 · 담당 박찬준 부장 · <span class="nowrap">j-nets@naver.com</span></p>
+      <p>지번: 경기도 부천시 원미구 춘의동 73-1, 903호 (춘의 디아크원)</p>
+      <p>영문: Suite 903 (Chunui D-Arc One), 20 Gilju-ro 411beon-gil, Wonmi-gu, Bucheon-si, Gyeonggi-do, 14488, Republic of Korea</p>
+      <p>영업 지역: 인천·부천·서울 중심 (전국 상담·설치 가능)</p>
+      <p>상담·문의: 평일 09:00–18:00</p>
+      <p class="footer-notice">본 홈페이지는 SK브로드밴드 협력사 주식회사 제이엔티에스가 운영하며, SK브로드밴드㈜가 직접 운영하는 사이트가 아닙니다.</p>
+      <p class="footer-copy">© 2026 주식회사 제이엔티에스. All rights reserved.</p>
+    </div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="../">홈</a>
+      <a href="../hospital/">병원·한의원</a>
+      <a href="../law-firm/">법률·세무</a>
+      <a href="../welfare/">복지관·공공</a>
+      <a href="../phones/">전화기 안내</a>
+      <a href="../plan/">1분 통신 구성 설계</a>
+      <a href="https://www.youtube.com/@jnts_kr" target="_blank" rel="noopener noreferrer">유튜브</a>
+      <a href="../partner/">협력사·영업 모집</a>
+      <a href="../privacy/" class="privacy-link"><strong>개인정보 처리방침</strong></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById('plan-form');
+  var viewBtn = document.getElementById('view-btn');
+  var progressText = document.getElementById('progress-text');
+  var pickedSummary = document.getElementById('picked-summary');
+  var resultSec = document.getElementById('result');
+  var resultTitle = document.getElementById('result-title');
+  var chipsEl = document.getElementById('sum-chips');
+  var sitEl = document.getElementById('situation-note');
+  var gridEl = document.getElementById('res-grid');
+  var mailBtn = document.getElementById('mail-btn');
+  var resetBtn = document.getElementById('reset-btn');
+
+  var Q1 = {hospital:'병원·한의원', legal:'법률·세무', welfare:'복지관·공공', office:'일반 사무실'};
+  var Q2 = {s1:'1~10명', s2:'11~20명', s3:'21~30명', s4:'31~100명', s5:'100명 넘음'};
+  var Q3 = {none:'없음', p1:'1~5대', p2:'6~20대', p3:'21대 이상'};
+  var Q4 = {in:'주로 받는 편', mid:'보통', out:'거는 전화가 많음'};
+  var Q5 = [['fax','팩스'], ['ars','ARS 안내'], ['rec','통화 녹취'], ['wifi','와이파이'], ['vaccine','백신'], ['firewall','방화벽']];
+  var Q6 = {open:'신규 개업', move:'이사', expire:'약정 만료', check:'요금 점검'};
+
+  function labelOf(list, key){ for (var i=0;i<list.length;i++){ if(list[i][0]===key) return list[i][1]; } return ''; }
+  function getRadio(name){
+    var el = form.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : '';
+  }
+  function readState(){
+    var q5 = [];
+    for (var i=0;i<Q5.length;i++){
+      var box = form.querySelector('input[name="q5"][value="'+Q5[i][0]+'"]');
+      if (box && box.checked) q5.push(Q5[i][0]);
+    }
+    return {q1:getRadio('q1'), q2:getRadio('q2'), q3:getRadio('q3'), q4:getRadio('q4'), q5:q5, q6:getRadio('q6')};
+  }
+  function doneCount(s){
+    var n = 0;
+    if (s.q1) n++; if (s.q2) n++; if (s.q3) n++; if (s.q4) n++; if (s.q6) n++;
+    return n;
+  }
+  function has(s, key){ return s.q5.indexOf(key) >= 0; }
+
+  function compute(s){
+    var cards = [];
+    var notes, title;
+
+    /* 인터넷 */
+    notes = [];
+    if (s.q2 === 's1'){
+      title = '100M 또는 500M';
+      notes.push('1~10명 규모 — 100M으로 충분한 경우와 500M가 나은 경우를 상담 때 함께 비교합니다.');
+    } else if (s.q2 === 's2'){
+      title = '500M';
+      notes.push('11~20명 규모 기준입니다.');
+    } else if (s.q2 === 's3'){
+      title = '500M';
+      notes.push('21~30명 규모 기준입니다.');
+    } else {
+      title = '1G 또는 회선 분리 상담';
+      notes.push(s.q2 === 's4' ? '31~100명 규모 기준입니다.' : '100명 넘는 규모 기준입니다.');
+      notes.push('업무용 PC·서버·무선 장비 수에 따라 1G 단일 회선과 회선 분리 중 맞는 쪽을 상담합니다.');
+    }
+    if (s.q1 === 'hospital'){
+      notes.push('병원·한의원 — 진료가 끊기지 않도록 백업 회선 상담을 함께 안내합니다.');
+    }
+    cards.push({cat:'인터넷', title:title, notes:notes});
+
+    /* 전화기 */
+    if (s.q3 === 'none'){
+      cards.push({cat:'전화기', title:'없음 — 필요할 때 기종 상담', notes:[
+        '지금은 전화기가 없으시므로 이번 구성에서 전화기를 뺐습니다.',
+        '나중에 필요해지면 IP460S(일반 사무용)부터 안내해 드립니다.'
+      ]});
+    } else {
+      var phNotes = ['단축버튼 8개, 전화번호부 100개, 헤드셋 연결(헤드셋 별도) — 기본 자리용'];
+      if (s.q2 === 's4' || s.q2 === 's5'){
+        phNotes.push('기가 인터넷(1G)으로 쓰실 때는 기가 포트 기종(IP590GA)도 선택할 수 있습니다.');
+      }
+      if (s.q3 === 'p3'){
+        phNotes.push('전화기 21대 이상 — 내선번호 설계와 당겨받기 그룹을 함께 정리합니다.');
+      }
+      cards.push({cat:'전화기', title:'IP460S (일반 사무용) 기본', notes:phNotes});
+      if (s.q2 === 's4' || s.q2 === 's5' || s.q1 === 'hospital' || s.q1 === 'welfare'){
+        cards.push({cat:'전화기', title:'P1200G (내선이 많은 자리) 상담 추가', notes:[
+          '안내 데스크·원무과·대표 자리처럼 내선이 많이 오가는 자리에 P1200G를 함께 상담합니다.',
+          '내선 통화 중 표시(BLF)는 별도 확장모듈로 확장합니다(최대 3개).'
+        ]});
+      }
+    }
+
+    /* 통화 요금제 */
+    if (s.q4 === 'in'){
+      cards.push({cat:'통화 요금제', title:'기본 요금제', notes:['받는 전화가 중심이면 기본 요금제부터 검토하고, 실제 통화 명세서를 보고 조정합니다.']});
+    } else if (s.q4 === 'mid'){
+      cards.push({cat:'통화 요금제', title:'무료통화가 포함된 요금제', notes:['받기와 걸기가 비슷하면 무료통화가 포함된 요금제가 맞는지 명세서로 비교합니다.']});
+    } else {
+      cards.push({cat:'통화 요금제', title:'무료통화가 많은 요금제', notes:['거는 전화가 많으면 무료통화가 많은 요금제가 유리한지 명세서로 비교합니다.']});
+    }
+
+    /* 방화벽 */
+    if (has(s, 'firewall')){
+      if (s.q2 === 's1' || s.q2 === 's2'){
+        cards.push({cat:'방화벽', title:'Neobox M106w', notes:['권장 사용자 수 20인 이하 기준입니다.']});
+      } else if (s.q2 === 's3'){
+        cards.push({cat:'방화벽', title:'Neobox M110Q', notes:['권장 사용자 수 30인 이하 기준입니다.']});
+      } else if (s.q2 === 's4'){
+        cards.push({cat:'방화벽', title:'Neobox XF300', notes:['권장 사용자 수 100인 이하 기준입니다.']});
+      } else {
+        cards.push({cat:'방화벽', title:'Neobox 모델 상담 (100명 넘음)', notes:['100명 넘는 규모는 현장 구성에 맞춰 모델을 상담합니다.']});
+      }
+    }
+
+    /* 백신 */
+    if (has(s, 'vaccine')){
+      if (s.q1 === 'hospital' || s.q1 === 'legal' || s.q1 === 'welfare'){
+        cards.push({cat:'백신', title:'프리미엄 백신 + Endpoint 백신', notes:['병원·법률·복지관은 프리미엄 백신을 함께 안내합니다.']});
+      } else {
+        cards.push({cat:'백신', title:'Endpoint 백신', notes:['PC·서버 환경에 맞춰 Endpoint 백신을 안내합니다.']});
+      }
+    }
+
+    /* 추가 항목 */
+    var extras = [];
+    if (has(s, 'fax')) extras.push('팩스 — 웹팩스·팩스 회선 구성 상담');
+    if (has(s, 'ars')) extras.push('ARS 안내 — 대표번호 ARS 안내 구성 상담');
+    if (has(s, 'rec')) extras.push('통화 녹취 — 통화 녹취 요금제·녹취 상담');
+    if (has(s, 'wifi')) extras.push('와이파이 — 사무실 와이파이 장비 상담·제안');
+    if (extras.length){
+      cards.push({cat:'함께 고르신 항목', title: extras.length + '가지 항목을 함께 안내합니다', notes: extras});
+    }
+
+    var sit = '';
+    if (s.q6 === 'open') sit = '신규 개업 — 개통 순서와 설치 일정을 함께 안내합니다.';
+    else if (s.q6 === 'move') sit = '이사 — 이전 설치 일정과 기존 번호 유지 전환을 함께 확인합니다.';
+    else if (s.q6 === 'expire') sit = '약정 만료 — 지금 약정 기간과 위약금을 확인한 뒤 비교합니다.';
+    else if (s.q6 === 'check') sit = '요금 점검 — 최근 통신 명세서를 기준으로 항목별로 점검합니다.';
+
+    return {cards:cards, situation:sit};
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function buildMail(s, res){
+    var picked = s.q5.length ? s.q5.map(function(k){ return labelOf(Q5, k); }).join(', ') : '없음';
+    var subject = '[통신 구성 문의] ' + Q1[s.q1] + ' · ' + Q2[s.q2] + ' · ' + Q6[s.q6];
+    var lines = [];
+    lines.push('1분 통신 구성 설계에서 나온 구성으로 견적을 요청드립니다.');
+    lines.push('');
+    lines.push('[고른 내용]');
+    lines.push('업종: ' + Q1[s.q1]);
+    lines.push('인원: ' + Q2[s.q2]);
+    lines.push('전화기 대수: ' + Q3[s.q3]);
+    lines.push('통화량: ' + Q4[s.q4]);
+    lines.push('필요한 것: ' + picked);
+    lines.push('지금 상황: ' + Q6[s.q6]);
+    lines.push('');
+    lines.push('[추천 구성]');
+    for (var i=0;i<res.cards.length;i++){
+      lines.push('- ' + res.cards[i].cat + ': ' + res.cards[i].title);
+    }
+    lines.push('');
+    lines.push('연락처:');
+    lines.push('설치 주소:');
+    lines.push('');
+    lines.push('※ 고른 내용은 저장되지 않았습니다.');
+    return 'mailto:j-nets@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function render(s){
+    var res = compute(s);
+
+    /* 요약 칩 */
+    chipsEl.textContent = '';
+    var picked = s.q5.length ? s.q5.map(function(k){ return labelOf(Q5, k); }).join(', ') : '선택 없음';
+    var chipData = [['업종', Q1[s.q1]], ['인원', Q2[s.q2]], ['전화기 대수', Q3[s.q3]], ['통화량', Q4[s.q4]], ['필요한 것', picked], ['지금 상황', Q6[s.q6]]];
+    for (var i=0;i<chipData.length;i++){
+      var li = el('li');
+      li.appendChild(el('span', null, chipData[i][0]));
+      li.appendChild(el('b', null, chipData[i][1]));
+      chipsEl.appendChild(li);
+    }
+
+    sitEl.textContent = res.situation;
+
+    /* 추천 카드 */
+    gridEl.textContent = '';
+    for (var c=0;c<res.cards.length;c++){
+      var card = res.cards[c];
+      var art = el('article', 'res-card');
+      art.appendChild(el('span', 'res-cat', card.cat));
+      art.appendChild(el('h3', 'res-title', card.title));
+      var ul = el('ul', 'res-notes');
+      for (var n=0;n<card.notes.length;n++){
+        ul.appendChild(el('li', null, card.notes[n]));
+      }
+      art.appendChild(ul);
+      gridEl.appendChild(art);
+    }
+
+    mailBtn.href = buildMail(s, res);
+  }
+
+  function sync(){
+    var s = readState();
+    var n = doneCount(s);
+    progressText.textContent = '필수 5개 중 ' + n + '개 선택';
+    viewBtn.disabled = (n < 5);
+
+    var parts = [];
+    if (s.q1) parts.push(Q1[s.q1]);
+    if (s.q2) parts.push(Q2[s.q2]);
+    if (s.q3) parts.push(Q3[s.q3]);
+    if (s.q4) parts.push(Q4[s.q4]);
+    if (s.q5.length) parts.push(s.q5.map(function(k){ return labelOf(Q5, k); }).join(', '));
+    if (s.q6) parts.push(Q6[s.q6]);
+    if (parts.length){
+      pickedSummary.textContent = '';
+      pickedSummary.appendChild(el('b', null, '지금까지 고른 내용: '));
+      pickedSummary.appendChild(document.createTextNode(parts.join(' · ')));
+    } else {
+      pickedSummary.textContent = '아직 고른 내용이 없습니다.';
+    }
+
+    if (!resultSec.hidden) render(s);
+  }
+
+  form.addEventListener('change', sync);
+
+  viewBtn.addEventListener('click', function(){
+    var s = readState();
+    if (doneCount(s) < 5) return;
+    render(s);
+    resultSec.hidden = false;
+    resultTitle.focus({preventScroll:true});
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultSec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  });
+
+  resetBtn.addEventListener('click', function(){
+    form.reset();
+    resultSec.hidden = true;
+    sync();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('questions').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    var first = form.querySelector('input[name="q1"]');
+    if (first) first.focus({preventScroll:true});
+  });
+
+  sync();
+})();
+</script>
+</body>
+</html>
