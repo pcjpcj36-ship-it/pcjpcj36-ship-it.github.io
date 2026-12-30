@@ -276,6 +276,20 @@ section{scroll-margin-top:82px}
 .contact-line .go{font-size:12.5px;font-weight:700;color:var(--blue);white-space:nowrap}
 .contact-note{font-size:12.5px;color:var(--muted);margin-top:14px}
 
+/* ---------- Company (office photo) ---------- */
+.company-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.photo-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.photo-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photo-card figcaption{padding:14px 20px;font-size:13.5px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);background:#fff}
+.company-facts{display:grid;gap:10px}
+.company-fact{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.company-fact small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.company-fact b{font-size:15px;color:var(--navy);letter-spacing:-.01em;font-weight:700}
+.contact-visit{margin:0 0 72px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden}
+.contact-visit img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.contact-visit figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 22px;font-size:14.5px;color:rgba(255,255,255,.82)}
+.contact-visit figcaption strong{font-size:13px;font-weight:800;letter-spacing:.08em;color:#8fc4ff}
+
 /* ---------- Footer ---------- */
 .site-footer{background:#08172c;color:rgba(255,255,255,.62);font-size:13.5px}
 .footer-in{padding:34px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
@@ -399,6 +413,7 @@ section{scroll-margin-top:82px}
   .steps{grid-template-columns:repeat(2,1fr)}
   .step:nth-child(2)::after{display:none}
   .contact-in{grid-template-columns:1fr;gap:32px;padding:64px 0}
+  .company-in{grid-template-columns:1fr;gap:28px}
   .utm-top{grid-template-columns:1fr;gap:26px}
 }
 @media (max-width:860px){
@@ -424,6 +439,10 @@ section{scroll-margin-top:82px}
   .hero-actions .btn{flex:1 1 100%}
   .hero-phone{margin:4px 0 0}
   .contact-line{flex-direction:column;align-items:flex-start;gap:2px}
+  .company-fact{grid-template-columns:1fr;gap:2px}
+  .contact-visit{margin-bottom:48px}
+  .contact-visit figcaption{padding:14px 16px;font-size:13.5px}
+  .photo-card figcaption{padding:12px 16px;font-size:12.5px}
   .faq summary{padding:17px 48px 17px 18px;font-size:15.5px}
   .faq .answer{padding:0 18px 18px}
   .utm{padding:22px 20px}
@@ -1255,6 +1274,29 @@ section{scroll-margin-top:82px}
   </div>
 </section>
 
+<!-- ================= COMPANY ================= -->
+<section class="section section-soft" id="company" aria-labelledby="company-title">
+  <div class="wrap company-in">
+    <figure class="photo-card">
+      <img src="assets/jnts-sign-landscape.jpg" alt="주식회사 제이엔티에스 사무실 입구 간판" width="1200" height="900" loading="lazy" decoding="async">
+      <figcaption>본점 903호 사무실 입구 간판 (NTServices)</figcaption>
+    </figure>
+    <div>
+      <div class="section-head" style="margin-bottom:26px">
+        <span class="kicker">ABOUT JNTS</span>
+        <h2 id="company-title">부천 춘의 디아크원 903호, 제이엔티에스 사무실</h2>
+        <p>주식회사 제이엔티에스는 경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원)에 사무실을 두고, SK브로드밴드·LG U+ 기업용 인터넷·전화·보안·네트워크 상담과 제안서 작성을 진행합니다.</p>
+      </div>
+      <div class="company-facts">
+        <div class="company-fact"><small>회사명</small><b>주식회사 제이엔티에스 (JNTS Co., Ltd.)</b></div>
+        <div class="company-fact"><small>사무실</small><b>경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원)</b></div>
+        <div class="company-fact"><small>상담 지역</small><b>인천·부천·서울 방문 상담 · 전국 전화·이메일 상담</b></div>
+        <div class="company-fact"><small>상담 시간</small><b>평일 09:00–18:00</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= INDUSTRIES ================= -->
 <section class="section" id="industries" aria-labelledby="industries-title">
   <div class="wrap">
@@ -1477,7 +1519,7 @@ section{scroll-margin-top:82px}
           <span class="go">메일 보내기 →</span>
         </a>
         <a class="contact-line" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%9B%90%EB%AF%B8%EA%B5%AC%20%EA%B8%B8%EC%A3%BC%EB%A1%9C411%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener">
-          <span><small>사무실 (우편번호 14488)</small><b style="font-size:15px;line-height:1.45">경기도 부천시 원미구 길주로411번길 20, 903호 (춘의동, 춘의 디아크원)</b></span>
+          <span><small>사무실 (우편번호 14488)</small><b style="font-size:15px;line-height:1.45">경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원)</b></span>
           <span class="go">지도 보기 →</span>
         </a>
         <div class="contact-line">
@@ -1487,6 +1529,12 @@ section{scroll-margin-top:82px}
       </div>
       <p class="contact-note">※ 사업자번호·계좌번호 등 민감한 정보는 가리고, 금액·회선 항목만 보이게 보내 주셔도 진단이 가능합니다.</p>
     </div>
+  </div>
+  <div class="wrap">
+    <figure class="contact-visit">
+      <img src="assets/jnts-building-entrance.jpg" alt="제이엔티에스가 있는 부천 춘의 디아크원 지식산업센터 입구" width="1200" height="900" loading="lazy" decoding="async">
+      <figcaption><strong>오시는 길</strong><span>경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원) · 춘의 디아크원 지식산업센터 1층 출입구</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1501,7 +1549,7 @@ section{scroll-margin-top:82px}
       <p>본점: 경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원) | 대표번호 1833-9732</p>
       <p>SK브로드밴드 · LG U+ 기업용 인터넷·전화·보안·네트워크 장비 상담</p>
       <p>대표번호 1833-9732 · 담당 박찬준 부장 · jnts_jnts@naver.com</p>
-      <p>사무실: 경기도 부천시 원미구 길주로411번길 20, 903호 (춘의동, 춘의 디아크원) · 우편번호 14488</p>
+      <p>사무실: 경기도 부천시 원미구 길주로411번길 20, 903호(춘의동, 춘의 디아크원) · 우편번호 14488</p>
       <p>지번: 경기도 부천시 원미구 춘의동 73-1, 903호 (춘의 디아크원)</p>
       <p>영문: Suite 903 (Chunui D-Arc One), 20 Gilju-ro 411beon-gil, Wonmi-gu, Bucheon-si, Gyeonggi-do, 14488, Republic of Korea</p>
       <p>영업 지역: 인천·부천·서울 중심 (전국 상담·설치 가능)</p>
