@@ -1,5 +1,6 @@
 /* =========================================================
-   JNTS 이메일 복사 안내 창 (PC 전용 모달)
+   JNTS 이메일 복사 안내 창 (PC·터치 PC 모달)
+   - #013(2026-12-30): 안내 창의 메일 프로그램 열기 링크와 그 링크용 스타일을 제거함.
    - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
    - jnts.kr 색상 변수(--navy, --red, --orange, --white 등) 사용
    - 주황(#FF7A00) 위 흰 글씨 금지 → 버튼은 빨강(--red) 또는 흰 바탕
@@ -196,21 +197,6 @@
   white-space:nowrap;
 }
 .jnts-em-tel a:hover{color:var(--red,#EA002C);text-decoration:underline}
-
-.jnts-em-open{
-  margin:6px 0 0;
-}
-.jnts-em-open a{
-  display:inline-block;
-  padding:8px 10px;
-  border-radius:8px;
-  font-size:13.5px;
-  font-weight:600;
-  color:var(--navy,#0b1f3a);
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-.jnts-em-open a:hover{color:var(--red,#EA002C)}
 
 .jnts-em-dialog :focus-visible{
   outline:3px solid rgba(234,0,44,.45);

@@ -1,7 +1,9 @@
 /* =========================================================
-   JNTS 이메일 복사 안내 창 (PC 전용 모달) — 2026-12-30
-   - PC(마우스: hover:hover + pointer:fine)에서 mailto: 링크 클릭을 가로채
-     페이지 안 안내 창을 연다. 휴대폰(터치)은 기존 mailto: 그대로.
+   JNTS 이메일 복사 안내 창 (PC·터치 PC 모달) — 2026-12-30 (#013)
+   - 휴대폰·태블릿(Android·iPhone·iPad/iPadOS)에서만 mailto: 로 메일 앱을 연다.
+   - 그 외(일반 PC + 터치 화면이 있는 Windows/Linux PC·노트북)는 클릭을 가로채
+     페이지 안 복사 안내 창을 연다.
+   - #013: 안내 창에서 메일 프로그램을 여는 링크를 뺐다 (PC에서 아웃룩이 열리지 않게).
    - 외부 스크립트·쿠키·브라우저 저장소·서버 전송 없음.
    - JS가 꺼져 있으면 원래 mailto: 링크가 그대로 동작한다.
    ========================================================= */
@@ -25,7 +27,6 @@
   var fallbackWrap = null;
   var fallbackArea = null;
   var fallbackHint = null;
-  var mailLink = null;
 
   var lastTrigger = null;
   var copyMode = 'template';   /* 'template' | 'plan' */
@@ -35,12 +36,19 @@
   var bodyTimer = null;
   var backdropDown = false;
 
-  function isDesktopPointer() {
+  /* #013: 메일 앱(mailto:)은 휴대폰·태블릿에서만 연다.
+     - Android·iPhone·iPad UA, 그리고 iPadOS 데스크톱 UA(navigator.platform === 'MacIntel'
+       && navigator.maxTouchPoints > 1)
+     - 그 외 전부(일반 PC, 터치 화면이 있는 Windows/Linux PC·노트북)는 안내 창을 연다. */
+  function isMobileOrTablet() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) { ua = ''; }
+    if (/Android/i.test(ua)) return true;
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
     try {
-      return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-    } catch (e) {
-      return false;
-    }
+      if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true;
+    } catch (e) {}
+    return false;
   }
 
   function make(tag, cls, text) {
@@ -127,11 +135,6 @@
     tel.appendChild(telLink);
     tel.appendChild(document.createTextNode(' (평일 09:00~18:00)'));
 
-    var openP = make('p', 'jnts-em-open');
-    mailLink = make('a', null, '메일 프로그램으로 열기');
-    mailLink.href = 'mailto:' + ADDRESS;
-    openP.appendChild(mailLink);
-
     dialog.appendChild(closeBtn);
     dialog.appendChild(title);
     dialog.appendChild(desc);
@@ -140,7 +143,6 @@
     dialog.appendChild(fallbackWrap);
     dialog.appendChild(statusEl);
     dialog.appendChild(tel);
-    dialog.appendChild(openP);
 
     overlay.appendChild(dialog);
     document.body.appendChild(overlay);
@@ -157,11 +159,6 @@
       } else {
         copyText(FORM_TEMPLATE, 'body', '문의 양식을 복사했습니다. 메일에 붙여 넣어 빈칸을 채워 주세요.');
       }
-    });
-
-    /* "메일 프로그램으로 열기"는 원래 mailto: 주소 그대로 연다 */
-    mailLink.addEventListener('click', function () {
-      closeModal(true);
     });
 
     /* 바깥(배경) 클릭으로 닫기: 누르기 시작과 끝이 모두 배경일 때만 */
@@ -325,8 +322,6 @@
     clearFallback();
     statusEl.textContent = '';
 
-    mailLink.setAttribute('href', href || ('mailto:' + ADDRESS));
-
     prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
 
@@ -406,15 +401,16 @@
     var target = e.target;
     if (!target || !target.closest) return;
 
-    /* 안내 창 안의 링크(메일 프로그램으로 열기 등)는 그대로 동작 */
+    /* 안내 창 안의 클릭(전화 링크 등)은 그대로 동작 */
     if (overlay && overlay.contains(target)) return;
     if (overlay && !overlay.hidden) return;
 
     var link = target.closest('a[href^="mailto:"]');
     if (!link) return;
 
-    /* 휴대폰(터치 환경)에서는 기존처럼 메일 앱을 바로 연다 */
-    if (!isDesktopPointer()) return;
+    /* 휴대폰·태블릿에서만 기존처럼 메일 앱을 연다 (mailto: 그대로).
+       일반 PC·터치 PC·노트북은 클릭을 막고 복사 안내 창을 연다. */
+    if (isMobileOrTablet()) return;
 
     e.preventDefault();
     openModal(link, link.getAttribute('href') || link.href);
