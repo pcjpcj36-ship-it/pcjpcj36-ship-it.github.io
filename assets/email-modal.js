@@ -12,7 +12,7 @@
 
   var ADDRESS = 'j-nets@naver.com';
   var NAVER_FORM = 'https://naver.me/FM9Ntmzq';
-  var NAVER_NOTE = '네이버폼으로 연결됩니다. 평일 09:00~18:00에 순서대로 연락드립니다.';
+  var NAVER_NOTE = '로그인 없이 작성하실 수 있습니다. 네이버폼으로 연결되며, 평일 09:00~18:00에 순서대로 연락드립니다.';
   var NAVER_COPIED = '고른 구성을 복사했습니다. 문의 내용 칸에 붙여 넣어 주세요.';
   var FORM_TEMPLATE = '회사명:\n담당자:\n연락처:\n인원:\n문의 내용:';
   var RESET_MS = 2200;
@@ -73,11 +73,11 @@
     closeBtn.setAttribute('aria-label', '닫기');
     closeBtn.title = '닫기';
 
-    /* #012: 네이버폼 ‘로그인 없이 문의하기’ 버튼을 안내 창 맨 위에 둔다.
+    /* #012·#015: 네이버폼 ‘문의하기’ 버튼을 안내 창 맨 위에 둔다.
        페이지에 네이버폼 버튼이 있는 경우에만(상담 페이지) 붙인다 — /partner/·/privacy/에는 없다. */
     if (document.querySelector('a[href^="https://naver.me/"]')) {
       var naverWrap = make('div', 'jnts-em-naver');
-      naverBtn = make('a', 'jnts-em-btn jnts-em-btn--naver', '로그인 없이 문의하기');
+      naverBtn = make('a', 'jnts-em-btn jnts-em-btn--naver', '문의하기');
       naverBtn.href = NAVER_FORM;
       naverBtn.target = '_blank';
       naverBtn.rel = 'noopener';

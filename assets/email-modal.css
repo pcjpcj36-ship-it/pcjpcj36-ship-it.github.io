@@ -214,18 +214,38 @@
 }
 
 /* =========================================================
-   #012 "로그인 없이 문의하기" (네이버폼) 버튼 — 2026-12-30
+   #012 "문의하기" (네이버폼) 버튼 — 2026-12-30
+   - #015(2026-12-30): 버튼 문구를 "문의하기"로 줄이고, 남색 바탕 → 흰 바탕·빨간 테두리로 변경
+     (바탕 #FFFFFF · 테두리 1.5px solid #EA002C · 글씨 #C40024 · hover/active #FDE6EA).
    - 페이지 본문 상담 버튼 자리와 PC 이메일 안내 창 맨 위에서 함께 쓴다.
    - 새 창(target="_blank" rel="noopener")으로 네이버폼을 연다. iframe 아님.
    - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
    ========================================================= */
 .btn.btn-naver{
-  background:var(--navy,#0b1f3a);
-  border-color:var(--navy,#0b1f3a);
-  color:#fff;
-  box-shadow:0 8px 20px rgba(11,31,58,.20);
+  background:#FFFFFF;
+  border:1.5px solid #EA002C;
+  color:#C40024;
+  box-shadow:none;
+  /* 테두리가 생긴 만큼 안쪽 여백을 줄여 바깥 크기·높이를 그대로 유지한다.
+     Chromium은 1.5px 테두리를 사용값 1px로 내림 처리하므로 1px만 뺀다(box-sizing:border-box 기준). */
+  padding:calc(12px - 1px) calc(20px - 1px);
 }
-.btn.btn-naver:hover{background:var(--navy-2,#12305a);border-color:var(--navy-2,#12305a);color:#fff}
+.btn.btn-naver.btn-lg{
+  padding:calc(16px - 1px) calc(26px - 1px);
+}
+.hero-actions--naver .btn.btn-naver.btn-lg{
+  padding:calc(16px - 1px) calc(24px - 1px);
+}
+.btn.btn-naver:hover,
+.btn.btn-naver:active{
+  background:#FDE6EA;
+  border-color:#EA002C;
+  color:#C40024;
+}
+.btn.btn-naver:focus-visible{
+  outline:3px solid rgba(234,0,44,.55);
+  outline-offset:2px;
+}
 .naver-note{
   margin:12px 0 0;
   font-size:13px;
@@ -252,21 +272,27 @@
   .article-cta .naver-note{text-align:left}
 }
 
-/* PC 이메일 안내 창 맨 위의 "로그인 없이 문의하기" 블록 */
+/* PC 이메일 안내 창 맨 위의 "문의하기" 블록 */
 .jnts-em-naver{
   margin:24px 0 18px;
   padding:0 0 18px;
   border-bottom:1px solid var(--line,#dce4ef);
 }
 .jnts-em-btn--naver{
-  background:var(--navy,#0b1f3a);
-  border-color:var(--navy,#0b1f3a);
-  color:#fff;
-  box-shadow:0 8px 20px rgba(11,31,58,.20);
+  background:#FFFFFF;
+  border:1.5px solid #EA002C;
+  color:#C40024;
+  box-shadow:none;
 }
-.jnts-em-btn--naver:hover{
-  background:var(--navy-2,#12305a);
-  border-color:var(--navy-2,#12305a);
+.jnts-em-btn--naver:hover,
+.jnts-em-btn--naver:active{
+  background:#FDE6EA;
+  border-color:#EA002C;
+  color:#C40024;
+}
+.jnts-em-btn--naver:focus-visible{
+  outline:3px solid rgba(234,0,44,.55);
+  outline-offset:2px;
 }
 .jnts-em-naver-note{
   margin:8px 0 0;
@@ -280,7 +306,7 @@
 
 /* =========================================================
    #012 7번 — 휴대폰(≤640px) 상담 버튼 자리 배치 (2026-12-30)
-   - 상담 버튼은 ‘전화 상담’ + ‘로그인 없이 문의하기’ 두 개만, 같은 크기로 나란히(전화가 앞).
+   - 상담 버튼은 ‘전화 상담’ + ‘문의하기’ 두 개만, 같은 크기로 나란히(전화가 앞).
    - 이메일 버튼은 숨기고, 그 아래 작은 글씨 링크 ‘이메일 j-nets@naver.com’(mailto)로 바꾼다.
    - 글자가 넘치면(360px에서도) 두 버튼은 위아래로 놓인다 (아래 min-width 확인).
    - PC(>640px)는 2번 배치 그대로 — 이 블록은 640px 이하에서만 적용된다.
@@ -322,6 +348,17 @@
     line-height:1.25;
     white-space:nowrap;
     text-align:center;
+  }
+
+  /* #015: ‘문의하기’ 버튼의 테두리(1px 사용값)만큼 위아래 여백을 1px 줄여
+     전화 버튼과 높이를 똑같이 맞춘다 (box-sizing:border-box 기준). */
+  .hero-actions--naver .btn.btn-naver,
+  .hero-actions--naver .btn.btn-naver.btn-lg,
+  .diag-actions .btn.btn-naver,
+  .cta-actions .btn.btn-naver,
+  .res-actions .btn.btn-naver,
+  .article-cta .btn.btn-naver{
+    padding:calc(14px - 1px) calc(8px - 1px);
   }
 
   .hero-actions--naver .naver-other,
