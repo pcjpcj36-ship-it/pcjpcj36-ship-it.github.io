@@ -125,6 +125,7 @@ a{color:inherit}
 }
 .eyebrow .sk-logo{height:22px;width:auto;display:block;flex:none}
 .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(234,0,44,.14)}
+.eyebrow--partner .eb-text{min-width:0}
 .hero h1{
   margin:20px 0 18px;font-size:clamp(30px,4.4vw,50px);line-height:1.22;letter-spacing:-.035em;font-weight:800;color:var(--navy);
 }
@@ -317,6 +318,8 @@ section{scroll-margin-top:82px}
   .header-cta .btn-primary{padding:10px 12px;font-size:13px}
   .eyebrow{font-size:12.5px;border-radius:16px;padding:7px 12px 7px 10px;gap:8px}
   .eyebrow .sk-logo{height:18px}
+  .eyebrow--partner{flex-wrap:nowrap;align-items:flex-start}
+  .eyebrow--partner .pulse{flex:none;margin-top:5px}
   .section{padding:62px 0}
   .section-head{margin-bottom:30px}
   .grid-3,.grid-2,.grid-4,.steps{grid-template-columns:1fr}
@@ -789,7 +792,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-in">
     <div>
-      <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> SK브로드밴드 공식 파트너 · 병원·한의원·한방병원 전용 통신·보안 솔루션</span>
+      <span class="eyebrow eyebrow--partner"><span class="pulse" aria-hidden="true"></span><span class="eb-text">SK브로드밴드 공식 파트너 · 병원·한의원·한방병원 전용 통신·보안 솔루션</span></span>
       <h1 id="hero-title">진료·접수는 중단을 줄이도록,<br><em>환자 정보는 안전하게</em><br>병원 통신을 한 번에 정리합니다.</h1>
       <p class="hero-lead">
         진료 예약, 접수·수납, 카드 결제, 전화 문의가 모두 통신 위에서 움직입니다. SK브로드밴드 기업용 인터넷을 기준으로 대표번호·내선·당겨받기·ARS와 환자 정보 보호용 백신·방화벽, 대기실 와이파이 분리까지 하나의 제안서로 정리해 드립니다.
