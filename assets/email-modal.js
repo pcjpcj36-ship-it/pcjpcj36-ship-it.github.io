@@ -9,6 +9,9 @@
   'use strict';
 
   var ADDRESS = 'j-nets@naver.com';
+  var NAVER_FORM = 'https://naver.me/FM9Ntmzq';
+  var NAVER_NOTE = '네이버폼으로 연결됩니다. 평일 09:00~18:00에 순서대로 연락드립니다.';
+  var NAVER_COPIED = '고른 구성을 복사했습니다. 문의 내용 칸에 붙여 넣어 주세요.';
   var FORM_TEMPLATE = '회사명:\n담당자:\n연락처:\n인원:\n문의 내용:';
   var RESET_MS = 2200;
 
@@ -17,6 +20,7 @@
   var closeBtn = null;
   var addrBtn = null;
   var bodyBtn = null;
+  var naverBtn = null;
   var statusEl = null;
   var fallbackWrap = null;
   var fallbackArea = null;
@@ -60,6 +64,27 @@
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', '닫기');
     closeBtn.title = '닫기';
+
+    /* #012: 네이버폼 ‘로그인 없이 문의하기’ 버튼을 안내 창 맨 위에 둔다.
+       페이지에 네이버폼 버튼이 있는 경우에만(상담 페이지) 붙인다 — /partner/·/privacy/에는 없다. */
+    if (document.querySelector('a[href^="https://naver.me/"]')) {
+      var naverWrap = make('div', 'jnts-em-naver');
+      naverBtn = make('a', 'jnts-em-btn jnts-em-btn--naver', '로그인 없이 문의하기');
+      naverBtn.href = NAVER_FORM;
+      naverBtn.target = '_blank';
+      naverBtn.rel = 'noopener';
+      var naverNote = make('p', 'jnts-em-naver-note', NAVER_NOTE);
+      naverWrap.appendChild(naverBtn);
+      naverWrap.appendChild(naverNote);
+      dialog.appendChild(naverWrap);
+
+      /* /plan/에서 열린 안내 창이면 고른 구성을 복사해 준다 (새 창은 링크가 연다) */
+      naverBtn.addEventListener('click', function () {
+        if (copyMode === 'plan' && planText) {
+          copyPlain(planText, NAVER_COPIED);
+        }
+      });
+    }
 
     var title = make('h2', 'jnts-em-title', '이메일로 문의하기');
     title.id = 'jnts-em-title';
@@ -236,6 +261,33 @@
       try { fallbackArea.focus({ preventScroll: true }); fallbackArea.select(); } catch (e) {}
       fallbackHint.textContent = '자동 복사가 막혀 있어요. 위에 선택된 글을 Ctrl+C(맥은 ⌘C)로 복사해 주세요.';
       statusEl.textContent = '복사할 내용을 선택해 두었습니다. Ctrl+C(⌘C)로 복사해 주세요.';
+    }
+  }
+
+  /* 버튼 라벨을 바꾸지 않고 상태 문구만 보여 주는 복사 (모달 맨 위 네이버폼 버튼용) */
+  function copyPlain(text, message) {
+    clearFallback();
+    function ok() { statusEl.textContent = message; }
+    function fallback() {
+      showFallback(text);
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+      if (copied) {
+        clearFallback();
+        ok();
+      } else {
+        fallbackHint.textContent = '자동 복사가 막혀 있어요. 위에 선택된 글을 Ctrl+C(맥은 ⌘C)로 복사해 주세요.';
+        statusEl.textContent = '복사할 내용을 선택해 두었습니다. Ctrl+C(⌘C)로 복사해 주세요.';
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } catch (e) {
+        fallback();
+      }
+    } else {
+      fallback();
     }
   }
 

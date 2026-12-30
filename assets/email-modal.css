@@ -226,3 +226,139 @@
   .jnts-em-btn,.jnts-em-close{transition:none}
   .jnts-em-btn:hover{transform:none}
 }
+
+/* =========================================================
+   #012 "로그인 없이 문의하기" (네이버폼) 버튼 — 2026-12-30
+   - 페이지 본문 상담 버튼 자리와 PC 이메일 안내 창 맨 위에서 함께 쓴다.
+   - 새 창(target="_blank" rel="noopener")으로 네이버폼을 연다. iframe 아님.
+   - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
+   ========================================================= */
+.btn.btn-naver{
+  background:var(--navy,#0b1f3a);
+  border-color:var(--navy,#0b1f3a);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(11,31,58,.20);
+}
+.btn.btn-naver:hover{background:var(--navy-2,#12305a);border-color:var(--navy-2,#12305a);color:#fff}
+.naver-note{
+  margin:12px 0 0;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted,#566277);
+}
+/* /phones/ .cta-box p 규칙(15.5px·아래 여백 20px)보다 우선 */
+.cta-box .naver-note{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+/* /plan/ 결과 화면 복사 완료 안내 */
+.naver-copied{
+  margin:10px 0 0;
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--navy,#0b1f3a);
+}
+.naver-copied:empty{display:none}
+/* /guide/* .article-cta: 버튼 둘을 오른쪽에 나란히, 안내 문구는 아래 줄 전체 */
+.article-cta .naver-note{flex-basis:100%;margin:0;text-align:right}
+@media (min-width:641px){
+  .article-cta .btn-naver{margin-left:auto}
+}
+@media (max-width:640px){
+  .article-cta .naver-note{text-align:left}
+}
+
+/* PC 이메일 안내 창 맨 위의 "로그인 없이 문의하기" 블록 */
+.jnts-em-naver{
+  margin:24px 0 18px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--line,#dce4ef);
+}
+.jnts-em-btn--naver{
+  background:var(--navy,#0b1f3a);
+  border-color:var(--navy,#0b1f3a);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(11,31,58,.20);
+}
+.jnts-em-btn--naver:hover{
+  background:var(--navy-2,#12305a);
+  border-color:var(--navy-2,#12305a);
+}
+.jnts-em-naver-note{
+  margin:8px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--muted,#566277);
+}
+/* #012: 상단 hero 버튼 줄에 네이버폼 버튼이 들어간 페이지에서만 간격을 조금 좁혀 한 줄에 맞춘다 (파트너·개인정보 페이지 영향 없음) */
+.hero-actions--naver{gap:10px}
+.hero-actions--naver .btn-lg{padding:16px 24px}
+
+/* =========================================================
+   #012 7번 — 휴대폰(≤640px) 상담 버튼 자리 배치 (2026-12-30)
+   - 상담 버튼은 ‘전화 상담’ + ‘로그인 없이 문의하기’ 두 개만, 같은 크기로 나란히(전화가 앞).
+   - 이메일 버튼은 숨기고, 그 아래 작은 글씨 링크 ‘이메일 j-nets@naver.com’(mailto)로 바꾼다.
+   - 글자가 넘치면(360px에서도) 두 버튼은 위아래로 놓인다 (아래 min-width 확인).
+   - PC(>640px)는 2번 배치 그대로 — 이 블록은 640px 이하에서만 적용된다.
+   ========================================================= */
+.lbl-m{display:none}
+.btn .lbl-pc,.btn .lbl-m{font-size:inherit;color:inherit;font-weight:inherit;letter-spacing:inherit}
+.naver-mail-link{display:none}
+
+@media (max-width:640px){
+  .lbl-pc{display:none}
+  .lbl-m{display:inline}
+
+  .hero-actions--naver,
+  .diag-actions,
+  .cta-actions,
+  .res-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    justify-content:stretch;
+    align-items:stretch;
+  }
+  .article-cta{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    align-items:stretch;
+  }
+
+  .hero-actions--naver .btn,
+  .diag-actions .btn,
+  .cta-actions .btn,
+  .res-actions .btn,
+  .article-cta .btn{
+    width:100%;
+    min-width:0;
+    padding:14px 8px;
+    font-size:14.5px;
+    line-height:1.25;
+    white-space:nowrap;
+    text-align:center;
+  }
+
+  .hero-actions--naver .naver-other,
+  .diag-actions .naver-other,
+  .cta-actions .naver-other,
+  .article-cta > div{grid-column:1 / -1}
+
+  .naver-other{order:0}
+  .naver-tel{order:1}
+  .btn-naver{order:2}
+  .article-cta .naver-mail-link{order:3;grid-column:1 / -1}
+  .article-cta .naver-note{order:4;grid-column:1 / -1}
+
+  .naver-email{display:none}
+
+  .naver-mail-link{
+    display:inline-block;
+    margin:12px 0 0;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--muted,#566277);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  .article-cta .naver-mail-link{margin:0;text-align:left}
+}

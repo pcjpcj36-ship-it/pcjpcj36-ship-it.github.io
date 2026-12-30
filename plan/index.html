@@ -538,10 +538,13 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
       <span class="eyebrow eyebrow--partner"><img class="sk-logo" src="../assets/sk-broadband-logo.svg" alt="SK브로드밴드 로고" width="67" height="22"> <span class="eb-text">SK브로드밴드 공식 파트너 · 1분 통신 구성 설계</span></span>
       <h1 id="hero-title"><em>1분</em> 통신 구성 설계</h1>
       <p class="hero-lead">몇 가지만 고르면 사무실에 맞는 구성을 보여 드립니다. 고른 내용은 저장하지 않습니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#questions">질문 시작하기 <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-outline-light btn-lg" href="tel:1833-9732">전화 1833-9732</a>
+      <div class="hero-actions hero-actions--naver">
+        <a class="btn btn-primary btn-lg naver-other" href="#questions">질문 시작하기 <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">로그인 없이 문의하기</a>
+        <a class="btn btn-outline-light btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 1833-9732</span><span class="lbl-m">전화 상담</span></a>
       </div>
+      <a class="naver-mail-link" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 j-nets@naver.com</a>
+      <p class="naver-note">네이버폼으로 연결됩니다. 평일 09:00~18:00에 순서대로 연락드립니다.</p>
       <ul class="hero-points">
         <li>모두 누르는 방식</li>
         <li>이름·연락처 입력 없음</li>
@@ -673,10 +676,14 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
     <div class="res-callout">
       <p class="amount-line">정확한 금액은 통신 명세서를 확인한 뒤 비교 제안서로 드립니다.</p>
       <div class="res-actions">
-        <a class="btn btn-primary btn-lg" id="mail-btn" href="mailto:j-nets@naver.com">이 구성으로 견적 받기</a>
-        <a class="btn btn-ghost btn-lg" href="tel:1833-9732">전화 상담 1833-9732</a>
+        <a class="btn btn-naver btn-lg" id="form-btn" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">로그인 없이 문의하기</a>
+        <a class="btn btn-primary btn-lg naver-email" id="mail-btn" href="mailto:j-nets@naver.com">이 구성으로 견적 받기</a>
+        <a class="btn btn-ghost btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
       </div>
-      <p class="res-help">‘이 구성으로 견적 받기’를 누르면 PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 메일 앱이 열리고 고른 내용이 메일 본문에 채워집니다. 보내기는 직접 눌러 주세요.</p>
+      <a class="naver-mail-link" id="mail-link" href="mailto:j-nets@naver.com">이메일 j-nets@naver.com</a>
+      <p class="naver-note">네이버폼으로 연결됩니다. 평일 09:00~18:00에 순서대로 연락드립니다.</p>
+      <p class="naver-copied" id="naver-copied" role="status" aria-live="polite"></p>
+      <p class="res-help">‘로그인 없이 문의하기’를 누르면 고른 구성을 복사한 뒤 새 창에서 네이버폼이 열립니다. 이메일로 보내시려면 ‘이메일 j-nets@naver.com’(PC에서는 ‘이 구성으로 견적 받기’)을 눌러 주세요. PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 메일 앱이 열리고 고른 내용이 메일 본문에 채워집니다. 보내기는 직접 눌러 주세요.</p>
     </div>
     <p class="res-disclaimer">참고용 추천이며, 건물 회선 상태와 현장에 따라 달라집니다.</p>
     <div class="res-foot">
@@ -693,8 +700,8 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
       <h2 id="about-title">이 페이지에 대해</h2>
       <ul>
         <li>고르신 내용은 브라우저 안에서만 계산하며, 서버로 보내거나 어디에도 저장하지 않습니다.</li>
-        <li>이름·연락처·회사명 같은 입력칸이 없습니다.</li>
-        <li>‘이 구성으로 견적 받기’를 누르면 PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 이용자의 메일 앱에 내용이 채워지고, 이용자가 직접 보내야 회사에 전달됩니다.</li>
+        <li>이 페이지 안에는 이름·연락처·회사명 같은 입력칸이 없습니다. ‘로그인 없이 문의하기’를 누르면 고른 구성을 복사한 뒤 새 창에서 네이버폼이 열립니다.</li>
+        <li>이메일로 보내시려면 ‘이메일 j-nets@naver.com’(PC에서는 ‘이 구성으로 견적 받기’)을 누르면 됩니다. PC에서는 고른 내용을 복사해 직접 보낼 수 있고, 휴대폰에서는 이용자의 메일 앱에 내용이 채워지고, 이용자가 직접 보내야 회사에 전달됩니다.</li>
         <li>설치는 통신사와 설치 협력업체를 통해 진행합니다.</li>
         <li>추천 결과는 참고용이며, 건물 회선 상태와 현장에 따라 달라집니다.</li>
       </ul>
@@ -750,7 +757,11 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
   var sitEl = document.getElementById('situation-note');
   var gridEl = document.getElementById('res-grid');
   var mailBtn = document.getElementById('mail-btn');
+  var formBtn = document.getElementById('form-btn');
+  var naverCopied = document.getElementById('naver-copied');
+  var mailLink = document.getElementById('mail-link');
   var resetBtn = document.getElementById('reset-btn');
+  var planCopyText = '';
 
   var Q1 = {hospital:'병원·한의원', legal:'법률·세무', welfare:'복지관·공공', office:'일반 사무실'};
   var Q2 = {s1:'1~10명', s2:'11~20명', s3:'21~30명', s4:'31~100명', s5:'100명 넘음'};
@@ -884,9 +895,8 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
     return e;
   }
 
-  function buildMail(s, res){
+  function buildLines(s, res){
     var picked = s.q5.length ? s.q5.map(function(k){ return labelOf(Q5, k); }).join(', ') : '없음';
-    var subject = '[통신 구성 문의] ' + Q1[s.q1] + ' · ' + Q2[s.q2] + ' · ' + Q6[s.q6];
     var lines = [];
     lines.push('1분 통신 구성 설계에서 나온 구성으로 견적을 요청드립니다.');
     lines.push('');
@@ -907,7 +917,33 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
     lines.push('설치 주소:');
     lines.push('');
     lines.push('※ 고른 내용은 저장되지 않았습니다.');
-    return 'mailto:j-nets@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    return lines;
+  }
+
+  function buildMail(s, res){
+    var subject = '[통신 구성 문의] ' + Q1[s.q1] + ' · ' + Q2[s.q2] + ' · ' + Q6[s.q6];
+    return 'mailto:j-nets@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildLines(s, res).join('\n'));
+  }
+
+  /* 클립보드 복사: navigator.clipboard → 안 되면 임시 textarea + execCommand */
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try { ta.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try { navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }
+      catch (e) { fallback(); }
+    } else { fallback(); }
   }
 
   function render(s){
@@ -941,7 +977,9 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
       gridEl.appendChild(art);
     }
 
+    planCopyText = buildLines(s, res).join('\n');
     mailBtn.href = buildMail(s, res);
+    mailLink.href = mailBtn.href;
   }
 
   function sync(){
@@ -968,6 +1006,16 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
     if (!resultSec.hidden) render(s);
   }
 
+  /* ‘로그인 없이 문의하기’: 고른 구성을 클립보드에 복사하고 새 창(target=_blank)으로 네이버폼을 연다 */
+  formBtn.addEventListener('click', function(){
+    if (!planCopyText) return;
+    copyText(planCopyText, function(ok){
+      naverCopied.textContent = ok
+        ? '고른 구성을 복사했습니다. 문의 내용 칸에 붙여 넣어 주세요.'
+        : '복사하지 못했습니다. 새 창의 문의 내용 칸에 고른 구성을 직접 적어 주세요.';
+    });
+  });
+
   form.addEventListener('change', sync);
 
   viewBtn.addEventListener('click', function(){
@@ -983,6 +1031,7 @@ table.compare tbody tr:nth-child(even) td{background:#fafcff}
   resetBtn.addEventListener('click', function(){
     form.reset();
     resultSec.hidden = true;
+    naverCopied.textContent = '';
     sync();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('questions').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
