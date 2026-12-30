@@ -699,6 +699,42 @@ section{scroll-margin-top:82px}
   .contact-visit p.contact-visit-addr{font-size:15px}
   .contact-visit .contact-visit-map{width:100%}
 }
+
+/* ---------- #032 지구본 히어로 · 파트너 문구 · 절감 사례 첫 화면 아래 ---------- */
+.hero{background:#080720 url("assets/hero-globe-pc.webp") right center/cover no-repeat;color:#fff;border-bottom:0}
+.hero::after{background:linear-gradient(90deg,#080720 0%,rgba(8,7,32,.94) 28%,rgba(8,7,32,.74) 46%,rgba(8,7,32,.30) 64%,rgba(8,7,32,0) 82%)}
+.hero-in{display:block;padding:92px 22px 100px}
+.hero-copy{max-width:640px}
+.hero .eyebrow{border-color:#f3c7d0;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.hero-kicker{margin:26px 0 0;font-size:clamp(13px,1.25vw,16px);font-weight:700;letter-spacing:.01em;line-height:1.5;color:#FFD1A3}
+.hero-slogan{margin:10px 0 0;font-size:clamp(38px,4.8vw,66px);line-height:1.16;letter-spacing:-.045em;font-weight:800;color:#fff}
+.hero-slogan-m{display:none}
+.hero h1{margin:22px 0 0;font-size:clamp(19px,2.1vw,27px);line-height:1.42;letter-spacing:-.03em;font-weight:800;color:#fff}
+.hero h1 em{color:#FFD1A3}
+.hero-lead{margin:14px 0 0;font-size:clamp(15.5px,1.35vw,18px);line-height:1.65;color:rgba(255,255,255,.9);max-width:600px}
+.hero-actions{margin-top:28px}
+.hero .hero-actions .btn-hero-tel{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.62);color:#fff;padding:calc(16px - 1px) calc(24px - 1px)}
+.hero .hero-actions .btn-hero-tel:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.hero .hero-actions .btn-hero-tel:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+.case .case-head{margin-bottom:26px}
+.benefit-card h3{text-wrap:balance}
+.contact-sub{margin:0 0 10px!important;font-size:clamp(17px,1.8vw,21px);font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--navy)}
+@media (max-width:760px){
+  .hero{background-image:url("assets/hero-globe-mobile.webp");background-position:center bottom;background-size:cover}
+  .hero::after{background:linear-gradient(180deg,#080720 0%,rgba(8,7,32,.95) 32%,rgba(8,7,32,.74) 52%,rgba(8,7,32,.30) 74%,rgba(8,7,32,0) 92%)}
+  .hero-in{padding:40px 20px 176px}
+  .hero-copy{max-width:none}
+  .hero-slogan-pc{display:none}
+  .hero-slogan-m{display:inline}
+  .hero-kicker{margin-top:18px;font-size:12.5px}
+  .hero-slogan{font-size:clamp(30px,8.6vw,38px);line-height:1.2}
+  .hero h1{margin-top:14px;font-size:16.5px;line-height:1.45}
+  .hero-lead{margin-top:10px;font-size:14.5px;line-height:1.6}
+  .hero-actions{margin-top:20px}
+  .hero .hero-actions .btn-hero-tel{padding:calc(14px - 1px) calc(8px - 1px)}
+  .contact-sub{font-size:16.5px}
+  .case .case-head{margin-bottom:20px}
+}
 </style>
 
 <!-- ===== 구조화 데이터 (JSON-LD) : ProfessionalService + Service + FAQPage ===== -->
@@ -1258,83 +1294,32 @@ section{scroll-margin-top:82px}
 
 <main id="top">
 
-<!-- ================= HERO ================= -->
+<!-- ================= HERO (#032 지구본 히어로) ================= -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-in">
-    <div>
+    <div class="hero-copy">
       <span class="eyebrow"><img class="sk-logo" src="assets/sk-broadband-logo.svg" alt="SK브로드밴드 로고" width="67" height="22"> SK브로드밴드 공식 파트너 · 기업 인터넷·전화·보안</span>
-      <p class="hero-hook"><span>회사 통신비, 몇 년째 그대로 내고 계신가요?</span></p>
+      <p class="hero-kicker">Business Network &amp; Security Partner</p>
+      <p class="hero-slogan"><span class="hero-slogan-pc">회사의 성공을 응원하는<br>통신 파트너</span><span class="hero-slogan-m">회사의 성공을<br>응원하는 통신 파트너</span></p>
       <h1 id="hero-title">기업 인터넷·전화·보안,<br><em>SK브로드밴드</em>로 한 번에</h1>
-      <p class="hero-lead">
-        지금 내는 통신비가 적당한지 무료로 봐 드립니다. 바꾸면 한 달에 얼마를 내게 되는지 한 장으로 비교해 드리고, 꼭 바꾸지 않으셔도 됩니다. 전국 상담·설치 가능.
-      </p>
+      <p class="hero-lead">저희에게 모든 고객은 파트너입니다.<br>통신비 점검부터 설치, 계약 뒤 문의까지 한 담당자가 함께 챙깁니다.</p>
       <div class="hero-actions hero-actions--naver">
-        <a class="btn btn-primary btn-lg naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
-        <a class="btn btn-naver btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
-        <a class="text-link hero-email-link" href="mailto:j-nets@naver.com?subject=%5B%EA%B8%B0%EC%97%85%20%ED%86%B5%EC%8B%A0%20%EC%83%81%EB%8B%B4%5D%20%EB%AC%B8%EC%9D%98">이메일 문의 j-nets@naver.com</a>
+        <a class="btn btn-primary btn-lg btn-hero-inquiry" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
+        <a class="btn btn-hero-tel btn-lg naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
       </div>
-      <p class="naver-note">로그인 없이 작성하실 수 있습니다. 네이버폼으로 연결되며, 평일 09:00~18:00에 순서대로 연락드립니다.</p>
-      <ul class="hero-points">
-        <li>통신비 청구서 무료 점검</li>
-        <li>지금 요금과 바꿀 요금 비교</li>
-        <li class="hero-points-link"><a href="#extra-benefit">제이엔티에스 고객 별도 혜택</a></li>
-        <li>남은 약정·위약금 확인</li>
-        <li>3년 약정 기간 동안 유지보수 지원</li>
-      </ul>
     </div>
-
-    <aside class="hero-card" aria-label="청구서 무료 점검 안내">
-      <div class="hero-card-head">
-        <span class="dot" aria-hidden="true">✓</span>
-        청구서 무료 점검 — 이렇게 정리해 드립니다
-      </div>
-      <ul>
-        <li><span class="ck" aria-hidden="true">1</span> 기존 통신비 청구서 항목별 확인 (인터넷·전화·장비·부가)</li>
-        <li><span class="ck" aria-hidden="true">2</span> SK브로드밴드 기업용 상품 견적 정리</li>
-        <li><span class="ck" aria-hidden="true">3</span> 한 달 예상 요금 한눈에 비교</li>
-        <li><span class="ck" aria-hidden="true">4</span> 네트워크 장비·와이파이 장비 상담과 제안 범위 안내</li>
-        <li><span class="ck" aria-hidden="true">5</span> 약정 기간·위약금 조건 함께 점검</li>
-      </ul>
-      <div class="hero-card-foot">
-        <span>상담 → 청구서 전달 → <b>비교 제안서 수령</b></span>
-        <span aria-hidden="true">→</span>
-      </div>
-    </aside>
   </div>
 </section>
 
-<!-- ================= AWARD STRIP ================= -->
-<div class="award" role="note" aria-label="수상 이력">
-  <div class="wrap award-in">
-    <span class="award-mark" aria-hidden="true">★</span>
-    <p>SK브로드밴드 협력사 수상 5년 연속 (2022~2026)</p>
-  </div>
-</div>
-
-<!-- ================= EXTRA BENEFIT (#022) ================= -->
-<section class="extra-benefit" id="extra-benefit" aria-labelledby="extra-benefit-title">
-  <div class="wrap eb-in">
-    <h2 id="extra-benefit-title"><span class="eb-t1">제이엔티에스에서 계약하시면,</span><br> <span class="eb-t2">별도 혜택이 더 있습니다</span></h2>
-    <p class="eb-desc">요금만 비교하고 끝내지 않습니다. 통신사를 바꿀 때 드는 부담을 덜 수 있게 따로 준비한 지원이 있습니다.</p>
-    <ul class="eb-list" aria-label="별도 혜택 항목">
-      <li><span class="eb-icon" aria-hidden="true">✓</span><span>통신사 변경 지원</span></li>
-      <li><span class="eb-icon" aria-hidden="true">✓</span><span>설치 비용 지원</span></li>
-      <li><span class="eb-icon" aria-hidden="true">✓</span><span>전화기·장비 지원</span></li>
-    </ul>
-    <div class="eb-actions benefit-actions">
-      <a class="btn btn-eb-primary btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">우리 회사 혜택 확인하기</a>
-      <a class="btn btn-eb-tel btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
-    </div>
-    <p class="eb-note">지원 종류와 금액은 상품, 회선 수, 약정에 따라 다르며 관련 기준 안에서 제공합니다. 계약 전에 제안서에 적어 안내해 드립니다.</p>
-  </div>
-</section>
-
-<!-- ================= SAVINGS CASE (#022 · #023 이동·재구성) ================= -->
+<!-- ================= SAVINGS CASE (#032 첫 화면 바로 아래) ================= -->
 <section class="section case" id="case" aria-labelledby="case-title">
   <div class="wrap">
+    <div class="section-head case-head">
+      <h2 id="case-title">고객과 함께 줄인 통신비</h2>
+    </div>
     <div class="case-card">
       <div class="case-main">
-        <h2 id="case-title" class="case-kicker">실제 고객 사례</h2>
+        <p class="case-kicker">실제 고객 사례</p>
         <p class="case-save">월 61,291원 절감</p>
         <p class="case-sub">105,291원 → 44,000원 (약 58%)</p>
         <p class="case-desc">세무회계 사무소 · 전화 7회선</p>
@@ -1357,40 +1342,66 @@ section{scroll-margin-top:82px}
   </div>
 </section>
 
+<!-- ================= AWARD STRIP ================= -->
+<div class="award" role="note" aria-label="수상 이력">
+  <div class="wrap award-in">
+    <span class="award-mark" aria-hidden="true">★</span>
+    <p>SK브로드밴드 협력사 수상 5년 연속 (2022~2026)</p>
+  </div>
+</div>
+
+<!-- ================= EXTRA BENEFIT (#022) ================= -->
+<section class="extra-benefit" id="extra-benefit" aria-labelledby="extra-benefit-title">
+  <div class="wrap eb-in">
+    <h2 id="extra-benefit-title"><span class="eb-t1">파트너가 되시면,</span><br> <span class="eb-t2">별도 혜택이 더 있습니다</span></h2>
+    <p class="eb-desc">요금만 비교하고 끝내지 않습니다. 통신사를 바꿀 때 드는 부담을 덜 수 있게 따로 준비한 지원이 있습니다.</p>
+    <ul class="eb-list" aria-label="별도 혜택 항목">
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>통신사 변경 지원</span></li>
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>설치 비용 지원</span></li>
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>전화기·장비 지원</span></li>
+    </ul>
+    <div class="eb-actions benefit-actions">
+      <a class="btn btn-eb-primary btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">우리 회사 혜택 확인하기</a>
+      <a class="btn btn-eb-tel btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+    </div>
+    <p class="eb-note">지원 종류와 금액은 상품, 회선 수, 약정에 따라 다르며 관련 기준 안에서 제공합니다. 계약 전에 제안서에 적어 안내해 드립니다.</p>
+  </div>
+</section>
+
 <!-- ================= BENEFITS ================= -->
 <!-- #018: 예전 '강점'(#why) 섹션은 이 혜택 코너와 내용이 겹쳐 하나로 합쳤습니다. 예전 주소(#why)는 이 자리로 이동합니다. -->
 <span id="why" class="anchor-alias" aria-hidden="true"></span>
 <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="benefits-title">제이엔티에스 상담 혜택 5가지</h2>
-      <p>어려운 통신 용어 대신, 한 달 예상 요금과 꼭 필요한 장비를 보기 쉬운 제안서로 정리해 드립니다.</p>
+      <h2 id="benefits-title">모든 고객은 우리의 파트너입니다</h2>
+      <p>계약하고 나면 끝이 아니라, 그때부터가 시작이라고 생각합니다.</p>
     </div>
     <ol class="benefit-grid">
       <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">1</span>
-        <h3>청구서 무료 점검</h3>
-        <p>청구서 한 장이면 안 쓰는 회선과 겹치는 서비스까지 찾아봅니다.</p>
-      </li>
-      <li class="benefit-card">
-        <span class="benefit-num" aria-hidden="true">2</span>
-        <h3>결재용 비교표 1장</h3>
-        <p>지금 요금과 바꿀 요금을 나란히 적어 드립니다. 그대로 결재 자료로 쓰세요.</p>
-      </li>
-      <li class="benefit-card">
-        <span class="benefit-num" aria-hidden="true">3</span>
         <h3>안 바꿔도 되면 그렇게 말씀드립니다</h3>
         <p>줄일 곳이 없으면 지금 그대로 쓰시라고 안내합니다.</p>
       </li>
       <li class="benefit-card">
+        <span class="benefit-num" aria-hidden="true">2</span>
+        <h3>설치 뒤에도 담당자에게 문의</h3>
+        <p>3년 약정 기간 동안 요금·인터넷·전화 문의를 담당자가 받습니다.</p>
+      </li>
+      <li class="benefit-card">
+        <span class="benefit-num" aria-hidden="true">3</span>
+        <h3>청구서 무료 점검</h3>
+        <p>청구서 한 장이면 안 쓰는 회선과 겹치는 서비스까지 찾아봅니다.</p>
+      </li>
+      <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">4</span>
-        <h3>약정·위약금 먼저 확인</h3>
-        <p>남은 약정과 위약금까지 넣어 계산해, 지금 바꾸는 것이 이득인지 알려 드립니다.</p>
+        <h3>결재용 비교표 1장</h3>
+        <p>지금 요금과 바꿀 요금을 나란히 적어 드립니다. 그대로 결재 자료로 쓰세요.</p>
       </li>
       <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">5</span>
-        <h3>설치 뒤에도 담당자에게 문의</h3>
-        <p>3년 약정 기간 동안 요금·인터넷·전화 문의를 담당자가 받습니다.</p>
+        <h3>약정·위약금 먼저 확인</h3>
+        <p>남은 약정과 위약금까지 넣어 계산해, 지금 바꾸는 것이 이득인지 알려 드립니다.</p>
       </li>
     </ol>
     <div class="benefit-actions">
@@ -1818,7 +1829,7 @@ section{scroll-margin-top:82px}
 <section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="process-title">진행 절차 — 어렵지 않습니다</h2>
+      <h2 id="process-title">계약 뒤에도 함께합니다</h2>
       <p>청구서 한 장이면 시작됩니다. 상담부터 설치까지 담당자가 끝까지 챙깁니다.</p>
     </div>
 
@@ -1980,8 +1991,8 @@ section{scroll-margin-top:82px}
   <div class="wrap contact-in">
     <div>
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> 무료 상담 · 청구서 점검</span>
-      <p class="contact-last">바꿀지 아직 정하지 않으셔도 괜찮습니다. 지금 요금이 적당한지만 물어보셔도 됩니다.</p>
-      <h2 id="contact-title">통신비 청구서 한 장이면 됩니다.<br>청구서가 없어도 상담하실 수 있습니다.</h2>
+      <h2 id="contact-title">회사의 다음 성공,<br>저희가 함께하겠습니다</h2>
+      <p class="contact-sub">통신비 청구서 한 장이면 됩니다. 청구서가 없어도 상담하실 수 있습니다.</p>
       <p>전국 어디서든 방문 미팅, 상담, 설치가 가능합니다. 상담·문의는 평일 09:00–18:00에 가능하며, 시간 외 문의는 남겨 주시면 순서대로 연락드립니다.</p>
     </div>
 
