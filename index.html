@@ -618,6 +618,65 @@ section{scroll-margin-top:82px}
   .compare-table tbody tr.cmp-total{background:var(--red-soft);border-color:#f2b9c3}
   .compare-table tbody tr.cmp-total th,.compare-table tbody tr.cmp-total td{background:transparent;border-top:0}
 }
+/* ---------- #022 첫 화면 한 줄 · 별도 혜택 띠 · 절감 사례 ---------- */
+.hero-hook{margin:18px 0 0;font-size:clamp(19px,2.1vw,24px);font-weight:800;line-height:1.42;letter-spacing:-.03em;color:var(--navy)}
+.hero-hook span{background:linear-gradient(transparent 58%,rgba(234,0,44,.15) 58%);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.hero-points li.hero-points-link{padding:0;border-color:#f2b9c3;background:var(--red-soft)}
+.hero-points li.hero-points-link::before{content:none}
+.hero-points-link a{display:inline-flex;align-items:center;padding:7px 14px;color:var(--red-dark);font-weight:800;text-decoration:none;border-radius:999px}
+.hero-points-link a::before{content:"✓";margin-right:7px;color:var(--red);font-weight:800}
+.hero-points-link a::after{content:"→";margin-left:7px;font-weight:800}
+.hero-points-link a:hover{text-decoration:underline;text-underline-offset:3px}
+.hero-points-link a:focus-visible{outline:3px solid rgba(234,0,44,.55);outline-offset:2px}
+
+/* 별도 혜택 띠 — 진한 남색(#1B2A4A) 바탕 + 흰 글씨 */
+.extra-benefit{position:relative;overflow:hidden;background:#1B2A4A;color:#fff;padding:72px 0}
+.extra-benefit::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 88% -20%,rgba(234,0,44,.34),transparent 66%),radial-gradient(520px 280px at -4% 120%,rgba(255,122,0,.16),transparent 62%)}
+.eb-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:0 46px;align-items:center;
+  grid-template-areas:"title list" "desc list" "actions list" "note list"}
+.extra-benefit h2{grid-area:title;margin:0;font-size:clamp(24px,3.1vw,40px);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:#fff}
+.eb-desc{grid-area:desc;margin:16px 0 0;font-size:clamp(16.5px,1.55vw,19px);line-height:1.6;color:#d7e0f2;font-weight:600}
+.eb-list{list-style:none;grid-area:list;align-self:center;margin:0;padding:0;display:grid;gap:12px;min-width:0}
+.eb-list li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px 20px;font-size:clamp(17px,1.6vw,20px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#fff}
+.eb-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
+.eb-actions{grid-area:actions;margin-top:26px}
+.eb-actions .btn-eb-primary{background:#fff;color:#1B2A4A;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.eb-actions .btn-eb-primary:hover{background:#eef3ff}
+.eb-actions .btn-eb-primary:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+.eb-actions .btn-eb-tel{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:calc(16px - 1px) calc(26px - 1px)}
+.eb-actions .btn-eb-tel:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.eb-actions .btn-eb-tel:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:2px}
+.eb-note{grid-area:note;margin:16px 0 0;font-size:13px;line-height:1.65;color:#b9c6dd}
+
+/* 절감 사례 — 큰 숫자 */
+.case{background:linear-gradient(180deg,#fff7f8 0%,#ffffff 78%)}
+.case-card{position:relative;overflow:hidden;background:#fff;border:1px solid #f2b9c3;border-radius:24px;padding:42px 46px 40px;box-shadow:0 18px 46px rgba(11,31,58,.10)}
+.case-card::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--red) 0%,var(--orange) 100%)}
+.case-card .case-kicker{display:inline-block;margin:0;font-size:13px;font-weight:800;letter-spacing:.1em;line-height:1.5;color:var(--red-dark);background:var(--red-soft);border-radius:999px;padding:5px 12px}
+.case-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:14px 0 0;font-size:clamp(25px,3.5vw,46px);font-weight:800;line-height:1.18;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
+.case-from{white-space:nowrap;font-size:.8em;font-weight:800;color:#31415e}
+.case-to{white-space:nowrap;color:var(--red);font-weight:900}
+.case-arrow{margin-right:4px;font-weight:800}
+.case-desc{margin:16px 0 0;font-size:clamp(17px,1.8vw,22px);font-weight:800;line-height:1.45;letter-spacing:-.025em;color:var(--navy)}
+.case-note{margin:12px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.case-actions{margin-top:24px}
+@media (max-width:1020px){
+  .eb-in{grid-template-columns:1fr;gap:0;grid-template-areas:"title" "desc" "list" "actions" "note"}
+  .eb-list{margin-top:24px}
+  .extra-benefit{padding:60px 0}
+}
+@media (max-width:640px){
+  .extra-benefit{padding:52px 0}
+  .hero-hook{margin-top:14px}
+  .eb-desc{margin-top:12px}
+  .eb-list li{padding:15px 16px;gap:12px;border-radius:14px}
+  .eb-icon{width:30px;height:30px;font-size:14px}
+  .eb-actions{margin-top:22px}
+  .eb-note{margin-top:14px;font-size:12.5px}
+  .case-card{padding:30px 20px 26px;border-radius:20px}
+  .case-big{gap:2px 10px}
+  .case-actions{margin-top:20px}
+}
 </style>
 
 <!-- ===== 구조화 데이터 (JSON-LD) : ProfessionalService + Service + FAQPage ===== -->
@@ -1182,6 +1241,7 @@ section{scroll-margin-top:82px}
   <div class="wrap hero-in">
     <div>
       <span class="eyebrow"><img class="sk-logo" src="assets/sk-broadband-logo.svg" alt="SK브로드밴드 로고" width="67" height="22"> SK브로드밴드 공식 파트너 · 기업 인터넷·전화·보안</span>
+      <p class="hero-hook"><span>회사 통신비, 몇 년째 그대로 내고 계신가요?</span></p>
       <h1 id="hero-title">기업 인터넷·전화·보안,<br><em>SK브로드밴드</em>로 한 번에</h1>
       <p class="hero-lead">
         지금 내는 통신비가 적당한지 무료로 봐 드립니다. 바꾸면 한 달에 얼마를 내게 되는지 한 장으로 비교해 드리고, 꼭 바꾸지 않으셔도 됩니다. 전국 상담·설치 가능.
@@ -1195,7 +1255,7 @@ section{scroll-margin-top:82px}
       <ul class="hero-points">
         <li>통신비 청구서 무료 점검</li>
         <li>지금 요금과 바꿀 요금 비교</li>
-        <li>와이파이·인터넷 장비 상담</li>
+        <li class="hero-points-link"><a href="#extra-benefit">제이엔티에스 고객 별도 혜택</a></li>
         <li>남은 약정·위약금 확인</li>
         <li>3년 약정 기간 동안 유지보수 지원</li>
       </ul>
@@ -1229,6 +1289,24 @@ section{scroll-margin-top:82px}
   </div>
 </div>
 
+<!-- ================= EXTRA BENEFIT (#022) ================= -->
+<section class="extra-benefit" id="extra-benefit" aria-labelledby="extra-benefit-title">
+  <div class="wrap eb-in">
+    <h2 id="extra-benefit-title">제이엔티에스에서 계약하시면, 별도 혜택이 더 있습니다</h2>
+    <p class="eb-desc">요금만 비교하고 끝내지 않습니다. 통신사를 바꿀 때 드는 부담을 덜 수 있게 따로 준비한 지원이 있습니다.</p>
+    <ul class="eb-list" aria-label="별도 혜택 항목">
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>통신사 변경 지원</span></li>
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>설치 비용 지원</span></li>
+      <li><span class="eb-icon" aria-hidden="true">✓</span><span>전화기·장비 지원</span></li>
+    </ul>
+    <div class="eb-actions benefit-actions">
+      <a class="btn btn-eb-primary btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">우리 회사 혜택 확인하기</a>
+      <a class="btn btn-eb-tel btn-lg naver-tel" href="tel:1833-9732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+    </div>
+    <p class="eb-note">지원 종류와 금액은 상품, 회선 수, 약정에 따라 다르며 관련 기준 안에서 제공합니다. 계약 전에 제안서에 적어 안내해 드립니다.</p>
+  </div>
+</section>
+
 <!-- ================= BENEFITS ================= -->
 <!-- #018: 예전 '강점'(#why) 섹션은 이 혜택 코너와 내용이 겹쳐 하나로 합쳤습니다. 예전 주소(#why)는 이 자리로 이동합니다. -->
 <span id="why" class="anchor-alias" aria-hidden="true"></span>
@@ -1256,8 +1334,8 @@ section{scroll-margin-top:82px}
       </li>
       <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">4</span>
-        <h3>받을 수 있는 지원 함께 확인</h3>
-        <p>계약 조건에 따라 받을 수 있는 설치·장비 지원을 확인해 드립니다.</p>
+        <h3>약정·위약금 먼저 확인</h3>
+        <p>남은 약정과 위약금까지 넣어 계산해, 지금 바꾸는 것이 이득인지 알려 드립니다.</p>
       </li>
       <li class="benefit-card">
         <span class="benefit-num" aria-hidden="true">5</span>
@@ -1289,6 +1367,21 @@ section{scroll-margin-top:82px}
       <li><a class="concern-btn" href="phones/"><span>전화기를 바꾸고 싶어요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
       <li><a class="concern-btn" href="#services"><span>와이파이·보안이 걱정돼요</span><span class="concern-arrow" aria-hidden="true">→</span></a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= SAVINGS CASE (#022) ================= -->
+<section class="section case" id="case" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="case-card">
+      <h2 id="case-title" class="case-kicker">실제 고객 사례</h2>
+      <p class="case-big"><span class="case-from">전화 요금 월 <span class="case-old">105,291원</span></span> <span class="case-to"><span class="case-arrow">→</span> <span class="case-new">44,000원</span></span></p>
+      <p class="case-desc">세무회계 사무소 · 전화 7회선 · 월 61,291원 절감(약 58%)</p>
+      <p class="case-note">2026년 제안서 기준, 부가세 별도 금액입니다. 절감액은 회사마다 다르며, 줄일 곳이 없으면 그대로 쓰시라고 안내합니다.</p>
+      <div class="case-actions benefit-actions">
+        <a class="btn btn-primary btn-lg" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">우리 회사는 얼마나 줄어들까요?</a>
+      </div>
+    </div>
   </div>
 </section>
 
