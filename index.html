@@ -283,8 +283,10 @@ section{scroll-margin-top:82px}
 
 /* ---------- Company (office photo) ---------- */
 .company-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.photo-stack{display:grid;gap:20px}
 .photo-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .photo-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photo-card--wide img{aspect-ratio:3/2}
 .photo-card figcaption{padding:14px 20px;font-size:13.5px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);background:#fff}
 .company-facts{display:grid;gap:10px}
 .company-fact{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
@@ -1639,10 +1641,16 @@ section{scroll-margin-top:82px}
 <!-- ================= COMPANY ================= -->
 <section class="section section-soft" id="company" aria-labelledby="company-title">
   <div class="wrap company-in">
-    <figure class="photo-card">
-      <img src="assets/jnts-sign-landscape.jpg" alt="주식회사 제이엔티에스 사무실 입구 간판" width="1200" height="900" loading="lazy" decoding="async">
-      <figcaption>주식회사 제이엔티에스(JNTS) 본점 903호 사무실 입구 간판</figcaption>
-    </figure>
+    <div class="photo-stack">
+      <figure class="photo-card">
+        <img src="assets/jnts-sign-landscape.jpg" alt="주식회사 제이엔티에스 사무실 입구 간판" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>주식회사 제이엔티에스(JNTS) 본점 903호 사무실 입구 간판</figcaption>
+      </figure>
+      <figure class="photo-card photo-card--wide">
+        <img src="assets/jnts-office-interior.jpg" alt="주식회사 제이엔티에스 부천 춘의 디아크원 본점 903호 사무실 내부" width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>부천 춘의 디아크원 본점 903호 사무실 내부</figcaption>
+      </figure>
+    </div>
     <div>
       <div class="section-head" style="margin-bottom:26px">
         <span class="kicker">ABOUT JNTS</span>
