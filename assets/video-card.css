@@ -1,0 +1,34 @@
+/* =========================================================
+   JNTS 가벼운 영상 카드 (#043, 2027-01-01)
+   - 페이지 안에 영상을 끼워 넣지 않고(iframe 없음), 누르면 새 창으로 유튜브를 연다.
+   - 썸네일은 thumbnails/v4 실제 파일을 480x270 WebP/JPG로 가볍게 줄인 것(assets/video/).
+   - 외부 요청·쿠키·저장소 없음. 사이트 로컬 정적 파일.
+   ========================================================= */
+.vcard{
+  display:grid;grid-template-columns:224px minmax(0,1fr);gap:18px;align-items:center;
+  max-width:860px;margin:22px auto 0;
+  background:#fff;border:1px solid var(--line,#dce4ef);border-left:4px solid var(--blue,#3617CD);
+  border-radius:16px;padding:13px 20px 13px 13px;text-decoration:none;color:inherit;
+  box-shadow:0 2px 0 rgba(17,17,17,.02);
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.vcard:hover{border-color:#b9c8dd;border-left-color:var(--blue,#3617CD);box-shadow:var(--shadow,0 10px 30px rgba(17,17,17,.08));transform:translateY(-1px)}
+.vcard:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
+.vcard-thumb{position:relative;display:block;border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.vcard-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.vcard-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:rgba(17,17,17,.62);display:grid;place-items:center;color:#fff}
+.vcard-play svg{width:15px;height:15px;fill:currentColor;margin-left:2px}
+.vcard-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.vcard-kicker{font-size:12.5px;font-weight:800;color:var(--blue,#3617CD);letter-spacing:.01em}
+.vcard-title{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--navy,#111111);line-height:1.4}
+.vcard-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;font-weight:700;color:var(--muted,#566277)}
+.vcard-meta b{color:var(--blue,#3617CD);font-weight:800}
+.vcard-meta span{white-space:nowrap}
+@media (max-width:640px){
+  .vcard{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:11px 13px 11px 11px}
+  .vcard-play{width:32px;height:32px}
+  .vcard-play svg{width:12px;height:12px}
+  .vcard-kicker{font-size:11.5px}
+  .vcard-title{font-size:15px;line-height:1.38}
+  .vcard-meta{font-size:12.5px;gap:2px 8px}
+}
