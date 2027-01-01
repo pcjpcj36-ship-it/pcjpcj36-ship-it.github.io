@@ -164,6 +164,24 @@ section{scroll-margin-top:82px}
 .care-sub p{margin:0;font-size:14.5px;color:var(--navy);font-weight:600;line-height:1.55;flex:1 1 260px}
 .care-sub .btn{flex:none}
 
+/* #054 업무시간 외 문의 버튼 전환 (/help/#047 과 같은 규칙, 2027-01-01)
+   - 업무시간(평일 09:00~18:00, 공휴일 제외): 본문 전화 버튼 그대로
+   - 업무시간 외(html.is-after-hours): 전화 버튼 대신 '장애 문의 남기기'(설치 페이지는 '설치 문의 남기기')가 큰 버튼,
+     전화는 '평일 09:00~18:00' 작은 글씨.
+   - .panel-card p / .care-btn 보다 뒤에 두어야 display·font-size 가 덮이지 않는다. */
+.cta-actions.quick-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.after-cta{display:none}
+html.is-after-hours .quick-cta{display:none}
+html.is-after-hours .after-cta{display:block}
+.after-cta .after-inquiry-big{display:flex;width:100%}
+.after-cta .after-tel{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--muted);text-align:center;line-height:1.5}
+.after-cta .after-tel a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.after-cta .after-tip{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--navy);line-height:1.55;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.care-btn-after{display:none}
+html.is-after-hours .care-actions .care-btn-tel{display:none}
+html.is-after-hours .care-actions .care-btn-ask{display:none}
+html.is-after-hours .care-actions .care-btn-after{display:inline-flex}
+
 /* 관련 도움말 */
 .rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 0}
 .rel-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease}
