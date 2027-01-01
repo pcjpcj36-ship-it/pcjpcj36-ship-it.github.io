@@ -1,0 +1,27 @@
+{
+  "name": "JNTS 도움말",
+  "short_name": "JNTS 도움말",
+  "description": "와이파이·인터넷·전화·프린터·카드 단말기가 안 될 때 순서대로 확인해 보세요. 제이엔티에스 고객 도움말.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/help/",
+  "start_url": "/help/",
+  "scope": "/help/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3617CD",
+  "icons": [
+    {
+      "src": "/help/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/help/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -30,6 +30,8 @@
 <meta name="twitter:image" content="https://jnts.kr/og/og_main_v5.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233617CD'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/help/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/help/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -394,6 +396,69 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* #047 업무시간 외 안내 (html.is-after-hours 일 때만) */
+.after-hero,.after-cta,.after-carrier{display:none}
+html.is-after-hours .after-hero{display:block}
+html.is-after-hours .after-cta{display:block}
+html.is-after-hours .after-carrier{display:block}
+html.is-after-hours .sym-call .sym-actions{display:none}
+html.is-after-hours .as-call-now{display:none}
+.after-hero{margin:0 0 18px;background:#FFF8E1;border:1px solid #F0D98A;border-left:5px solid #B78600;border-radius:14px;padding:14px 16px}
+.after-hero-msg{margin:0 0 12px;font-size:15.5px;font-weight:700;line-height:1.6;color:#3F2F00}
+.after-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.after-hero-actions .btn{flex:1 1 180px;padding:14px 16px;font-size:16px}
+.after-carrier{margin:0 0 14px;background:#FFF8E1;border:1px solid #F0D98A;border-radius:14px;padding:13px 16px}
+.after-carrier-lead{margin:0 0 8px;font-size:15.5px;font-weight:800;color:#3F2F00;line-height:1.6}
+.after-carrier-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.after-carrier-list li{font-size:13.5px;color:#3F2F00;line-height:1.55}
+.after-carrier-list a{font-weight:800;color:#3F2F00;text-decoration:underline;text-underline-offset:2px}
+.after-inquiry-big{display:flex;width:100%}
+.after-tel{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--muted);text-align:center;line-height:1.5}
+.after-tel a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.after-tip{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--navy);line-height:1.55;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+@media (max-width:640px){
+  .after-hero-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .after-hero-actions .btn{width:100%}
+}
+
+/* #048 방문 전에 먼저 확인해 주세요 (#check) */
+.check-net{margin:-8px 0 14px;font-size:13.5px;font-weight:700;color:var(--red-dark);background:var(--blue-soft);border:1px solid #C9D3FF;border-radius:10px;padding:9px 12px;line-height:1.55}
+.check-ask{margin:18px 0 0;border:1px solid #C9D3FF;background:var(--soft);border-radius:14px;padding:15px 16px}
+.check-ask h3,.check-warn h3,.check-dont h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.check-ask ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.check-ask li{position:relative;padding-left:24px;font-size:15px;line-height:1.6;color:#111111}
+.check-ask li .q{position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+.check-visit{margin:10px 0 0;font-size:15px;font-weight:800;color:var(--red-dark);line-height:1.55}
+.check-more{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.check-warn{margin:12px 0 0;border:1px solid #F0D98A;background:#FFF8E1;border-radius:14px;padding:15px 16px}
+.check-warn h3{color:#7A5600}
+.check-warn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.check-warn li{position:relative;padding-left:15px;font-size:15px;line-height:1.6;color:#3F2F00}
+.check-warn li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:#B78600}
+.check-119{margin:10px 0 0;background:#FDECEC;border:1.5px solid #F0A8A8;border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:800;color:#9B1C1C;line-height:1.55}
+.check-dont{margin-top:12px}
+.check-call{margin-top:18px}
+
+/* #049 휴대폰에 저장하기 (인라인 카드) */
+.save-card{display:none}
+.save-card.is-ready{display:block;margin:0 0 22px;background:#fff;border:1.5px solid #C9D3FF;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(54,23,205,.08)}
+.fix .save-card.is-ready{margin:12px 0 0;box-shadow:none}
+.save-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px}
+.save-title{margin:0;font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.55;letter-spacing:-.01em}
+.save-close{flex:none;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.2}
+.save-close:hover{border-color:#B9C0F5;color:var(--navy)}
+.save-close:focus-visible{outline:3px solid rgba(54,23,205,.45);outline-offset:2px}
+.save-btn{display:flex;width:100%;padding:14px 18px;font-size:16px}
+.save-btn:focus-visible{outline:3px solid rgba(54,23,205,.45);outline-offset:2px}
+.save-guide{margin:12px 0 0;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.save-guide[hidden]{display:none}
+.save-g-title{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--red-dark);line-height:1.5}
+.save-g-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.save-g-pc{margin:0;font-size:15px;font-weight:800;color:var(--navy);line-height:1.55}
+.save-steps{margin:0;padding-left:19px;display:grid;gap:4px}
+.save-steps li{font-size:14.5px;color:#111111;line-height:1.55}
+.save-ios-svg{display:block;width:100%;max-width:340px;height:auto;margin:0 0 10px}
 </style>
 <link rel="stylesheet" href="../assets/email-modal.css?v=20261230-5">
 <link rel="stylesheet" href="../assets/sticky-cta.css?v=20261230-2">
@@ -513,6 +578,11 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
   ]
 }
 </script>
+<script src="../assets/biz-hours.js?v=20270101-1"></script>
+<script>
+/* #049 안드로이드 크롬·삼성 인터넷: 설치 창을 바로 띄울 수 있게 이벤트를 미리 받아 둔다 (알림 권한은 요청하지 않음) */
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__jntsInstallPrompt = e; });
+</script>
 </head>
 
 <body>
@@ -561,6 +631,14 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
     <span class="kicker">고객 도움말</span>
     <h1 id="help-title">이럴 땐 <em>이렇게</em></h1>
     <p class="lead">증상을 고르면 확인 순서가 나옵니다. 해결이 안 되면 그 자리에서 상담으로 이어 드립니다.</p>
+    <!-- #047 업무시간 외에만 보이는 안내 (assets/biz-hours.js 가 html.is-after-hours 를 붙이면 표시) -->
+    <div class="after-hero">
+      <p class="after-hero-msg">지금은 상담 시간이 아닙니다. 아래에서 기본 점검을 먼저 해 보시고, 그래도 안 되면 문의를 남겨 주세요. 업무 시작 후 순서대로 연락드립니다.</p>
+      <div class="after-hero-actions">
+        <a class="btn btn-primary" href="#check">기본 점검 하기</a>
+        <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+      </div>
+    </div>
     <div class="help-search" role="search">
       <label class="sr-only" for="help-q">증상 검색</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -580,10 +658,11 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
       <p>진료, 결제, 상담 중이면 먼저 사용을 멈추고 해 보세요. 장비를 껐다 켜면 인터넷과 전화가 잠시 끊깁니다. 작은 구멍 속 초기화 버튼은 누르지 마세요. 설정이 지워집니다.</p>
     </div>
 
-    <!-- 방문 전 5분 점검 -->
+    <!-- #048 방문 전에 먼저 확인해 주세요 (#check) -->
     <section class="panel-card" id="check" aria-labelledby="check-title">
-      <h2 id="check-title">방문 전 5분 점검</h2>
-      <p class="sub">증상을 고르기 전에, 누구나 먼저 해 볼 수 있는 다섯 가지입니다. 눌러서 하나씩 확인해 보세요.</p>
+      <h2 id="check-title">방문 전에 먼저 확인해 주세요</h2>
+      <p class="sub">장애로 전화 주셨나요? 기다리시는 동안 아래 순서대로 해 보세요. 껐다 켜는 것만으로 해결될 때도 있습니다.</p>
+      <p class="check-net">인터넷이 끊겼다면 와이파이를 끄고 휴대폰 데이터로 이 페이지를 보세요.</p>
       <ul class="check-list" id="checklist">
         <li class="check-item"><input type="checkbox" id="ck1"><label for="ck1"><span class="check-box" aria-hidden="true">✓</span><span class="check-txt"><b>1. 전원</b><span>통신 장비와 공유기에 불이 들어와 있나요? 멀티탭 스위치가 꺼져 있지 않나요?</span></span></label></li>
         <li class="check-item"><input type="checkbox" id="ck2"><label for="ck2"><span class="check-box" aria-hidden="true">✓</span><span class="check-txt"><b>2. 선</b><span>장비 뒤와 벽 쪽 선이 빠지거나 헐겁지 않나요? 딸깍 소리가 나게 다시 꽂아 주세요</span></span></label></li>
@@ -592,28 +671,58 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <li class="check-item"><input type="checkbox" id="ck5"><label for="ck5"><span class="check-box" aria-hidden="true">✓</span><span class="check-txt"><b>5. 최근에 바뀐 것</b><span>자리를 옮겼거나, 청소나 공사를 했거나, 새 장비를 꽂았나요?</span></span></label></li>
       </ul>
       <p class="check-count" id="check-count" aria-live="polite">0 / 5 확인</p>
-      <div class="check-cols">
-        <div class="mini-box">
-          <h3>그래도 안 되면 이렇게 준비</h3>
-          <ul>
-            <li>장비 불빛 사진</li>
-            <li>안 되기 시작한 시간</li>
-            <li>안 되는 자리 수</li>
-            <li>방문할 수 있는 시간</li>
-            <li>현장 담당자 연락처(문의할 때만 적기)</li>
-          </ul>
-        </div>
-        <div class="mini-box dont">
-          <h3>하지 말 것</h3>
-          <ul>
-            <li>초기화 버튼 누르기</li>
-            <li>장비 뚜껑 열기</li>
-            <li>천장이나 높은 곳의 장비 만지기</li>
-            <li>젖었거나 타는 냄새가 나는 장비 만지기. 타는 냄새가 나면 만지지 말고 떨어져서, 안전하게 내릴 수 있을 때만 차단기를 내리기</li>
-          </ul>
-        </div>
+      <div class="check-ask">
+        <h3>해 보신 뒤 이 두 가지를 알려 주세요</h3>
+        <ol>
+          <li><span class="q" aria-hidden="true">①</span>전부 안 되나요, 몇 자리만 안 되나요?</li>
+          <li><span class="q" aria-hidden="true">②</span>장비에 무슨 색 불이 들어와 있나요? 사진을 찍어 두시면 더 좋습니다.</li>
+        </ol>
+        <p class="check-visit">알려 주시면 필요한 장비를 챙겨서 방문합니다.</p>
+        <p class="check-more">그 밖에 안 되기 시작한 시간, 방문할 수 있는 시간, 현장 담당자 연락처(문의할 때만 적기)를 함께 알려 주시면 좋습니다.</p>
+      </div>
+
+      <div class="check-warn">
+        <h3>이럴 때는 점검하지 말고 먼저 연락 주세요</h3>
+        <ul>
+          <li>장비에서 타는 냄새가 나거나 물에 젖었을 때(만지지 마세요)</li>
+          <li>진료, 결제처럼 영업이 멈췄을 때</li>
+        </ul>
+      </div>
+      <p class="check-119" role="note">타는 냄새나 연기가 나면 만지지 말고 떨어져서 119에 신고하세요.</p>
+
+      <div class="mini-box dont check-dont">
+        <h3>이것만은 하지 마세요</h3>
+        <ul>
+          <li>초기화 버튼 누르기</li>
+          <li>장비 뚜껑 열기</li>
+          <li>천장이나 높은 곳의 장비 만지기</li>
+        </ul>
+      </div>
+
+      <div class="sym-call check-call">
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
+<p class="who-line">그래도 안 되면: 어디 문제인지 모르겠음 → 제이엔티에스 1833-9732 (평일 09:00~18:00) · <a href="#who">누구한테 물어볼까요? →</a></p>
+<div class="sym-actions cta-actions">
+<a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
+<a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
+</div>
       </div>
     </section>
+
+    <!-- #049 휴대폰에 저장하기: 5분 점검 바로 아래 인라인 카드 (팝업 아님 · JS가 기기별 안내를 표시) -->
+    <div class="save-card" id="save-card-check" data-save-card>
+      <div class="save-head">
+        <p class="save-title">인터넷이 안 될 때 바로 열 수 있게, 지금 저장해 두세요.</p>
+        <button type="button" class="save-close" data-save-close aria-label="저장 안내 닫기">닫기</button>
+      </div>
+      <button type="button" class="btn btn-primary save-btn" data-save-btn>휴대폰에 저장하기</button>
+      <div class="save-guide" data-save-guide hidden aria-live="polite"></div>
+    </div>
 
     <!-- #care: 약정 기간 무상 A/S 띠 -->
     <section class="care-band" id="care" aria-labelledby="care-title">
@@ -652,13 +761,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 몇 자리, 한 구역, 와이파이만 안 됨 → 사무실 네트워크 문제. 제이엔티에스나 네트워크를 설치한 곳 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="internet" data-sym data-kw="인터넷 전체 모두 안됨 끊김 통신장비 모뎀 불빛">
@@ -672,19 +787,33 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
 <li><span class="n" aria-hidden="true">③</span><span>통신사 장비를 먼저, 공유기를 나중에 껐다 켜기. 각각 3분쯤 기다리기</span></li>
 <li><span class="n" aria-hidden="true">④</span><span>불빛 모습을 사진으로 찍어 두기</span></li>
 </ol>
+    <div class="after-carrier">
+      <p class="after-carrier-lead">급하시면 가입한 통신사 고장 신고로 바로 전화하세요: SK브로드밴드 106, KT 100, LG유플러스 101</p>
+      <ul class="after-carrier-list">
+        <li><a href="tel:106">SK브로드밴드 106</a> — 고장 문의는 연중 내내 접수, 일반 문의는 평일 09:00~18:00</li>
+        <li><a href="tel:100">KT 100</a> — 평일 09:00~18:00(점심 12:00~13:00), 고장 신고·통화 품질 상담은 연중 내내 접수</li>
+        <li><a href="tel:101">LG유플러스 101</a> — 평일 09:00~18:00(점심 12:00~13:00), 그 밖의 시간·주말·휴일은 일부 메뉴만 상담</li>
+      </ul>
+    </div>
     <div class="fix" data-fix>
       <div class="fix-btns" role="group" aria-label="해결 여부를 알려 주세요">
         <button type="button" class="fix-btn" data-fix-btn="yes" aria-pressed="false">해결됐어요</button>
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 모두 안 됨, 통신사 장비 불빛이 이상함 → 가입한 통신사 고장 신고 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="some" data-sym data-kw="일부 자리 랜선 케이블 포트 허브 구역 PC 한대">
@@ -704,13 +833,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 한 PC만 안 됨 → PC를 산 곳, PC 관리 업체, 회사 전산 담당 / 한 구역이 모두 안 됨 → 사무실 네트워크 문제 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="phone" data-sym data-kw="전화 통화 수화기 발신 착신 인터넷전화 키폰 교환기">
@@ -730,13 +865,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 전화, 통화 녹음만 안 됨 → 전화와 녹음 장비를 설치한 곳. 제이엔티에스 고객은 1833-9732 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="slow" data-sym data-kw="느림 속도 버벅 다운로드 업로드 와이파이 느림">
@@ -755,13 +896,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 어디 문제인지 모르겠음 → 제이엔티에스 1833-9732 (평일 09:00~18:00) · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="record" data-sym data-kw="녹음 녹취 통화기록 저장 상담녹취">
@@ -780,13 +927,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 전화, 통화 녹음만 안 됨 → 전화와 녹음 장비를 설치한 곳. 제이엔티에스 고객은 1833-9732 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="printer" data-sym data-kw="프린터 복합기 인쇄 출력 스캔 프린트 용지">
@@ -830,13 +983,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 네트워크 문제라면 약정 기간 내 무상 A/S입니다. 어디 문제인지 모르겠으면 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 네트워크 문제라면 약정 기간 내 무상 A/S입니다. <span class="as-call-now">어디 문제인지 모르겠으면 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 프린터만 안 됨(다른 기기는 인터넷이 됨) → 프린터에 붙은 스티커의 임대 회사나 제조사. 공유기나 통신사를 바꾼 뒤부터면 제이엔티에스나 네트워크 담당 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="pos" data-sym data-kw="카드 단말기 포스 pos 키오스크 결제 승인 밴사 결제기">
@@ -878,13 +1037,19 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 네트워크 문제라면 약정 기간 내 무상 A/S입니다. 어디 문제인지 모르겠으면 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 네트워크 문제라면 약정 기간 내 무상 A/S입니다. <span class="as-call-now">어디 문제인지 모르겠으면 전화 주세요.</span></p>
 <p class="who-line">그래도 안 되면: 카드 단말기, 포스만 안 됨(다른 기기는 인터넷이 됨) → 단말기에 붙은 스티커의 카드 단말기 회사(밴사)나 포스 회사 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details>
@@ -950,14 +1115,20 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="result-line">결과 사진을 보내 주시면 같이 봐 드릴게요.</p>
 <p class="who-line">그래도 안 되면: 모두 안 됨, 통신사 장비 불빛이 이상함 → 가입한 통신사 고장 신고 / 어디 문제인지 모르겠음 → 제이엔티에스 1833-9732 (평일 09:00~18:00) · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="pcornet" data-sym data-kw="pc 컴퓨터 노트북 랜선 다른 pc 비교 문제 구분">
@@ -984,14 +1155,20 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="result-line">결과 사진을 보내 주시면 같이 봐 드릴게요.</p>
 <p class="who-line">그래도 안 되면: 한 PC만 안 됨 → PC를 산 곳, PC 관리 업체, 회사 전산 담당 · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="ping" data-sym data-kw="핑 ping cmd 명령프롬프트 ipconfig 게이트웨이 8.8.8.8 google dns">
@@ -1029,14 +1206,20 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="result-line">결과 사진을 보내 주시면 같이 봐 드릴게요.</p>
 <p class="who-line">그래도 안 되면: 어디 문제인지 모르겠음 → 제이엔티에스 1833-9732 (평일 09:00~18:00) · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details><details class="sym" id="speed" data-sym data-kw="속도 측정 mbps nia 인터넷 품질 속도측정 느림 90">
@@ -1067,14 +1250,20 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
-<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. 바로 전화 주세요.</p>
+<p class="as-line">제이엔티에스 고객이신가요? 약정 기간 내 무상 A/S입니다. <span class="as-call-now">바로 전화 주세요.</span></p>
 <p class="result-line">결과 사진을 보내 주시면 같이 봐 드릴게요.</p>
 <p class="who-line">그래도 안 되면: 어디 문제인지 모르겠음 → 제이엔티에스 1833-9732 (평일 09:00~18:00) · <a href="#who">누구한테 물어볼까요? →</a></p>
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details>
@@ -1205,6 +1394,7 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
         <button type="button" class="fix-btn" data-fix-btn="no" aria-pressed="false">그래도 안 돼요</button>
       </div>
       <p class="fix-done" data-fix-done hidden>다행입니다. 다음에도 여기서 확인해 보세요.</p>
+      <div class="save-card" data-save-card></div>
     </div>
     <div class="sym-call">
 <p class="as-line">설치가 끝난 뒤에도 약정 기간 내 무상 A/S로 챙겨 드립니다.</p>
@@ -1212,6 +1402,11 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
 <div class="sym-actions cta-actions">
 <a class="btn btn-primary naver-tel" href="tel:18339732"><span class="lbl-pc">전화 상담 1833-9732</span><span class="lbl-m">전화 상담</span></a>
 <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">무료 상담 문의</a>
+</div>
+<div class="after-cta">
+<a class="btn btn-primary btn-lg after-inquiry-big" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">장애 문의 남기기</a>
+<p class="after-tel"><a href="tel:18339732">전화 상담은 평일 09:00~18:00</a></p>
+<p class="after-tip">이렇게 적어 주세요: 상호, 연락처, 안 되는 것, 언제부터, 해 본 것</p>
 </div></div>
   </div>
 </details>
@@ -1395,7 +1590,7 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
 </footer>
 
 <script src="../assets/email-modal.js?v=20261230-3" defer></script>
-<script src="../assets/sticky-cta.js?v=20270101-1" defer></script>
+<script src="../assets/sticky-cta.js?v=20270101-2" defer></script>
 <script>
 (function () {
   'use strict';
@@ -1529,6 +1724,130 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
   });
 
 
+
+  /* -------- #049 휴대폰에 저장하기 --------
+     - 인라인 카드(팝업 아님). 5분 점검 바로 아래 카드 1개 + 해결됐어요 를 누른 항목의 "다행입니다..." 줄 아래에 같은 카드
+     - 이미 홈 화면에서 연 경우(standalone)와 닫기(localStorage)면 다시 보이지 않는다
+     - 알림 권한은 요청하지 않는다. 설치 창은 안드로이드 크롬·삼성 인터넷의 beforeinstallprompt 가 있을 때만 띄운다. */
+  var saveOK = true;
+  (function () {
+    try { if (localStorage.getItem('jnts-help-save-dismissed') === '1') saveOK = false; } catch (e) {}
+    try {
+      if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) saveOK = false;
+    } catch (e) {}
+    window.JNTS_SAVE_OK = saveOK;
+    var base = document.getElementById('save-card-check');
+    if (!base) return;
+    var html = base.innerHTML;
+    $$('.sym[data-sym] .fix [data-save-card]').forEach(function (slot) { slot.innerHTML = html; });
+    if (saveOK) base.classList.add('is-ready');
+  })();
+
+  function saveDeviceGuide() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    var kakao = /KAKAOTALK/i.test(ua);
+    var naver = /NAVER/i.test(ua);
+    if (kakao || naver) {
+      return {
+        type: 'inapp', app: kakao ? '카카오톡' : '네이버', title: '다른 브라우저로 열기',
+        steps: kakao
+          ? ['오른쪽 위 ⋯ 누르기', '다른 브라우저로 열기 누르기', '크롬·삼성 인터넷 선택']
+          : ['오른쪽 위 ⋮ 누르기', '다른 브라우저로 열기 누르기', '크롬·삼성 인터넷 선택']
+      };
+    }
+    if (/Android/i.test(ua)) {
+      var samsung = /SamsungBrowser/i.test(ua);
+      return {
+        type: 'android', title: '메뉴 → 홈 화면에 추가',
+        steps: samsung
+          ? ['아래쪽 메뉴(≡) 누르기', '홈 화면에 추가 누르기', '추가 누르기']
+          : ['오른쪽 위 ⋮ 메뉴 누르기', '홈 화면에 추가 누르기', '추가 누르기']
+      };
+    }
+    if (ios) {
+      return { type: 'ios', title: '공유 버튼 → 홈 화면에 추가', steps: ['아래쪽 공유 버튼 누르기', '목록에서 홈 화면에 추가 누르기', '오른쪽 위 추가 누르기'] };
+    }
+    var mac = /Macintosh|Mac OS X/i.test(ua);
+    return { type: 'pc', mac: mac, title: mac ? 'Command+D' : 'Ctrl+D' };
+  }
+
+  var SAVE_IOS_SVG = '<svg class="save-ios-svg" viewBox="0 0 300 104" role="img" aria-label="사파리 아래쪽 공유 버튼을 누르고 홈 화면에 추가를 고르는 그림">'
+    + '<rect x="1.5" y="1.5" width="297" height="101" rx="14" fill="#F7F9FF" stroke="#C9D3FF" stroke-width="1.5"/>'
+    + '<rect x="24" y="36" width="44" height="38" rx="7" fill="#ffffff" stroke="#3617CD" stroke-width="2.5"/>'
+    + '<path d="M46 64V30" stroke="#3617CD" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M36 40l10-10 10 10" fill="none" stroke="#3617CD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<text x="46" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#2A10A6">공유 버튼</text>'
+    + '<text x="46" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#566277">① 아래쪽 공유 버튼</text>'
+    + '<path d="M76 55h30" stroke="#5A3BF0" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>'
+    + '<path d="M104 49l7 6-7 6" fill="none" stroke="#5A3BF0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<rect x="122" y="26" width="158" height="44" rx="11" fill="#ffffff" stroke="#3617CD" stroke-width="2.5"/>'
+    + '<rect x="134" y="38" width="20" height="20" rx="5" fill="#E3ECFF" stroke="#3617CD" stroke-width="2"/>'
+    + '<path d="M144 48v8M140 52h8" stroke="#3617CD" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<text x="162" y="53" font-size="12.5" font-weight="800" fill="#111111">홈 화면에 추가</text>'
+    + '<text x="201" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#566277">② 목록에서 홈 화면에 추가</text>'
+    + '</svg>';
+
+  function saveSteps(g) {
+    var out = '';
+    for (var i = 0; i < g.steps.length; i++) out += '<li>' + g.steps[i] + '</li>';
+    return '<ol class="save-steps">' + out + '</ol>';
+  }
+
+  function renderSaveGuide(guide, g) {
+    var html;
+    if (g.type === 'inapp') {
+      html = '<p class="save-g-title">' + g.title + '</p>' + saveSteps(g)
+        + '<p class="save-g-note">' + g.app + ' 안에서는 홈 화면에 저장할 수 없습니다. 다른 브라우저로 연 뒤 다시 눌러 주세요.</p>';
+    } else if (g.type === 'android') {
+      html = '<p class="save-g-title">' + g.title + '</p>' + saveSteps(g);
+    } else if (g.type === 'ios') {
+      html = '<p class="save-g-title">' + g.title + '</p>' + SAVE_IOS_SVG + saveSteps(g);
+    } else {
+      html = '<p class="save-g-pc">' + (g.mac ? 'Command+D' : 'Ctrl+D') + '를 누르면 즐겨찾기에 저장됩니다</p>';
+    }
+    guide.innerHTML = html;
+    guide.hidden = false;
+  }
+
+  function dismissSaveCards() {
+    saveOK = false;
+    window.JNTS_SAVE_OK = false;
+    try { localStorage.setItem('jnts-help-save-dismissed', '1'); } catch (e) {}
+    $$('.save-card').forEach(function (c) { c.classList.remove('is-ready'); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-save-btn]');
+    if (btn) {
+      var card = btn.closest('.save-card');
+      var guide = card ? card.querySelector('[data-save-guide]') : null;
+      if (!guide) return;
+      var g = saveDeviceGuide();
+      var dp = window.__jntsInstallPrompt;
+      if (g.type === 'android' && dp && typeof dp.prompt === 'function') {
+        guide.hidden = true;
+        guide.innerHTML = '';
+        try {
+          var pr = dp.prompt();
+          if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+          if (dp.userChoice && typeof dp.userChoice.then === 'function') {
+            dp.userChoice.then(function (res) {
+              if (!res || res.outcome !== 'accepted') renderSaveGuide(guide, g);
+            }, function () { renderSaveGuide(guide, g); });
+          }
+        } catch (err) { renderSaveGuide(guide, g); }
+        window.__jntsInstallPrompt = null;
+        return;
+      }
+      renderSaveGuide(guide, g);
+      return;
+    }
+    if (t.closest('[data-save-close]')) dismissSaveCards();
+  });
+
   /* -------- #046 해결됐어요 / 그래도 안 돼요 --------
      JS가 없으면 HTML 그대로 연락 안내(.sym-call)가 보인다.
      스크립트가 돌면 처음 펼쳤을 때 연락 안내를 접어 두고,
@@ -1544,6 +1863,8 @@ table.htbl{width:100%;border-collapse:collapse;min-width:520px;font-size:14.5px}
       btns.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-fix-btn') === state ? 'true' : 'false');
       });
+      var saveCard = item.querySelector('[data-save-card]');
+      if (saveCard) saveCard.classList.toggle('is-ready', state === 'yes' && saveOK);
       if (state === 'yes') {
         done.hidden = false;
         call.hidden = true;

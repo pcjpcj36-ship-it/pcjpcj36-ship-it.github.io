@@ -12,7 +12,10 @@
      .jnts-faq-overlay 표시 중) 숨긴다. 상담 도우미는 'jnts:sticky-refresh' 이벤트로
      이 스크립트의 update()를 바로 다시 돌린다.
    - 숨김 중에는 aria-hidden="true" + inert + tabindex="-1" 로 키보드 선택 불가.
-   - JS가 꺼져 있으면 이 스크립트가 돌지 않아 띠 자체가 없다.
+   - #047(2027-01-01): 업무시간 외에는 첫 버튼이 "기본 점검"(/help/#check), 둘째 버튼이 "문의 남기기"로 바뀐다.
+    업무시간(한국 시간 평일 09:00~18:00, 공휴일 제외) 판정은 assets/biz-hours.js 가
+    window.JNTS_BIZ_HOURS.isAfterHours 로 알려 준다. 없으면 업무시간처럼(전화 상담) 동작한다.
+  - JS가 꺼져 있으면 이 스크립트가 돌지 않아 띠 자체가 없다.
    - 외부 스크립트·쿠키·브라우저 저장소·방문 기록 수집 없음.
    ========================================================= */
 (function () {
@@ -20,7 +23,12 @@
 
   var TEL_HREF = 'tel:18339732';
   var NAVER_HREF = 'https://naver.me/FM9Ntmzq';
+  var CHECK_HREF = '/help/#check';
   var BAR_ID = 'jnts-sticky-cta';
+
+  function isAfterHours() {
+    return !!(window.JNTS_BIZ_HOURS && window.JNTS_BIZ_HOURS.isAfterHours);
+  }
 
   /* 본문에서 이것들이 화면에 걸쳐 있으면 따라다니는 버튼을 숨긴다 */
   var HIDE_SELECTOR = [
@@ -53,12 +61,21 @@
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', '빠른 상담');
 
+    var after = isAfterHours();
     callBtn = make('a', 'jnts-sticky__btn jnts-sticky__call');
-    callBtn.href = TEL_HREF;
-    callBtn.appendChild(make('span', 'jnts-sticky__lbl-m', '전화 상담'));
-    callBtn.appendChild(make('span', 'jnts-sticky__lbl-pc', '1833-9732'));
+    if (after) {
+      /* #047 업무시간 외: 전화 대신 기본 점검으로 안내 */
+      callBtn.href = CHECK_HREF;
+      callBtn.classList.add('jnts-sticky__check');
+      callBtn.appendChild(make('span', '', '기본 점검'));
+      callBtn.setAttribute('aria-label', '기본 점검 — 방문 전 5분 점검 보기');
+    } else {
+      callBtn.href = TEL_HREF;
+      callBtn.appendChild(make('span', 'jnts-sticky__lbl-m', '전화 상담'));
+      callBtn.appendChild(make('span', 'jnts-sticky__lbl-pc', '1833-9732'));
+    }
 
-    naverBtn = make('a', 'jnts-sticky__btn jnts-sticky__naver', '문의하기');
+    naverBtn = make('a', 'jnts-sticky__btn jnts-sticky__naver', after ? '문의 남기기' : '문의하기');
     naverBtn.href = NAVER_HREF;
     naverBtn.target = '_blank';
     naverBtn.rel = 'noopener';
