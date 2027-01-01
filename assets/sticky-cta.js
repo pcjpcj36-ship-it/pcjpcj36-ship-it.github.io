@@ -27,6 +27,7 @@
     '.hero-actions', '.diag-actions', '.cta-actions', '.article-cta', '.res-actions',
     '.benefit-actions', '.compare-actions', '.faq-actions',
     '.contact-actions', '.submit-actions', '.contact',
+    '.care-actions', '.care-sub', '.sym-actions',
     '#questions', '#quiz', '#result'
   ].join(',');
 
