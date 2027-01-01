@@ -293,6 +293,7 @@ section{scroll-margin-top:82px}
 .company-fact{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
 .company-fact small{font-size:12.5px;font-weight:700;color:var(--muted)}
 .company-fact b{font-size:15px;color:var(--navy);letter-spacing:-.01em;font-weight:700}
+.company-in .vcard{max-width:none;margin:18px 0 0}
 .contact-visit{margin:0 0 72px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:360px minmax(0,1fr);align-items:center}
 .contact-visit img{display:block;width:100%;height:auto;aspect-ratio:345/215;object-fit:cover}
 .contact-visit figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 32px;font-size:15px;color:var(--muted)}
@@ -1319,6 +1320,7 @@ html.is-after-hours .after-hours-line{display:block}
 <link rel="stylesheet" href="assets/email-modal.css?v=20261230-5">
 <link rel="stylesheet" href="assets/sticky-cta.css?v=20261230-2">
 <link rel="stylesheet" href="assets/faq-helper.css?v=20261230-2">
+<link rel="stylesheet" href="assets/video-card.css?v=20270101-2">
 <script src="assets/biz-hours.js?v=20270101-1"></script>
 </head>
 
@@ -1977,6 +1979,16 @@ html.is-after-hours .after-hours-line{display:block}
         <div class="company-fact"><small>상담 지역</small><b>전국 (방문 미팅·상담·설치 가능)</b></div>
         <div class="company-fact"><small>상담 시간</small><b>평일 09:00–18:00</b></div>
       </div>
+
+      <!-- #053 4행시 영상 카드 (#043 스타일 · iframe 없음 · 새 창) -->
+      <a class="vcard" href="https://youtube.com/shorts/dgiyEwaDj3g" target="_blank" rel="noopener noreferrer" aria-label="사장님은 사업만 하세요 — JNTS 4행시 새해 다짐, 약 46초 영상 보기 (새 창)">
+        <span class="vcard-thumb"><picture><source srcset="assets/video/v07-acrostic.webp" type="image/webp"><img src="assets/video/v07-acrostic.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span class="vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="vcard-body">
+          <span class="vcard-kicker">제이엔티에스 기업통신 · 영상으로 보기</span>
+          <strong class="vcard-title">사장님은 사업만 하세요 — JNTS 4행시 새해 다짐</strong>
+          <span class="vcard-meta"><b>약 46초 영상 보기 →</b><span>새 창에서 YouTube 열림</span></span>
+        </span>
+      </a>
     </div>
   </div>
 </section>

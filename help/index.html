@@ -178,6 +178,8 @@ section{scroll-margin-top:82px}
 .sym-body{padding:16px 18px 18px;border-top:1px solid var(--line)}
 .sym-video{margin:0 0 14px}
 .sym-video[hidden]{display:none}
+.deep-link{margin:0 0 12px;font-size:14px;font-weight:700;line-height:1.55}
+.deep-link a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .steps li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.65;color:#111111}
@@ -762,6 +764,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <div class="sym-body">
     <p class="short-ans"><strong>와이파이 장비의 전원을 뽑고 10초 뒤 다시 꽂고, 3분만 기다려 보세요.</strong></p>
     <div class="sym-video" data-video-slot="wifi" hidden><!-- 영상 자리(wifi): 영상 2번(#wifi) 공개 후 이 자리에 <a class="sym-video-btn" href="유튜브 주소" target="_blank" rel="noopener noreferrer">영상으로 보기 →</a> 버튼을 넣고 hidden을 지웁니다. --></div>
+      <p class="deep-link"><a href="wifi/">사무실 와이파이가 안 될 때 — 3분 점검 순서 자세히 보기 →</a></p>
     <ol class="steps">
 <li><span class="n" aria-hidden="true">①</span><span>다른 휴대폰도 안 되는지 보기. 한 대만 안 되면 그 기기의 와이파이를 껐다 켜기</span></li>
 <li><span class="n" aria-hidden="true">②</span><span>선을 꽂은 PC는 되는지 보기. PC는 되면 와이파이 장비 문제, PC도 안 되면 &quot;인터넷이 다 안 돼요&quot;로</span></li>
@@ -793,6 +796,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <div class="sym-body">
     <p class="short-ans"><strong>장비에 불이 들어왔는지 보고, 통신사 장비 먼저, 공유기는 나중에 껐다 켜 보세요.</strong></p>
     <div class="sym-video" data-video-slot="internet" hidden><!-- 영상 자리(internet): 영상 3번(#internet, #light) 공개 후 이 자리에 <a class="sym-video-btn" href="유튜브 주소" target="_blank" rel="noopener noreferrer">영상으로 보기 →</a> 버튼을 넣고 hidden을 지웁니다. --></div>
+    <p class="deep-link"><a href="internet/">사무실 인터넷이 다 안 될 때 — 확인 순서와 통신사 접수 번호 자세히 보기 →</a></p>
     <ol class="steps">
 <li><span class="n" aria-hidden="true">①</span><span>통신 장비에 전원 불이 들어와 있는지 보기</span></li>
 <li><span class="n" aria-hidden="true">②</span><span>장비에 꽂힌 선이 빠지거나 헐겁지 않은지 보기</span></li>
@@ -1293,6 +1297,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   <div class="sym-body">
     <p class="inst-lead short-ans"><strong>걸리는 시간은 건물까지 들어온 선에 따라 다릅니다. 주소만 알려 주시면 먼저 확인해 드립니다.</strong></p>
     <div class="sym-video" data-video-slot="install"><a class="sym-video-btn" href="https://youtube.com/shorts/XSsK7m1GHU4" target="_blank" rel="noopener noreferrer" aria-label="인터넷 설치, 얼마나 걸리고 어떻게 들어오나요? 영상 보기 (새 창)">영상으로 보기 →</a></div>
+    <p class="deep-link"><a href="install/">사무실 인터넷 설치 — 들어오는 방식 그림 3단계와 준비할 것 자세히 보기 →</a></p>
     <span class="inst-badge">걸리는 시간: 주소 확인 후 안내</span>
     <p class="inst-legend"><span class="lg lg-fiber" aria-hidden="true"></span>광케이블 <span class="lg lg-lan" aria-hidden="true"></span>건물 안 랜선</p>
     <div class="inst-figs">
