@@ -470,6 +470,11 @@ html.is-after-hours .care-actions .care-btn-after{display:inline-flex}
 .review-line{margin:12px 0 0;font-size:13px;line-height:1.55}
 .review-line a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .review-line a:hover{color:var(--red-dark)}
+/* #059 한 줄 후기: 큰 버튼(로그인 없음 · 구글폼) 아래 작은 글씨로 구글 후기 링크 */
+.review-line .review-line-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;font-size:14.5px;line-height:1.3;border-radius:12px;padding:11px 18px;text-decoration:none;box-shadow:0 8px 18px rgba(54,23,205,.22)}
+.review-line .review-line-btn:hover{background:var(--red-dark);color:#fff}
+.review-line .review-line-btn:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
+.review-line-alt{display:block;margin:8px 0 0;font-size:13px;line-height:1.55}
 /* #057 무상 A/S 기준 표 + 후기 연결 (펼치지 않아도 보이게, 휴대폰에서는 카드 3장) */
 .care-table-title{position:relative;margin:24px 0 10px;font-size:clamp(17px,2.3vw,21px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#fff}
 .care-table{position:relative;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;color:#111111;font-size:14.5px;line-height:1.6}
@@ -487,6 +492,10 @@ html.is-after-hours .care-actions .care-btn-after{display:inline-flex}
 .care-review-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#2A10A6;font-weight:800;font-size:15px;border-radius:12px;padding:12px 18px;text-decoration:none;box-shadow:0 8px 18px rgba(17,17,17,.14)}
 .care-review-btn:hover{background:#E3ECFF}
 .care-review-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.care-band .care-review-alt{margin:10px 0 0;max-width:none;font-size:13px;line-height:1.5;font-weight:500}
+.care-band .care-review-alt a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.care-band .care-review-alt a:hover{color:#E3ECFF}
+.care-band .care-review-alt a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:640px){
   .care-table{background:transparent;border-radius:0;overflow:visible}
   .care-table thead{display:none}
@@ -797,7 +806,8 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       <!-- #057 후기 연결: 사은품·할인·별점 부탁 없음 -->
       <div class="care-review">
         <p class="care-review-q">A/S를 받아 보셨나요? 무엇이 안 됐고 어떻게 해결됐는지 솔직하게 남겨 주세요.</p>
-        <a class="care-review-btn" href="https://g.page/r/CcsfuSBMNG5zEAI/review" target="_blank" rel="noopener noreferrer">구글에 후기 남기기 →</a>
+        <a class="care-review-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl5dHTX2_-yTlI-MkW9A1YqbrvJG2_BK006mWGJx3Ew2w_xQ/viewform" target="_blank" rel="noopener noreferrer">한 줄 후기 남기기 (로그인 없음) →</a>
+        <p class="care-review-alt"><a href="https://g.page/r/CcsfuSBMNG5zEAI/review" target="_blank" rel="noopener noreferrer">구글에 후기 남기기 →</a></p>
       </div>
       <p class="care-small">무상 범위와 기간은 계약 내용에 따릅니다. 상담·접수는 평일 09:00~18:00.</p>
     </section>
@@ -1642,7 +1652,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
         <a class="btn btn-naver" href="https://naver.me/FM9Ntmzq" target="_blank" rel="noopener">문의하기</a>
       </div>
       <p class="contact-note">※ 무상 범위와 기간은 계약 내용에 따릅니다. 상담·접수는 평일 09:00~18:00.</p>
-      <p class="review-line"><a href="https://g.page/r/CcsfuSBMNG5zEAI/review" target="_blank" rel="noopener noreferrer">이용해 보신 분의 솔직한 후기가 큰 힘이 됩니다. 구글에 후기 남기기 →</a></p>
+      <p class="review-line"><a class="review-line-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl5dHTX2_-yTlI-MkW9A1YqbrvJG2_BK006mWGJx3Ew2w_xQ/viewform" target="_blank" rel="noopener noreferrer">한 줄 후기 남기기 (로그인 없음)</a><span class="review-line-alt">이용해 보신 분의 솔직한 후기가 큰 힘이 됩니다. <a href="https://g.page/r/CcsfuSBMNG5zEAI/review" target="_blank" rel="noopener noreferrer">구글에 후기 남기기 →</a></span></p>
     </div>
   </div>
 </section>

@@ -215,6 +215,11 @@ html.is-after-hours .care-actions .care-btn-after{display:inline-flex}
 .review-line{margin:12px 0 0;font-size:13px;line-height:1.55}
 .review-line a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .review-line a:hover{color:var(--red-dark)}
+/* #059 한 줄 후기: 큰 버튼(로그인 없음 · 구글폼) 아래 작은 글씨로 구글 후기 링크 */
+.review-line .review-line-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;font-size:14.5px;line-height:1.3;border-radius:12px;padding:11px 18px;text-decoration:none;box-shadow:0 8px 18px rgba(54,23,205,.22)}
+.review-line .review-line-btn:hover{background:var(--red-dark);color:#fff}
+.review-line .review-line-btn:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
+.review-line-alt{display:block;margin:8px 0 0;font-size:13px;line-height:1.55}
 
 /* Footer */
 .site-footer{background:var(--soft);border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
