@@ -390,6 +390,12 @@ table.compare tbody tr:nth-child(even) td{background:#F7F9FF}
   .award p{font-size:13.5px;letter-spacing:-.02em}
   .award-mark{width:22px;height:22px;font-size:11px}
 }
+/* ---------- 업종 상호 링크 배너 (2027-01-02) ---------- */
+.cross-link-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;background:var(--blue-soft);border:1px solid #C9D3FF;border-radius:14px;padding:16px 20px;margin:0 0 24px;text-decoration:none;color:var(--navy)}
+.cross-link-box span{font-size:15px;font-weight:700;line-height:1.6;flex:1 1 320px}
+.cross-link-box .cross-go{flex:none;font-size:15.5px;font-weight:800;color:var(--blue);white-space:nowrap}
+a.cross-link-box:hover{border-color:#9FB0F5}
+a.cross-link-box:focus-visible{outline:3px solid rgba(54,23,205,.55);outline-offset:2px}
 </style>
 
 <!-- ===== 구조화 데이터 (JSON-LD) : WebPage + Service + FAQPage ===== -->
@@ -1072,6 +1078,10 @@ table.compare tbody tr:nth-child(even) td{background:#F7F9FF}
       <h2 id="related-title">다른 업종 전용 페이지</h2>
       <p>업종마다 필요한 통신·보안 구성이 다릅니다. 해당하는 업종 페이지에서 자세히 확인해 보세요.</p>
     </div>
+    <a class="cross-link-box" href="../tax-office/">
+      <span><strong>세무사무실</strong>이신가요? 부가세·종합소득세·법인세 신고 기간 전화·내선·자동 안내(ARS), 홈택스·팩스·대용량 자료 송수신 회선, 세무 자료 PC 보안을 따로 정리했습니다.</span>
+      <span class="cross-go">세무사무실 신고 기간·자료 송수신 전용 안내 →</span>
+    </a>
     <div class="grid grid-3">
       <article class="card related-card">
         <span class="card-chip">병원</span>
